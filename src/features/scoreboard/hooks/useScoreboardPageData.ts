@@ -17,6 +17,7 @@ import {
   getScoreboardEventParam,
   buildScoreboard,
   isScoreboardEmpty,
+  subscribeToScoreboardUpdates,
 } from '../lib'
 import type { LeaderboardSummaryRow } from '../types'
 
@@ -92,63 +93,80 @@ export function useScoreboardPageData() {
     }
   }, [user, authLoading, router])
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const isFirstLoad = leaderboardLengthRef.current === 0
-      const targetLimit = view === 'all' ? 1000 : 100
-      const lastFetch = fetchStateRef.current
+  const fetchData = useCallback(async (force = false) => {
+    const isFirstLoad = leaderboardLengthRef.current === 0
+    const targetLimit = view === 'all' ? 1000 : 100
+    const lastFetch = fetchStateRef.current
 
-      // Check if we already have sufficient data for the current context to avoid refetching
-      const isSameContext = lastFetch.event === selectedEvent && lastFetch.fb === firstBloodMode && (lastFetch as any).tag === selectedTag
-      if (isSameContext && lastFetch.limit >= targetLimit && leaderboardLengthRef.current > 0) {
-        return
-      }
+    // Check if we already have sufficient data for the current context to avoid refetching
+    const isSameContext = lastFetch.event === selectedEvent && lastFetch.fb === firstBloodMode && (lastFetch as any).tag === selectedTag
+    if (!force && isSameContext && lastFetch.limit >= targetLimit && leaderboardLengthRef.current > 0) {
+      return
+    }
 
-      if (isFirstLoad) setLoading(true)
-      if (!user) {
-        if (isFirstLoad) setLoading(false)
-        return
-      }
+    if (isFirstLoad) setLoading(true)
+    if (!user) {
+      if (isFirstLoad) setLoading(false)
+      return
+    }
 
-      const eventParam = getScoreboardEventParam(selectedEvent)
+    const eventParam = getScoreboardEventParam(selectedEvent)
 
-      const eventMode = selectedEvent === 'all' ? 'any' : selectedEvent === 'main' ? 'main' : 'event'
-      const p_event_id = (selectedEvent === 'all' || selectedEvent === 'main') ? null : String(selectedEvent)
-      const recentSolves = await getRecentSolves(100, 0, p_event_id, eventMode)
-      const recentSolvesMap = new Map<string, number>()
-      recentSolves.forEach(solve => {
-        const count = recentSolvesMap.get(solve.log_username) || 0
-        recentSolvesMap.set(solve.log_username, count + 1)
-      })
+    const eventMode = selectedEvent === 'all' ? 'any' : selectedEvent === 'main' ? 'main' : 'event'
+    const p_event_id = (selectedEvent === 'all' || selectedEvent === 'main') ? null : String(selectedEvent)
+    const recentSolves = await getRecentSolves(100, 0, p_event_id, eventMode)
+    const recentSolvesMap = new Map<string, number>()
+    recentSolves.forEach(solve => {
+      const count = recentSolvesMap.get(solve.log_username) || 0
+      recentSolvesMap.set(solve.log_username, count + 1)
+    })
 
-      if (firstBloodMode) {
-        const firstBloodLeaderboard = await getFirstBloodLeaderboard(targetLimit, 0, eventParam)
-        setLeaderboard(firstBloodLeaderboard)
-        setRecentSolvesMapState(recentSolvesMap)
-        fetchStateRef.current = { event: selectedEvent, fb: firstBloodMode, limit: targetLimit, tag: selectedTag } as any
-        if (isFirstLoad) setLoading(false)
-        return
-      }
-
-      const summary = await getLeaderboardSummary(targetLimit, 0, eventParam, selectedTag)
-      const topUsernames = summary.slice(0, 10).map((row: LeaderboardSummaryRow) => row.username)
-      const progressMap = await getTopProgressByUsernames(topUsernames, eventParam)
-
-      const result = buildScoreboard(summary, {
-        nameKey: 'username',
-        scoreKey: 'score',
-        limit: targetLimit,
-        progressMap
-      })
-
-      setLeaderboard(result.entries)
+    if (firstBloodMode) {
+      const firstBloodLeaderboard = await getFirstBloodLeaderboard(targetLimit, 0, eventParam)
+      setLeaderboard(firstBloodLeaderboard)
       setRecentSolvesMapState(recentSolvesMap)
       fetchStateRef.current = { event: selectedEvent, fb: firstBloodMode, limit: targetLimit, tag: selectedTag } as any
       if (isFirstLoad) setLoading(false)
+      return
     }
 
-    fetchData()
+    const summary = await getLeaderboardSummary(targetLimit, 0, eventParam, selectedTag)
+    const topUsernames = summary.slice(0, 10).map((row: LeaderboardSummaryRow) => row.username)
+    const progressMap = await getTopProgressByUsernames(topUsernames, eventParam)
+
+    const result = buildScoreboard(summary, {
+      nameKey: 'username',
+      scoreKey: 'score',
+      limit: targetLimit,
+      progressMap
+    })
+
+    setLeaderboard(result.entries)
+    setRecentSolvesMapState(recentSolvesMap)
+    fetchStateRef.current = { event: selectedEvent, fb: firstBloodMode, limit: targetLimit, tag: selectedTag } as any
+    if (isFirstLoad) setLoading(false)
   }, [user, firstBloodMode, selectedEvent, view, selectedTag])
+
+  useEffect(() => {
+    fetchData()
+  }, [fetchData])
+
+  useEffect(() => {
+    if (!user) return
+
+    let debounceTimer: ReturnType<typeof setTimeout> | null = null
+    const unsubscribe = subscribeToScoreboardUpdates(() => {
+      if (debounceTimer) clearTimeout(debounceTimer)
+      debounceTimer = setTimeout(() => {
+        fetchData(true)
+      }, 700)
+    })
+
+    return () => {
+      unsubscribe()
+      if (debounceTimer) clearTimeout(debounceTimer)
+    }
+  }, [user, fetchData])
 
   const eventParam = getScoreboardEventParam(selectedEvent)
 

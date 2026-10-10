@@ -1,3 +1,6 @@
+'use client'
+
+import { motion } from 'framer-motion'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { cn } from '@/shared/lib/utils'
 
@@ -43,27 +46,38 @@ export default function BaseScoreboardTable<TEntry>({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {entries.map((entry, index) => (
-            <TableRow
-              key={getRowKey(entry, index)}
-              id={getRowId?.(entry, index)}
-              className={cn('scroll-mt-24', rowClass, getRowClassName?.(entry, index))}
-            >
-              {columns.map((column) => (
-                <TableCell
-                  key={column.key}
-                  className={cn(
-                    'py-3 text-sm text-gray-700 dark:text-gray-200',
-                    typeof column.cellClassName === 'function'
-                      ? column.cellClassName(entry, index)
-                      : column.cellClassName
-                  )}
-                >
-                  {column.render(entry, index)}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))}
+          {entries.map((entry, index) => {
+            const rowKey = getRowKey(entry, index)
+            return (
+              <motion.tr
+                key={rowKey}
+                layout="position"
+                initial={false}
+                transition={{
+                  type: 'spring',
+                  stiffness: 320,
+                  damping: 28,
+                  mass: 0.6,
+                }}
+                id={getRowId?.(entry, index)}
+                className={cn('scroll-mt-24', rowClass, getRowClassName?.(entry, index))}
+              >
+                {columns.map((column) => (
+                  <TableCell
+                    key={column.key}
+                    className={cn(
+                      'py-3 text-sm text-gray-700 dark:text-gray-200',
+                      typeof column.cellClassName === 'function'
+                        ? column.cellClassName(entry, index)
+                        : column.cellClassName
+                    )}
+                  >
+                    {column.render(entry, index)}
+                  </TableCell>
+                ))}
+              </motion.tr>
+            )
+          })}
         </TableBody>
       </Table>
     </div>

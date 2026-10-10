@@ -113,7 +113,7 @@ export default function TeamScoreboardTable({
       <BaseScoreboardTable
         entries={entries}
         columns={columns}
-        getRowKey={(entry) => entry.team_id}
+        getRowKey={(entry) => entry.team_id || entry.team_name}
         getRowId={(_entry, index) => `scoreboard-row-${rankOffset + index + 1}`}
         getRowClassName={(entry) =>
           currentTeamName && entry.team_name === currentTeamName
