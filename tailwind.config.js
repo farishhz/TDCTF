@@ -5,6 +5,10 @@ module.exports = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
+      fontFamily: {
+        cinzel: ['Cinzel', 'Cinzel Decorative', 'serif'],
+        garamond: ['Cormorant Garamond', 'EB Garamond', 'Georgia', 'serif'],
+      },
       colors: {
         primary: {
           50: "#eff6ff",

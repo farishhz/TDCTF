@@ -11,10 +11,13 @@ export default function DevConfigWidget() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="p-1.5 rounded-xl border border-blue-500/10 bg-blue-500/5 hover:bg-blue-500/10 hover:border-blue-500/20 transition-all mr-1 group active:scale-95"
-        title="Platform Setup (Dev Only)"
+        className="p-1.5 sm:px-2.5 sm:py-1 rounded-lg border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all flex items-center gap-1.5 group active:scale-95 shadow-[0_0_12px_rgba(216,168,86,0.15)] cursor-pointer"
+        title="Platform Setup, Orchestrator & OG Image (Dev / Localhost)"
       >
-        <Settings2 size={20} className="text-blue-500/70 group-hover:text-blue-500 transition-colors" />
+        <Settings2 size={16} className="text-amber-400 group-hover:text-amber-300 transition-colors" />
+        <span className="hidden md:inline font-mono text-[11px] font-medium text-amber-300/90 group-hover:text-amber-200 tracking-wider">
+          DEV CONFIG
+        </span>
       </button>
 
       <DevConfigDialog open={open} onOpenChange={setOpen} />

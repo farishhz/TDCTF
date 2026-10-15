@@ -13,24 +13,23 @@ export function AuthButton({ children, loading, className = '', disabled, ...pro
       {...props}
       disabled={disabled || loading}
       className={cn(
-        'relative flex h-11 w-full items-center justify-center overflow-hidden rounded-full',
-        'bg-gradient-to-b from-blue-400/70 to-blue-600/70 text-sm font-semibold text-white',
-        'border border-white/20 backdrop-blur-xl',
-        'shadow-[0_8px_32px_0_rgba(37,99,235,0.25),inset_0_1px_1px_rgba(255,255,255,0.5)]',
+        'relative flex h-11 w-full items-center justify-center overflow-hidden rounded-xl',
+        'bg-gradient-to-r from-[#d8a856] via-[#ffd282] to-[#d8a856] text-[#060402]',
+        'font-cinzel text-xs font-bold tracking-[0.16em] uppercase',
+        'border border-[#ffe6ad]/60',
+        'shadow-[0_4px_20px_rgba(216,168,86,0.35)]',
         'transition-all duration-300',
-        'hover:from-blue-400/90 hover:to-blue-600/90 hover:shadow-[0_8px_32px_0_rgba(37,99,235,0.4),inset_0_1px_1px_rgba(255,255,255,0.7)]',
-        'dark:from-blue-500/40 dark:to-blue-700/40 dark:border-white/10 dark:shadow-[0_8px_32px_0_rgba(37,99,235,0.15),inset_0_1px_1px_rgba(255,255,255,0.2)]',
-        'dark:hover:from-blue-500/60 dark:hover:to-blue-700/60',
+        'hover:brightness-110 hover:shadow-[0_6px_28px_rgba(255,200,90,0.55)] hover:scale-[1.01]',
         'active:scale-[0.98]',
-        'disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none',
+        'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none',
         className
       )}
     >
       <span className="flex items-center gap-2">
         {loading ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Processing...
+            <Loader2 className="h-4 w-4 animate-spin text-[#060402]" />
+            PROCESSING...
           </>
         ) : (
           children

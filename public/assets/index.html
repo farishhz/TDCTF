@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://pinakactf.com/" />
+    <link rel="preload" as="image" href="/logo-640.webp" fetchpriority="high" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#060402" />
+    <meta name="color-scheme" content="dark" />
+    <title>Pinaka CTF</title>
+    <meta name="description" content="Pinaka CTF 2026: national-level Capture The Flag by NFSU Chennai. Online qualifier 31 Oct to 1 Nov, offline final 28 Nov. Eight domains, prizes worth ₹1 Cr+. Register on Unstop." />
+    <meta name="keywords" content="Pinaka CTF, CTF 2026, capture the flag India, NFSU Chennai, cybersecurity competition, national CTF, hacking contest" />
+    <meta name="author" content="Pinaka CTF" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pinaka CTF" />
+    <meta property="og:title" content="Pinaka CTF 2026 | National CTF by NFSU Chennai" />
+    <meta property="og:description" content="Where ancient strategy meets modern cybersecurity. Online qualifier 31 Oct, offline final 28 Nov at NFSU Chennai. Prizes worth ₹1 Cr+." />
+    <meta property="og:url" content="https://pinakactf.com/" />
+    <meta property="og:image" content="https://pinakactf.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pinaka CTF emblem on a dark background" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pinaka CTF 2026 | National CTF by NFSU Chennai" />
+    <meta name="twitter:description" content="Online qualifier 31 Oct, offline final 28 Nov at NFSU Chennai. Prizes worth ₹1 Cr+." />
+    <meta name="twitter:image" content="https://pinakactf.com/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://pinakactf.com/#org",
+            "name": "Pinaka CTF",
+            "url": "https://pinakactf.com/",
+            "logo": "https://pinakactf.com/icon-512.png",
+            "email": "support@pinakactf.com",
+            "sameAs": [
+              "https://www.linkedin.com/in/pinaka-ctf",
+              "https://www.instagram.com/pinaka_ctf",
+              "https://discord.gg/EMCeXpdPT"
+            ]
+          },
+          {
+            "@type": "Event",
+            "@id": "https://pinakactf.com/#event",
+            "name": "Pinaka CTF 2026",
+            "description": "National-level Capture The Flag competition. Online qualifier followed by a 12-hour offline final at NFSU Chennai. Prizes worth INR 1 Cr+.",
+            "startDate": "2026-10-31",
+            "endDate": "2026-11-28",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+            "image": "https://pinakactf.com/og-image.png",
+            "url": "https://pinakactf.com/",
+            "location": [
+              {
+                "@type": "Place",
+                "name": "National Forensic Sciences University, Chennai Campus",
+                "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN" }
+              },
+              { "@type": "VirtualLocation", "url": "https://pinakactf.com/" }
+            ],
+            "organizer": { "@id": "https://pinakactf.com/#org" },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://unstop.com/p/pinaka-ctf-national-forensic-sciences-university-chennai-1763976",
+              "price": "0",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "validFrom": "2026-10-01",
+              "validThrough": "2026-10-30T23:59:00+05:30"
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- self-hosted fonts (src/styles/fonts.css): no third-party origin on the critical path -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/8vIJ7ww63mVu7gt79mT7.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2" crossorigin />
+    <!--
+      Same idea as the font fix, one layer earlier: the real dark
+      background lives in global.css's bundled stylesheet, so before THAT
+      loads (also a blocking request, just same-origin and usually faster)
+      the browser paints its own default white. Setting it here, inline,
+      has zero network dependency -- the very first paint is already the
+      right color instead of a white flash the rest of the page then
+      loads on top of.
+    -->
+    <style>
+      html {
+        background: #060402;
+      }
+      .skip-link {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 10000;
+        padding: 12px 16px;
+        background: #efe6d8;
+        color: #060402;
+        font: 600 16px/1 system-ui, sans-serif;
+        transform: translateY(-200%);
+      }
+      .skip-link:focus {
+        transform: none;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-BfR8nXP_.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-mPT0rmqy.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="root">
+      <main>
+        <div class="sr-only">
+        <h1>Pinaka CTF 2026</h1>
+        <p>National-level Capture The Flag competition hosted by the National Forensic Sciences University, Chennai Campus. Prizes worth INR 1 Cr+.</p>
+        <ul>
+          <li>Registration: 1 Oct to 30 Oct 2026 via Unstop</li>
+          <li>Online qualifier: 31 Oct to 1 Nov 2026, starts 10:00 IST (04:30 UTC)</li>
+          <li>Write-ups due: 2 Nov 2026, 23:59 IST (18:29 UTC)</li>
+          <li>Offline final: 28 Nov 2026, starts 10:00 IST (04:30 UTC), NFSU Chennai</li>
+        </ul>
+        <p>Contact: support@pinakactf.com</p>
+        </div>
+      </main>
+    </div>
+    <noscript>Pinaka CTF needs JavaScript for the full experience. Details above are current.</noscript>
+  </body>
+</html>

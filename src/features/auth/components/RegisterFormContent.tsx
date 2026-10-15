@@ -42,18 +42,18 @@ export default function RegisterFormContent() {
   if (checkingSettings) {
     return (
       <div className="flex flex-col items-center justify-center py-12 space-y-4">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
-        <p className="text-sm text-gray-500">Checking registration status...</p>
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#d8a856] border-t-transparent" />
+        <p className="text-xs uppercase font-cinzel tracking-widest text-[#d8a856]/70">Checking status...</p>
       </div>
     )
   }
 
   if (signupDisabled) {
     return (
-      <div className="rounded-xl border border-red-500/20 bg-red-500/8 p-4 space-y-2">
-        <p className="text-sm font-semibold text-red-400">Pendaftaran Dinonaktifkan</p>
-        <p className="text-xs leading-relaxed text-gray-500">
-          Registrasi saat ini sedang ditutup oleh administrator. Silakan hubungi panitia.
+      <div className="rounded-xl border border-red-500/30 bg-red-950/40 p-4 space-y-2">
+        <p className="text-sm font-semibold font-cinzel text-red-300">Registration Suspended</p>
+        <p className="text-xs leading-relaxed text-[#efe6d8]/70">
+          Registrasi saat ini sedang ditutup oleh administrator. Silakan hubungi panitia TDCTF.
         </p>
       </div>
     )
@@ -96,7 +96,7 @@ export default function RegisterFormContent() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="rounded-lg p-1 text-gray-500 transition-colors hover:text-blue-400 focus:outline-none"
+              className="rounded-lg p-1 text-[#9e8f7a] transition-colors hover:text-[#ffd282] focus:outline-none"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -117,7 +117,7 @@ export default function RegisterFormContent() {
             <button
               type="button"
               onClick={() => setShowConfirmPassword((v) => !v)}
-              className="rounded-lg p-1 text-gray-500 transition-colors hover:text-blue-400 focus:outline-none"
+              className="rounded-lg p-1 text-[#9e8f7a] transition-colors hover:text-[#ffd282] focus:outline-none"
               aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
             >
               {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

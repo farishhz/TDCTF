@@ -291,6 +291,17 @@ export default function DevConfigDialog({ open, onOpenChange }: DevConfigDialogP
                     <Badge variant="outline" className="border-blue-500/20 bg-blue-500/10 px-2 py-0 text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                       Dev Only
                     </Badge>
+                    <a
+                      href="https://github.com/farishhz"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0 text-[10px] font-mono text-amber-500 dark:text-amber-300 hover:bg-amber-500/20 transition-colors"
+                      title="Alfarisi Azmir (farishhz) - Founder & Lead Developer"
+                    >
+                      <span>dev: farishhz</span>
+                      <span className="opacity-50">•</span>
+                      <span className="text-[9px]">Founder &amp; Lead Dev</span>
+                    </a>
                     <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
                       Runtime configuration
                     </span>

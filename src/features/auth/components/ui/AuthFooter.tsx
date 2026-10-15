@@ -8,11 +8,11 @@ interface AuthFooterProps {
 
 export function AuthFooter({ text, href, linkText }: AuthFooterProps) {
   return (
-    <p className="mt-5 text-center text-sm text-gray-600">
+    <p className="mt-5 text-center text-xs text-[#9e8f7a]">
       {text}{' '}
       <Link
         href={href}
-        className="font-semibold text-blue-400 transition-colors hover:text-blue-300"
+        className="font-cinzel font-bold text-[#d8a856] transition-colors hover:text-[#ffd282]"
       >
         {linkText}
       </Link>

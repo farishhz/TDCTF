@@ -12,6 +12,7 @@ import {
   FolderOpen,
   Megaphone,
   Star,
+  Award,
 } from 'lucide-react'
 
 export type AdminNavItem = {
@@ -83,6 +84,11 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     href: '/admin/audit-logs',
     label: 'Audit Logs',
     icon: ShieldCheck,
+  },
+  {
+    href: '/admin/sponsors',
+    label: 'Sponsors',
+    icon: Award,
   },
   {
     href: '/admin/settings',

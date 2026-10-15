@@ -55,7 +55,7 @@ export default function LoginFormContent() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="rounded-lg p-1 text-gray-500 transition-colors hover:text-blue-400 focus:outline-none"
+              className="rounded-lg p-1 text-[#9e8f7a] transition-colors hover:text-[#ffd282] focus:outline-none"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -69,7 +69,7 @@ export default function LoginFormContent() {
       <div className="flex justify-end">
         <Link
           href="/forgot-password"
-          className="text-xs font-medium text-gray-500 transition-colors hover:text-blue-400"
+          className="text-xs font-cinzel font-semibold tracking-wider text-[#d8a856]/70 transition-colors hover:text-[#ffd282]"
         >
           Forgot password?
         </Link>

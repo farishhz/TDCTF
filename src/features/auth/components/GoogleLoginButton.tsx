@@ -29,10 +29,10 @@ export default function GoogleLoginButton() {
         type="button"
         onClick={handleGoogleSignIn}
         disabled={loading}
-        className="relative flex h-11 w-full items-center justify-center gap-3 overflow-hidden rounded-full border border-gray-300/40 bg-gradient-to-b from-white/40 to-white/10 text-sm font-medium text-gray-800 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.6)] transition-all duration-300 hover:-translate-y-[1px] hover:from-white/60 hover:to-white/20 hover:text-blue-600 hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.8)] dark:border-white/10 dark:from-white/10 dark:to-white/5 dark:text-gray-200 dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.1)] dark:hover:from-white/20 dark:hover:to-white/10 dark:hover:text-blue-300 dark:hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.2)] disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]"
+        className="relative flex h-11 w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-[#d8a856]/30 bg-[#0e0905]/80 text-xs font-semibold uppercase tracking-wider text-[#efe6d8] backdrop-blur-xl shadow-[0_4px_16px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(216,168,86,0.15)] transition-all duration-300 hover:-translate-y-[1px] hover:border-[#ffd282]/60 hover:bg-[#1a110a] hover:text-[#ffd282] hover:shadow-[0_0_20px_rgba(216,168,86,0.25),inset_0_1px_1px_rgba(255,210,130,0.3)] disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] font-cinzel"
       >
         {loading ? (
-          <Loader2 className="h-4 w-4 animate-spin text-gray-400" />
+          <Loader2 className="h-4 w-4 animate-spin text-[#d8a856]" />
         ) : (
           <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -41,12 +41,12 @@ export default function GoogleLoginButton() {
             <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6-4.53z" fill="#EA4335"/>
           </svg>
         )}
-        <span>{loading ? 'Signing in...' : 'Continue with Google'}</span>
+        <span>{loading ? 'Connecting...' : 'Continue with Google'}</span>
       </button>
 
       {error && (
-        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-400">
-          <AlertCircle className="h-3.5 w-3.5 flex-none" />
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-950/40 p-3 text-xs text-red-300">
+          <AlertCircle className="h-3.5 w-3.5 flex-none text-red-400" />
           {error}
         </div>
       )}

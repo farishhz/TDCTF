@@ -23,6 +23,7 @@ import {
   SURFACE_NAV_LINK_BASE_CLASS,
   SURFACE_NAV_LINK_IDLE_CLASS,
 } from '@/shared/styles'
+import PinakaNavbar from '@/features/pinaka-home/PinakaNavbar'
 
 // Internal Imports
 const NavbarLogsButton = dynamic(() => import('./components/NavbarLogsButton'), {
@@ -225,6 +226,21 @@ export default function Navbar() {
       document.body.style.overflow = ''
     }
   }, [mobileMenuOpen])
+
+  if (isHome) {
+    return <PinakaNavbar />
+  }
+
+  const isAuthPage =
+    pathname === '/login' ||
+    pathname === '/register' ||
+    pathname === '/forgot-password' ||
+    pathname?.startsWith('/login') ||
+    pathname?.startsWith('/register')
+
+  if (isAuthPage) {
+    return null
+  }
 
   const navClassName = [
     SURFACE_NAVBAR_CLASS,

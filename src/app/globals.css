@@ -1,3 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/assets/font/8vIJ7ww63mVu7gt79mT7.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/assets/font/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/assets/font/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -146,7 +172,7 @@ html {
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip; /* 'clip' does NOT create BFC — keeps sticky working */
   /* overflow-y: scroll !important; */
   scroll-behavior: smooth;
 }
@@ -676,4 +702,83 @@ textarea::-webkit-resizer {
   .navbar-animating-to-bar {
     animation: none !important;
   }
+}
+
+/* ============================================================
+   PINAKA THEME UTILITIES (Ancient Strategy & Cyber Defense)
+   ============================================================ */
+.font-cinzel {
+  font-family: 'Cinzel', 'Cinzel Decorative', serif;
+}
+
+.font-garamond {
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 90s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-slow 120s linear infinite reverse;
+}
+
+@keyframes gold-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+.animate-gold-pulse {
+  animation: gold-pulse 4s ease-in-out infinite;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(180deg, #fff7db 0%, #e6be68 45%, #9b722b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-silver-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pinaka-card-border {
+  border: 1px solid rgba(212, 163, 52, 0.25);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 230, 160, 0.15);
+}
+
+.pinaka-card-border:hover {
+  border-color: rgba(230, 190, 104, 0.6);
+  box-shadow: 0 8px 30px -4px rgba(212, 163, 52, 0.2), inset 0 1px 2px rgba(255, 230, 160, 0.3);
+}
+
+@keyframes tdctfEmblemGlow {
+  0%,100% { filter: drop-shadow(0 0 22px rgba(255,176,84,0.4)) drop-shadow(0 0 46px rgba(255,140,60,0.22)); }
+  50%      { filter: drop-shadow(0 0 30px rgba(255,190,110,0.55)) drop-shadow(0 0 60px rgba(255,150,70,0.32)); }
+}
+
+@keyframes tdctfDriftDown {
+  0%,100% { transform: translateY(0); opacity: 0.85; }
+  50%     { transform: translateY(8px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="tdctfEmblemGlow"], [style*="tdctfDriftDown"] { animation: none !important; }
 }
