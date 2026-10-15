@@ -259,7 +259,7 @@ export default function PinakaStage() {
                   textShadow: "0 1px 3px rgba(6,4,2,1),0 0 14px rgba(6,4,2,0.95)",
                 }}
               >
-                // TEN HEADS · ONE ARROW
+                {"// TEN HEADS · ONE ARROW"}
               </p>
               <p
                 style={{
