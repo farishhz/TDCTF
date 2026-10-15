@@ -58,7 +58,7 @@ export default function PinakaNavbar() {
     <header className="fixed top-2 sm:top-5 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300">
       {/* Floating Capsule Container */}
       <div
-        className={`pointer-events-auto relative w-full max-w-6xl rounded-2xl transition-all duration-300 ${
+        className={`pointer-events-auto relative w-full max-w-7xl rounded-2xl transition-all duration-300 ${
           scrolled
             ? "bg-[#060402]/95 backdrop-blur-xl shadow-[0_18px_44px_rgba(0,0,0,0.85)]"
             : "bg-[#060402]/85 backdrop-blur-md shadow-[0_12px_36px_rgba(0,0,0,0.7)]"
@@ -97,41 +97,40 @@ export default function PinakaNavbar() {
           style={{ border: "1px solid rgba(216, 168, 86, 0.28)" }}
         />
 
-        <div className="relative z-10 flex items-center justify-between px-3.5 sm:px-6 md:pl-12 md:pr-16 lg:pl-14 lg:pr-20 py-2.5 sm:py-3 h-14 sm:h-16">
-          {/* LEFT: TDCTF Brand Wordmark + SMKN 8 Jakarta Crest */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5 flex-shrink-0">
+        <div className="relative z-10 flex items-center justify-between px-3 sm:px-5 md:pl-12 md:pr-12 lg:pl-14 lg:pr-14 py-2 sm:py-2.5 h-14 sm:h-16 gap-2 sm:gap-4">
+          {/* LEFT: SMKN 8 Jakarta Crest + Vertical Divider + TDCTF Brand Wordmark */}
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            {/* SMKN 8 Jakarta Logo Crest - Clean, unbordered */}
+            <div className="flex items-center" title="SMKN 8 Jakarta - Host & Organizer">
+              <Image
+                src="/assets/smkn8logo.png"
+                alt="SMKN 8 Jakarta"
+                width={32}
+                height={32}
+                className="h-7 sm:h-8 w-auto object-contain drop-shadow-[0_0_8px_rgba(216,168,86,0.35)] select-none transition-transform hover:scale-105"
+              />
+            </div>
+
+            {/* Elegant Vertical Divider */}
+            <div className="h-5 w-[1px] bg-gradient-to-b from-transparent via-[#d8a856]/60 to-transparent" />
+
+            {/* TDCTF Brand Title */}
             <Link
               href="#home"
               onClick={(e) => handleSmoothScroll(e, "#home")}
-              className="group flex items-center gap-2.5"
+              className="group flex flex-col text-left justify-center cursor-pointer"
             >
-              <div className="flex flex-col text-left">
-                <span className="font-cinzel text-base sm:text-xl font-bold tracking-[0.14em] text-[#ffd282] group-hover:brightness-110 transition-all leading-none">
-                  TDCTF
-                </span>
-                <span className="text-[7.5px] sm:text-[9px] font-cinzel font-semibold tracking-[0.3em] text-[#d8a856] uppercase mt-0.5 opacity-90">
-                  EST. 2026
-                </span>
-              </div>
+              <span className="font-cinzel text-base sm:text-lg lg:text-xl font-bold tracking-[0.14em] text-[#ffd282] group-hover:brightness-110 transition-all leading-none">
+                TDCTF
+              </span>
+              <span className="text-[7.5px] sm:text-[8.5px] font-cinzel font-semibold tracking-[0.28em] text-[#d8a856] uppercase mt-0.5 opacity-90 leading-none">
+                EST. 2026
+              </span>
             </Link>
-
-            {/* Vertical Divider */}
-            <div className="h-5 w-[1px] bg-gradient-to-b from-transparent via-[#d8a856]/60 to-transparent" />
-
-            {/* SMKN 8 Jakarta Logo Crest - clean, unbordered */}
-            <div className="flex items-center">
-              <Image
-                src="/assets/smkn8logo.png"
-                alt="SMKN 8 Logo"
-                width={30}
-                height={30}
-                className="h-7 sm:h-8 w-auto object-contain drop-shadow-[0_0_8px_rgba(216,168,86,0.3)] select-none"
-              />
-            </div>
           </div>
 
-          {/* CENTER: Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 font-cinzel text-xs tracking-[0.12em]">
+          {/* CENTER: Navigation Links (Fluid, auto-centered with non-colliding responsive gaps) */}
+          <nav className="hidden lg:flex items-center justify-center gap-3 xl:gap-5 2xl:gap-7 font-cinzel text-[11px] xl:text-xs tracking-[0.08em] xl:tracking-[0.12em] flex-1 min-w-0">
             {navLinks.map((link) => {
               const isActive = activeHash === link.href
               return (
@@ -139,7 +138,7 @@ export default function PinakaNavbar() {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleSmoothScroll(e, link.href)}
-                  className={`relative py-1 transition-colors uppercase ${
+                  className={`relative py-1 whitespace-nowrap transition-colors uppercase ${
                     isActive
                       ? "text-[#ffd282] font-bold after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-[#ffd282] after:to-transparent"
                       : "text-[#cfc2ad] hover:text-[#ffd282]"
@@ -151,22 +150,22 @@ export default function PinakaNavbar() {
             })}
           </nav>
 
-          {/* RIGHT: Dynamic CTA Button, Scoreboard, Dev Config & TDCTF Logo */}
-          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 mr-4 md:mr-6 lg:mr-8">
-            {/* Dev Config Widget (Setup / Orchestrator / OG Image in localhost) */}
+          {/* RIGHT: Dev Config, Scoreboard, Dynamic CTA & TDCTF Logo */}
+          <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 flex-shrink-0">
+            {/* Dev Config Widget (Localhost / Dev setup) */}
             <DevConfig />
 
             {/* Arena / Scoreboard Quick Link on Desktop */}
             <Link
               href="/scoreboard"
-              className="hidden xl:flex items-center gap-1.5 font-cinzel text-xs text-[#d8a856] hover:text-[#ffd282] px-2.5 py-1 rounded border border-[#d8a856]/30 bg-[#d8a856]/10 transition-colors"
+              className="hidden xl:flex items-center gap-1.5 font-cinzel text-[11px] xl:text-xs text-[#d8a856] hover:text-[#ffd282] px-2.5 py-1 rounded border border-[#d8a856]/30 bg-[#d8a856]/10 transition-colors whitespace-nowrap"
             >
               <Trophy className="w-3.5 h-3.5 text-amber-400" />
               <span>SCOREBOARD</span>
             </Link>
 
             {/* Dynamic CTA: Enter Arena if logged in, Login if guest */}
-            <div>
+            <div className="flex-shrink-0">
               {user ? (
                 <Link
                   href="/challenges"
@@ -177,7 +176,7 @@ export default function PinakaNavbar() {
                     alt="Enter Arena"
                     width={124}
                     height={38}
-                    className="h-8 sm:h-9 w-auto object-contain drop-shadow-[0_0_12px_rgba(216,168,86,0.4)] group-hover:drop-shadow-[0_0_20px_rgba(216,168,86,0.7)] transition-all"
+                    className="h-7 sm:h-8 lg:h-8.5 w-auto object-contain drop-shadow-[0_0_12px_rgba(216,168,86,0.4)] group-hover:drop-shadow-[0_0_20px_rgba(216,168,86,0.7)] transition-all"
                   />
                 </Link>
               ) : (
@@ -190,26 +189,26 @@ export default function PinakaNavbar() {
                     alt="Login"
                     width={104}
                     height={34}
-                    className="h-7 sm:h-8 w-auto object-contain drop-shadow-[0_0_10px_rgba(216,168,86,0.35)] group-hover:drop-shadow-[0_0_18px_rgba(216,168,86,0.65)] transition-all"
+                    className="h-7 sm:h-8 lg:h-8.5 w-auto object-contain drop-shadow-[0_0_10px_rgba(216,168,86,0.35)] group-hover:drop-shadow-[0_0_18px_rgba(216,168,86,0.65)] transition-all"
                   />
                 </Link>
               )}
             </div>
 
-            {/* TDCTF Brand Mark Logo on the Far Right */}
-            <div className="flex items-center pl-1 relative z-30">
-              <div className="h-5 w-[1px] bg-gradient-to-b from-transparent via-[#d8a856]/50 to-transparent mr-2.5" />
+            {/* TDCTF Brand Mark Emblem on the Far Right */}
+            <div className="flex items-center flex-shrink-0 pl-0.5 sm:pl-1">
+              <div className="h-5 w-[1px] bg-gradient-to-b from-transparent via-[#d8a856]/50 to-transparent mr-2 sm:mr-2.5" />
               <Link
                 href="#home"
                 onClick={(e) => handleSmoothScroll(e, "#home")}
-                className="group flex items-center transition-transform duration-200 hover:scale-110 active:scale-95"
-                title="TDCTF - Capture The Flag"
+                className="group flex items-center justify-center transition-transform duration-200 hover:scale-110 active:scale-95"
+                title="TDCTF Official Logo"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/assets/tdctf-mark.png"
                   alt="TDCTF Logo"
-                  className="h-7 w-auto object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.7)] group-hover:drop-shadow-[0_0_16px_rgba(255,210,130,1)] transition-all select-none"
+                  className="h-6 sm:h-7 lg:h-7.5 w-auto object-contain drop-shadow-[0_0_8px_rgba(255,210,130,0.5)] group-hover:drop-shadow-[0_0_16px_rgba(255,210,130,1)] transition-all select-none"
                 />
               </Link>
             </div>
@@ -218,7 +217,7 @@ export default function PinakaNavbar() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation"
-              className="lg:hidden p-1.5 sm:p-2 text-[#ffd282] hover:text-white rounded-lg border border-[#d8a856]/40 bg-black/50 transition-colors"
+              className="lg:hidden p-1.5 sm:p-2 text-[#ffd282] hover:text-white rounded-lg border border-[#d8a856]/40 bg-black/50 transition-colors flex-shrink-0"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
