@@ -8,27 +8,27 @@ export const PAGE_BACKGROUNDS = {
     opacity: 15,
   },
   challenges: {
-    url: '/fantasy-bg.png',
-    opacity: 12,
+    url: '/assets/baclgroundchen.png',
+    opacity: 20,
   },
   scoreboard: {
-    url: '/fantasy-bg.png',
-    opacity: 12,
+    url: '/assets/baclgroundchen.png',
+    opacity: 16,
   },
   teams: {
-    url: '/fantasy-bg.png',
-    opacity: 10,
+    url: '/assets/baclgroundchen.png',
+    opacity: 14,
   },
   rules: {
-    url: '/fantasy-bg.png',
-    opacity: 10,
+    url: '/assets/baclgroundchen.png',
+    opacity: 14,
   },
   profile: {
-    url: '/fantasy-bg.png',
-    opacity: 10,
+    url: '/assets/baclgroundchen.png',
+    opacity: 14,
   },
   user: {
-    url: '/fantasy-bg.png',
-    opacity: 10,
+    url: '/assets/baclgroundchen.png',
+    opacity: 14,
   },
 }

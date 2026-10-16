@@ -110,10 +110,44 @@ export default function ChallengesPage() {
 
   return (
     <PageBackground
-      className="flex flex-col"
-      selectionClassName="selection:bg-blue-500/30"
+      className="flex flex-col relative min-h-screen bg-[#060402]"
+      selectionClassName="selection:bg-amber-500/30 selection:text-amber-200"
       showOrbs={false}
+      backgroundUrl="/assets/baclgroundchen.png"
+      backgroundOpacity={22}
     >
+      {/* Ambient Citadel Scrim & Radial Vignette: keeps cards crisp and high-contrast */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0"
+        aria-hidden="true"
+        style={{
+          background:
+            'radial-gradient(ellipse 95% 85% at 50% 25%, transparent 25%, rgba(6,4,2,0.65) 70%, #060402 100%)',
+        }}
+      />
+
+      {/* Ambient Guardian Archer (Lord Rama) — Pinned in bottom-right corner, non-intrusive silhouette */}
+      <div
+        className="fixed -right-2 -bottom-2 pointer-events-none z-0 select-none hidden md:block"
+        aria-hidden="true"
+        style={{
+          width: 'clamp(200px, 22vw, 420px)',
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/intro-ram-640-_D78Fetc.webp"
+          alt=""
+          className="w-full h-auto object-contain opacity-20 lg:opacity-25 transition-opacity duration-500 drop-shadow-[0_0_35px_rgba(216,168,86,0.22)]"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to top, rgba(0,0,0,1) 80%, transparent 100%), linear-gradient(to left, rgba(0,0,0,1) 85%, transparent 100%)',
+            maskImage:
+              'linear-gradient(to top, rgba(0,0,0,1) 80%, transparent 100%), linear-gradient(to left, rgba(0,0,0,1) 85%, transparent 100%)',
+          }}
+        />
+      </div>
+
       <main className="flex-1 flex flex-col relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4 pb-8 lg:pt-6 lg:pb-10 [scrollbar-gutter:stable]">
           {/* {renderDeferredDecorations && <ChallengeWatermark />} */}
