@@ -13,11 +13,7 @@ import {
 } from '../lib/challenge-tour-steps'
 import ChallengesTabPanel from './challenges-page/ChallengesTabPanel'
 import EventsTabPanel from './challenges-page/EventsTabPanel'
-
-const ChallengeDialogs = dynamic(() => import('./challenges-page/ChallengeDialogs'), {
-  ssr: false,
-  loading: () => null,
-})
+import ChallengeDialogs from './challenges-page/ChallengeDialogs'
 
 const ChallengeWatermark = dynamic(() => import('./challenges-page/ChallengeWatermark'), {
   ssr: false,
@@ -128,17 +124,24 @@ export default function ChallengesPage() {
 
       {/* Epic Full-Width Panoramic Duel (Rama draws Pinaka bow against Ravana) */}
       <div
-        className="fixed left-0 right-0 bottom-0 pointer-events-none z-0 flex items-end justify-center select-none overflow-hidden"
+        className="fixed left-0 right-0 bottom-0 pointer-events-none z-0 flex items-end justify-center select-none overflow-hidden [contain:paint] [transform:translateZ(0)]"
         aria-hidden="true"
         style={{
           height: 'clamp(320px, 48vw, 720px)',
         }}
       >
+        {/* Ambient warm glow layer (replaces heavy drop-shadow filter) */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,120,40,0.18) 0%, transparent 70%)',
+          }}
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/assets/intro-duel-1200-DheBpw2R.webp"
           alt=""
-          className="w-full h-full object-contain md:object-cover object-bottom opacity-45 lg:opacity-55 transition-opacity duration-500 drop-shadow-[0_0_60px_rgba(255,120,40,0.35)]"
+          className="w-full h-full object-contain md:object-cover object-bottom opacity-45 lg:opacity-55 transition-opacity duration-300"
           style={{
             WebkitMaskImage:
               'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.65) 22%, #000 100%)',
@@ -169,7 +172,7 @@ export default function ChallengesPage() {
           )}
         </div>
       </main>
-      {renderDialogs && <ChallengeDialogs data={data} />}
+      <ChallengeDialogs data={data} />
       {renderDeferredDecorations && renderJoyride && <ChallengeJoyride />}
     </PageBackground>
   )

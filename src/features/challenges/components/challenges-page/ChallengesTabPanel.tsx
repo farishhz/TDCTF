@@ -1,5 +1,6 @@
 'use client'
 
+import React, { memo } from 'react'
 import APP from '@/config'
 import { useSystemSettings } from '@/shared/contexts/SystemSettingsContext'
 import type { useChallengesPageData } from '../../hooks/useChallengesPageData'
@@ -16,7 +17,7 @@ type ChallengesTabPanelProps = {
   data: ChallengesPageData
 }
 
-export default function ChallengesTabPanel({
+function ChallengesTabPanelComponent({
   data,
 }: ChallengesTabPanelProps) {
   const { settings } = useSystemSettings()
@@ -24,7 +25,7 @@ export default function ChallengesTabPanel({
 
   return (
     <div className="flex flex-col gap-4 xl:grid xl:grid-cols-[176px_minmax(0,1fr)] xl:gap-8 2xl:gap-10 xl:items-start">
-      <div className="relative z-30 flex flex-col gap-4 xl:sticky xl:top-[80px] xl:self-start 2xl:gap-5 [will-change:transform]">
+      <div className="relative z-30 flex flex-col gap-4 xl:sticky xl:top-[80px] xl:self-start 2xl:gap-5">
         <ChallengePageTabs
           currentTab={data.currentTab}
           onTabChange={data.setCurrentTab}
@@ -43,7 +44,7 @@ export default function ChallengesTabPanel({
         />
       </div>
 
-      <div className="min-w-0 space-y-4 2xl:space-y-5 [will-change:transform]">
+      <div className="min-w-0 space-y-4 2xl:space-y-5">
         <ChallengeFilterBar
           filters={data.filters}
           events={data.enrichedEvents}
@@ -98,3 +99,26 @@ export default function ChallengesTabPanel({
     </div>
   )
 }
+
+const ChallengesTabPanel = memo(ChallengesTabPanelComponent, (prevProps, nextProps) => {
+  const p = prevProps.data
+  const n = nextProps.data
+
+  return (
+    p.currentTab === n.currentTab &&
+    p.eventId === n.eventId &&
+    p.sortMode === n.sortMode &&
+    p.layoutMode === n.layoutMode &&
+    p.initialLoading === n.initialLoading &&
+    p.eventMembershipLoading === n.eventMembershipLoading &&
+    p.eventJoinBlocked === n.eventJoinBlocked &&
+    p.challenges === n.challenges &&
+    p.filteredChallenges === n.filteredChallenges &&
+    p.filters === n.filters &&
+    p.filterSettings === n.filterSettings &&
+    p.user === n.user &&
+    p.openChallenge === n.openChallenge
+  )
+})
+
+export default ChallengesTabPanel

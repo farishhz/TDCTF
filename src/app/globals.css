@@ -137,23 +137,20 @@ pre code {
 
   .challenge-card-reveal,
   .event-card-reveal {
-    animation: challenge-card-reveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: challenge-card-reveal 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: var(--card-reveal-delay, var(--challenge-reveal-delay, 0ms));
-    will-change: opacity, transform;
   }
 }
 
 @keyframes challenge-card-reveal {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
-    filter: blur(2px);
+    transform: translateY(6px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: translateY(0);
   }
 }
 
@@ -162,7 +159,6 @@ pre code {
   .challenge-card-reveal,
   .event-card-reveal {
     animation: none;
-    will-change: auto;
   }
 }
 

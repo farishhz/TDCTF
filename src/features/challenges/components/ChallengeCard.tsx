@@ -66,37 +66,36 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
       key={challenge.id}
       role={isMaintenance ? undefined : 'button'}
       tabIndex={isMaintenance ? undefined : 0}
-      className={`relative w-full h-full group ${isMaintenance ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-105 hover:z-50'} transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950
+      className={`relative w-full h-full group ${isMaintenance ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-[1.03] hover:z-30'} transition-transform transition-opacity duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 select-none
         ${isAnySolved ? 'opacity-55 hover:opacity-85' : 'opacity-100'}`}
       style={{ transformOrigin: 'center' }}
       onClick={isMaintenance ? undefined : handleOpen}
-      onMouseDown={(event) => event.preventDefault()}
       onKeyDown={handleKeyDown}
     >
       {/* Hover Glow Overlay */}
-      <div className={`absolute inset-0 rounded-2xl transition-all duration-500 pointer-events-none
+      <div className={`absolute inset-0 rounded-2xl transition-all duration-300 pointer-events-none
         ${isSolved ? 'group-hover:bg-green-500/[0.08]' :
           isTeamSolved ? 'group-hover:bg-purple-500/[0.08]' :
             cardHover.glowHover}`} />
 
       {/* Top Accent Line — only for unsolved */}
       {!isAnySolved && !isMaintenance && (
-        <div className={`absolute top-0 left-4 right-4 h-[2px] rounded-full bg-gradient-to-r from-transparent ${cardHover.accentLine} to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+        <div className={`absolute top-0 left-4 right-4 h-[2px] rounded-full bg-gradient-to-r from-transparent ${cardHover.accentLine} to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
       )}
 
-      <div className={`relative h-full flex flex-col p-4 md:p-5 rounded-2xl border backdrop-blur-xl transition-all duration-400 z-0
+      <div className={`relative h-full flex flex-col p-4 md:p-5 rounded-2xl border transition-colors duration-200 z-0
         ${isMaintenance
-          ? 'bg-amber-500/[0.02] border-amber-500/20 dark:border-amber-500/10 border-dashed shadow-none'
+          ? 'bg-amber-500/[0.04] border-amber-500/20 dark:border-amber-500/10 border-dashed shadow-none'
           : isSolved
-            ? 'bg-gradient-to-b from-gray-800/70 to-gray-900/80 border-green-500/30 dark:border-green-500/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]'
+            ? 'bg-[#0f1722]/95 dark:bg-[#09121a]/95 border-green-500/30 dark:border-green-500/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]'
             : isTeamSolved
-              ? 'bg-gradient-to-b from-gray-800/70 to-gray-900/80 border-purple-500/30 dark:border-purple-500/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]'
-              : 'bg-gradient-to-b from-gray-800/60 to-gray-900/80 border-white/15 dark:border-white/10 shadow-[0_4px_20px_0_rgba(0,0,0,0.2),inset_0_1px_1px_rgba(255,255,255,0.15)] group-hover:border-white/30 dark:group-hover:border-white/20 group-hover:shadow-[0_12px_36px_0_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)]'}`}
+              ? 'bg-[#140f22]/95 dark:bg-[#0f091a]/95 border-purple-500/30 dark:border-purple-500/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]'
+              : 'bg-[#0d131d]/95 dark:bg-[#070b10]/95 border-white/10 dark:border-white/10 shadow-[0_4px_16px_rgba(0,0,0,0.35)] group-hover:border-white/25 group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.5)]'}`}
       >
 
         {/* Subtle Background Category Icon */}
-        <div className={`absolute right-0 bottom-0 pointer-events-none z-0 overflow-hidden rounded-br-2xl transition-transform duration-500 ${categoryIconColor}
-          ${isAnySolved ? 'opacity-[0.04]' : 'opacity-[0.15] group-hover:opacity-[0.22] group-hover:scale-105 transition-all'}`}>
+        <div className={`absolute right-0 bottom-0 pointer-events-none z-0 overflow-hidden rounded-br-2xl transition-transform duration-300 ${categoryIconColor}
+          ${isAnySolved ? 'opacity-[0.04]' : 'opacity-[0.14] group-hover:opacity-[0.22] group-hover:scale-105'}`}>
           <CategoryIcon size={110} strokeWidth={1.2} />
         </div>
 
@@ -117,8 +116,8 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
         <div className="relative flex-1 flex flex-col z-10">
           {/* Maintenance Overlay Info */}
           {isMaintenance && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 bg-white/70 dark:bg-gray-950 backdrop-blur-[4px] rounded-xl pointer-events-none">
-              <p className="text-[10px] font-black text-center px-4 text-amber-600 dark:text-amber-500 leading-relaxed uppercase tracking-wider">
+            <div className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/80 rounded-xl pointer-events-none">
+              <p className="text-[10px] font-black text-center px-4 text-amber-500 leading-relaxed uppercase tracking-wider">
                 This service is currently unavailable. Points remain awarded to those who solved it.
               </p>
             </div>
@@ -137,8 +136,8 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
                   <div className="flex items-center gap-1 min-w-0">
                     <div
                       title={parent}
-                      className={`min-w-0 truncate whitespace-nowrap text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-md transition-all duration-300 ${categoryBadgeColor}
-                      opacity-50 group-hover:opacity-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]`}
+                      className={`min-w-0 truncate whitespace-nowrap text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border border-white/10 transition-colors duration-200 ${categoryBadgeColor}
+                      opacity-70 group-hover:opacity-100`}
                     >
                       {parent}
                     </div>
@@ -149,8 +148,8 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
                         </span>
                         <div
                           title={sub}
-                          className={`min-w-0 truncate whitespace-nowrap text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-md transition-all duration-300 ${categoryBorderColor} ${categoryIconColor}
-                          opacity-40 group-hover:opacity-90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]`}
+                          className={`min-w-0 truncate whitespace-nowrap text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border border-white/10 transition-colors duration-200 ${categoryBorderColor} ${categoryIconColor}
+                          opacity-60 group-hover:opacity-100`}
                         >
                           {sub}
                         </div>
@@ -159,8 +158,6 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
                   </div>
                 );
               })()}
-
-
             </div>
 
             {/* RIGHT: Points */}

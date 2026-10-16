@@ -58,7 +58,7 @@ export default function PageBackground({
     <div className={cn(PAGE_BG_BASE_CLASS, selectionClassName, className)}>
       {/* Custom background image layer */}
       {resolvedUrl && (
-        <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <div className="fixed inset-0 z-0 pointer-events-none [contain:paint] [transform:translateZ(0)]" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={resolvedUrl}
