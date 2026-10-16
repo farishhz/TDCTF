@@ -13,6 +13,7 @@ import AnnouncementStatsCards from './AnnouncementStatsCards'
 import AnnouncementTable from './AnnouncementTable'
 import AnnouncementFormDialog from './AnnouncementFormDialog'
 import AnnouncementPreviewModal from './AnnouncementPreviewModal'
+import SolveNotificationTester from './SolveNotificationTester'
 
 export default function AdminAnnouncementsPage() {
   const [items, setItems] = useState<AnnouncementItem[]>([])
@@ -104,6 +105,9 @@ export default function AdminAnnouncementsPage() {
             </Button>
           </div>
         </div>
+
+        {/* Real-time Solve & First Blood Notification Simulator */}
+        <SolveNotificationTester />
 
         {/* Statistics Cards */}
         <AnnouncementStatsCards stats={stats} loading={loading} />

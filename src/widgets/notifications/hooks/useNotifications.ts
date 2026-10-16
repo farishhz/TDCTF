@@ -342,6 +342,50 @@ export function useNotifications() {
     }
   }, [user, solveSoundEnabled])
 
+  // Test solve notification listener for admin / development testing
+  useEffect(() => {
+    const handleTestSolve = (event: Event) => {
+      const customEvent = event as CustomEvent<{
+        username?: string
+        challenge?: string
+        isFirstBlood?: boolean
+        picture?: string | null
+        points?: number
+        teamName?: string | null
+        playSound?: boolean
+      }>
+      const detail = customEvent.detail || {}
+      const toastId = `solve-test-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+      const isFirstBlood = Boolean(detail.isFirstBlood)
+      const username = detail.username || (isFirstBlood ? 'ZeroDayHunter' : 'CyberPhantom')
+      const challenge = detail.challenge || (isFirstBlood ? 'Kernel Memory Corruption' : 'Binary Exploitation 101')
+      const points = detail.points ?? (isFirstBlood ? 500 : 250)
+      const teamName = detail.teamName ?? (isFirstBlood ? 'BloodHounds' : 'GhostSec')
+      const picture = detail.picture ?? null
+
+      setSolveToasts(prev => [...prev, { id: toastId, username, challenge, isFirstBlood, picture, points, teamName }])
+
+      if (detail.playSound !== false) {
+        try {
+          triggerAudioDuck(isFirstBlood ? 3800 : 2800)
+          const soundFile = isFirstBlood ? '/sounds/first-blood.mp3' : '/sounds/notif_solves.mp3'
+          const audio = new Audio(soundFile)
+          audio.volume = isFirstBlood ? 0.65 : 0.55
+          audio.play().catch(() => {})
+        } catch {}
+      }
+
+      setTimeout(() => {
+        setSolveToasts(prev => prev.filter(t => t.id !== toastId))
+      }, 12000)
+    }
+
+    window.addEventListener('tdctf:test-solve-toast', handleTestSolve)
+    return () => {
+      window.removeEventListener('tdctf:test-solve-toast', handleTestSolve)
+    }
+  }, [])
+
   return {
     notifOpen,
     setNotifOpen,
