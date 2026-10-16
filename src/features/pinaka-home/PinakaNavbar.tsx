@@ -6,6 +6,7 @@ import Image from "next/image"
 import { Menu, X, Shield, Terminal, Trophy } from "lucide-react"
 import { useAuth } from "@/shared/contexts/AuthContext"
 import DevConfig from "@/widgets/dev-config"
+import { playHeadshotSound } from "@/shared/lib/sound"
 
 export default function PinakaNavbar() {
   const { user } = useAuth()
@@ -160,6 +161,7 @@ export default function PinakaNavbar() {
               {user ? (
                 <Link
                   href="/challenges"
+                  onClick={() => playHeadshotSound()}
                   className="group relative inline-flex items-center transition-transform duration-200 hover:scale-105 active:scale-95"
                 >
                   <Image
@@ -174,6 +176,7 @@ export default function PinakaNavbar() {
               ) : (
                 <Link
                   href="/login"
+                  onClick={() => playHeadshotSound()}
                   className="group relative inline-flex items-center transition-transform duration-200 hover:scale-105 active:scale-95"
                 >
                   <Image
@@ -243,7 +246,10 @@ export default function PinakaNavbar() {
               </Link>
               <Link
                 href="/challenges"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  playHeadshotSound()
+                  setMobileMenuOpen(false)
+                }}
                 className="flex items-center gap-1.5 text-[#ffd282] text-xs"
               >
                 <Terminal className="w-3.5 h-3.5 text-amber-400" />

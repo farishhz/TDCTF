@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useAuth } from "@/shared/contexts/AuthContext"
+import { playHeadshotSound } from "@/shared/lib/sound"
 
 /**
  * PinakaStage — exact 1:1 clone of pinakactf.com hero+duel stage.
@@ -462,6 +463,7 @@ export default function PinakaStage() {
                   {user ? (
                     <Link
                       href="/challenges"
+                      onClick={() => playHeadshotSound()}
                       style={{
                         display: "block",
                         width: "clamp(190px,24vw,380px)",
@@ -492,6 +494,7 @@ export default function PinakaStage() {
                     <>
                       <Link
                         href="/register"
+                        onClick={() => playHeadshotSound()}
                         style={{
                           display: "block",
                           width: "clamp(190px,24vw,380px)",
@@ -521,6 +524,7 @@ export default function PinakaStage() {
                       </Link>
                       <Link
                         href="/login"
+                        onClick={() => playHeadshotSound()}
                         style={{
                           display: "block",
                           width: "clamp(150px,18vw,290px)",

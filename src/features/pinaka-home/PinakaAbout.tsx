@@ -4,6 +4,7 @@ import React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
+import { playHeadshotSound } from "@/shared/lib/sound"
 
 export default function PinakaAbout() {
   return (
@@ -47,7 +48,12 @@ export default function PinakaAbout() {
               Organised with honor by <em className="tdctf-em">Vocational High School 8, Jakarta (SMK Negeri 8 Jakarta)</em>, this battlefield stands as a proving ground for Indonesia&#39;s next-generation cyber defense champions.
             </p>
           </div>
-          <Link href="/register" className="tdctf-cta-btn" style={{ display:"inline-flex", alignItems:"center", gap:12, padding:"15px 30px", fontFamily:"'Cinzel',serif", fontSize:18, letterSpacing:"0.14em", textTransform:"uppercase", color:"#1a1206", background:"linear-gradient(180deg,#e7c078,#c99a54)", borderRadius:8, transition:"transform 0.2s ease,box-shadow 0.2s ease", boxShadow:"0 8px 24px rgba(201,154,84,0.18)", textDecoration:"none" }}>
+          <Link
+            href="/register"
+            onClick={() => playHeadshotSound()}
+            className="tdctf-cta-btn"
+            style={{ display:"inline-flex", alignItems:"center", gap:12, padding:"15px 30px", fontFamily:"'Cinzel',serif", fontSize:18, letterSpacing:"0.14em", textTransform:"uppercase", color:"#1a1206", background:"linear-gradient(180deg,#e7c078,#c99a54)", borderRadius:8, transition:"transform 0.2s ease,box-shadow 0.2s ease", boxShadow:"0 8px 24px rgba(201,154,84,0.18)", textDecoration:"none" }}
+          >
             REGISTER NOW
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" style={{width:16,height:16}}><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </Link>
