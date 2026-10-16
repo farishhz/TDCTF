@@ -14,6 +14,7 @@ import {
 import ChallengesTabPanel from './challenges-page/ChallengesTabPanel'
 import EventsTabPanel from './challenges-page/EventsTabPanel'
 import ChallengeDialogs from './challenges-page/ChallengeDialogs'
+import ChallengeSoundtrack from './ChallengeSoundtrack'
 
 const ChallengeWatermark = dynamic(() => import('./challenges-page/ChallengeWatermark'), {
   ssr: false,
@@ -173,6 +174,7 @@ export default function ChallengesPage() {
         </div>
       </main>
       <ChallengeDialogs data={data} />
+      <ChallengeSoundtrack />
       {renderDeferredDecorations && renderJoyride && <ChallengeJoyride />}
     </PageBackground>
   )

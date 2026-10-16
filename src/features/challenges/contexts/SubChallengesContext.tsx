@@ -10,6 +10,7 @@ import {
   type SubmitSubChallengesResult,
 } from '@/features/challenges/services/sub-challenges.service'
 import { useAuth } from '@/shared/contexts/AuthContext'
+import { triggerAudioDuck } from '@/shared/lib/sound'
 
 type SubChallengeState = {
   loaded: boolean
@@ -259,10 +260,12 @@ export function SubChallengesProvider({ children }: { children: React.ReactNode 
     const hasIncorrect = Object.values(normalizedResults).some((value) => value === false)
 
     if (hasNewCorrect) {
+      triggerAudioDuck(2800)
       const audio = new Audio('/sounds/tasks_succes.mp3')
       audio.volume = 0.8
       audio.play().catch(() => {})
     } else if (hasIncorrect) {
+      triggerAudioDuck(2200)
       const audio = new Audio('/sounds/tasks_incorect.mp3')
       audio.volume = 0.5
       audio.play().catch(() => {})

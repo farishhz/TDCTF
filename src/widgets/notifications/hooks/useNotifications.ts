@@ -20,6 +20,7 @@ import {
 import { fetchActiveAnnouncements } from '@/features/announcements'
 import { useAuth } from '@/shared/contexts/AuthContext'
 import { useTheme } from '@/shared/contexts/ThemeContext'
+import { triggerAudioDuck } from '@/shared/lib/sound'
 
 export function useNotifications() {
   const { user } = useAuth()
@@ -262,6 +263,7 @@ export function useNotifications() {
       setTimeout(() => setNotifToasts(prev => prev.filter(t => t.id !== toastId)), 15000)
 
       try {
+        triggerAudioDuck(2800)
         const audio = new Audio('/sounds/notif.mp3')
         audio.volume = 0.5
         audio.play()
@@ -323,6 +325,7 @@ export function useNotifications() {
 
       if (solveSoundEnabled && (isFirstBlood || username !== user.username)) {
         try {
+          triggerAudioDuck(isFirstBlood ? 3800 : 2800)
           const soundFile = isFirstBlood ? '/sounds/first-blood.mp3' : '/sounds/notif_solves.mp3';
           const audio = new Audio(soundFile)
           audio.volume = isFirstBlood ? 0.6 : 0.5

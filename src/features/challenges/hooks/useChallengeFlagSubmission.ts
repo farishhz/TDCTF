@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { submitFlag, getMyFlagSubmissionStats } from '@/shared/lib'
+import { triggerAudioDuck } from '@/shared/lib/sound'
 import type { User } from '@/shared/types'
 import type { KeyedBooleanMap, KeyedFlagFeedbackMap, KeyedStringMap } from '../types'
 
@@ -114,6 +115,7 @@ export function useChallengeFlagSubmission({
         if (typeof window !== 'undefined') {
           window.dispatchEvent(new CustomEvent('challenge-solved-event', { detail: { challengeId } }))
         }
+        triggerAudioDuck(2800)
         const audio = new Audio('/sounds/succes.wav')
         audio.volume = 0.3
         audio.play().catch(() => {})
@@ -137,6 +139,7 @@ export function useChallengeFlagSubmission({
         })
         setFlagInputs((prev) => ({ ...prev, [challengeId]: '' }))
       } else {
+        triggerAudioDuck(2200)
         const audio = new Audio('/sounds/incorect.mp3')
         audio.volume = 0.3
         audio.play().catch(() => {})

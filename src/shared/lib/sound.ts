@@ -43,3 +43,18 @@ export function playHeadshotSound(volume = 0.45): void {
     // Graceful fallback if audio is not supported in environment
   }
 }
+
+/**
+ * Triggers an audio ducking event to smoothly lower background soundtrack volume
+ * when a foreground sound effect or notification chime plays, preventing sound collision.
+ *
+ * @param durationMs Duration in ms before restoring full volume (default 2800ms)
+ */
+export function triggerAudioDuck(durationMs = 2800): void {
+  if (typeof window === "undefined") return
+  window.dispatchEvent(
+    new CustomEvent("tdctf-audio-duck", {
+      detail: { durationMs },
+    })
+  )
+}
