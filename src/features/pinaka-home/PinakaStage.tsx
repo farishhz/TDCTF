@@ -29,6 +29,7 @@ export default function PinakaStage() {
   const duelRef = useRef<HTMLDivElement>(null)
   const sceneBoxRef = useRef<HTMLDivElement>(null)
   const copyRef = useRef<HTMLDivElement>(null)
+  const scrimRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const wrapper = wrapperRef.current
@@ -39,95 +40,160 @@ export default function PinakaStage() {
     const duel = duelRef.current
     const sceneBox = sceneBoxRef.current
     const copy = copyRef.current
-    if (!wrapper || !hero || !ram || !sceneBox || !copy) return
+    const scrim = scrimRef.current
+    if (!wrapper || !hero || !ram || !sceneBox || !copy || !duel) return
+
+    let ticking = false
+
+    const progressBetween = (val: number, start: number, end: number) => {
+      if (val <= start) return 0
+      if (val >= end) return 1
+      return (val - start) / (end - start)
+    }
+
+    // Easing helpers matching GSAP power1 and power2
+    const easeQuadIn = (t: number) => t * t
+    const easeQuadOut = (t: number) => t * (2 - t)
 
     const update = () => {
+      ticking = false
       const rect = wrapper.getBoundingClientRect()
       const vh = window.innerHeight
-      // scrolled = how far past the wrapper top (0 at start, vh at end)
+      // Pinned duration matches pinakactf.com (3.6 * innerHeight)
+      const maxScroll = vh * 3.6
       const scrolled = -rect.top
-      const p = Math.max(0, Math.min(1, scrolled / vh))
+      const p = Math.max(0, Math.min(1, scrolled / maxScroll))
 
-      // HERO: base pointer events
-      hero.style.pointerEvents = p > 0.6 ? "none" : "auto"
+      // 1. CUE ("DESCEND"): pinakactf [0.3, 1.2] in 10 units -> [0.03, 0.12]
+      if (scrollCue) {
+        const tCue = progressBetween(p, 0.03, 0.12)
+        const cueOpacity = Math.max(0, 1 - tCue)
+        const cueY = -tCue * 40
+        scrollCue.style.opacity = String(cueOpacity)
+        scrollCue.style.transform = `translateY(${cueY}px)`
+        scrollCue.style.visibility = cueOpacity <= 0 ? "hidden" : "visible"
+      }
 
-      // BRAND (Logo TDCTFIntro + Register / Enter Arena / Login Buttons):
-      // Smoothly rises UPWARDS (-translateY) and fades out with cubic ease
+      // 2. RAM ARCHER: pinakactf ramOut [0.8, 3.4] -> [0.08, 0.34], ramFade [2.2, 3.4] -> [0.22, 0.34]
+      // xPercent moves 0% -> 130% to the right with power2.in, fades out
+      const tRamMove = progressBetween(p, 0.08, 0.34)
+      const tRamFade = progressBetween(p, 0.22, 0.34)
+      const ramXPercent = easeQuadIn(tRamMove) * 130
+      const ramOpacity = Math.max(0, 1 - easeQuadIn(tRamFade))
+      ram.style.transform = `translateX(${ramXPercent}%)`
+      ram.style.opacity = String(ramOpacity)
+      ram.style.visibility = ramOpacity <= 0 ? "hidden" : "visible"
+
+      // 3. BRAND (Emblem + CTA Buttons): pinakactf brand [1.2, 3.6] -> [0.12, 0.36]
+      // y moves 0 -> -vh * 0.35 with power1.in, autoAlpha: 1 -> 0
       if (brand) {
-        const brandY = -p * 180 // moves upwards into sky
-        const brandFadeProgress = Math.min(1, p * 1.45)
-        const brandOpacity = Math.max(0, 1 - Math.pow(brandFadeProgress, 1.35))
+        const tBrand = progressBetween(p, 0.12, 0.36)
+        const brandY = -easeQuadIn(tBrand) * (vh * 0.35)
+        const brandOpacity = Math.max(0, 1 - easeQuadIn(tBrand))
         brand.style.transform = `translateY(${brandY}px)`
         brand.style.opacity = String(brandOpacity)
-        brand.style.pointerEvents = p > 0.45 ? "none" : "auto"
+        brand.style.visibility = brandOpacity <= 0 ? "hidden" : "visible"
+        brand.style.pointerEvents = brandOpacity < 0.3 ? "none" : "auto"
       }
 
-      // RAM ARCHER (intro-ram-640-_D78Fetc.webp):
-      // Glides smoothly to the RIGHT (positive X), stays visible longer, smooth easing
-      const ramX = Math.pow(p, 0.95) * 240 // moves to the RIGHT smoothly
-      const ramY = -Math.pow(p, 1.1) * 20  // gentle natural float
-      const ramFadeProgress = Math.min(1, p * 1.05)
-      const ramOpacity = Math.max(0, 1 - Math.pow(ramFadeProgress, 1.7))
-      ram.style.transform = `translate(${ramX}px, ${ramY}px)`
-      ram.style.opacity = String(ramOpacity)
+      // Base hero layer pointer events
+      hero.style.pointerEvents = p > 0.36 ? "none" : "auto"
 
-      // SCROLL CUE: slides up and fades
-      if (scrollCue) {
-        const cueY = -p * 60
-        const cueOpacity = Math.max(0, 1 - p * 3.5)
-        scrollCue.style.transform = `translateY(${cueY}px)`
-        scrollCue.style.opacity = String(cueOpacity)
-      }
+      // 4. DUEL: pinakactf duel [3.4, 7.4] -> [0.34, 0.74], duelFadeIn [3.4, 5.4] -> [0.34, 0.54], duelOut [8.8, 10.0] -> [0.88, 1.0]
+      // yPercent: 100% -> 0% (rises from bottom), scale: 1.08 -> 1.0 with power2.out
+      // duel stays FULLY VISIBLE at 100% opacity between p=0.54 and p=0.88!
+      // duelOut dims gently to 0.75 (does NOT vanish!)
+      const tDuelRise = progressBetween(p, 0.34, 0.74)
+      const tDuelFadeIn = progressBetween(p, 0.34, 0.54)
+      const tDuelOut = progressBetween(p, 0.88, 1.0)
 
-      // DUEL LAYER: starts hidden at p=0, smoothly rises and fades in on scroll
-      if (duel) {
-        if (p <= 0.04) {
-          duel.style.opacity = "0"
-          duel.style.transform = "translateY(50px)"
-        } else {
-          const dp = Math.min(1, (p - 0.04) / 0.45)
-          const duelOpacity = Math.pow(dp, 1.25)
-          const duelY = (1 - dp) * 50
-          duel.style.opacity = String(duelOpacity)
-          duel.style.transform = `translateY(${duelY}px)`
-        }
-      }
+      const duelYPercent = (1 - easeQuadOut(tDuelRise)) * 100
+      const duelScale = 1.08 - easeQuadOut(tDuelRise) * 0.08
 
-      // SCENE BOX: subtle settling scale from 1.04 down to 1.0 (never shrink below 1.0 so width is always full screen)
-      const scale = Math.max(1, 1.04 - p * 0.04)
-      sceneBox.style.transform = `scale(${scale})`
-
-      // COPY: hidden until p > 0.3, then fades+slides in
-      if (p > 0.3) {
-        const cp = Math.min(1, (p - 0.3) / 0.4)
-        copy.style.visibility = "visible"
-        copy.style.opacity = String(cp)
-        copy.style.transform = `translate(-50%, ${(1 - cp) * 30}px)`
+      let duelOpacity = 0
+      if (p < 0.34) {
+        duelOpacity = 0
+      } else if (p <= 0.54) {
+        duelOpacity = easeQuadOut(tDuelFadeIn)
+      } else if (p <= 0.88) {
+        duelOpacity = 1.0 // Pinned and fully visible across generous scroll distance!
       } else {
-        copy.style.visibility = "hidden"
-        copy.style.opacity = "0"
-        copy.style.transform = "translate(-50%, 30px)"
+        duelOpacity = 1.0 - easeQuadIn(tDuelOut) * 0.25 // dims softly to 0.75, does NOT vanish!
+      }
+
+      duel.style.transform = `translateY(${duelYPercent}%)`
+      duel.style.opacity = String(duelOpacity)
+      duel.style.visibility = duelOpacity <= 0 ? "hidden" : "visible"
+
+      if (sceneBox) {
+        sceneBox.style.transform = `scale(${duelScale})`
+      }
+
+      // 5. COPY ("TEN HEADS · ONE ARROW"): pinakactf copy [6.8, 8.6] -> [0.68, 0.86], copyOut [9.2, 10.0] -> [0.92, 1.0]
+      const isMobile = window.innerWidth < vh
+      const startY = isMobile ? 24 : 40
+      const tCopyIn = progressBetween(p, 0.68, 0.86)
+      const tCopyOut = progressBetween(p, 0.92, 1.0)
+
+      let copyOpacity = 0
+      let copyY = startY
+
+      if (p < 0.68) {
+        copyOpacity = 0
+        copyY = startY
+      } else if (p <= 0.92) {
+        copyOpacity = easeQuadOut(tCopyIn)
+        copyY = (1 - easeQuadOut(tCopyIn)) * startY
+      } else {
+        copyOpacity = Math.max(0, 1 - easeQuadIn(tCopyOut))
+        copyY = -easeQuadIn(tCopyOut) * 24
+      }
+
+      copy.style.opacity = String(copyOpacity)
+      copy.style.transform = `translate(-50%, ${copyY}px)`
+      copy.style.visibility = copyOpacity <= 0 ? "hidden" : "visible"
+
+      // 6. SCRIM: pinakactf scrimIn [3.4, 6.0] -> 0.10 to 0.40, scrimOut [8.8, 10.0] -> 0.40 to 0.90
+      if (scrim) {
+        let scrimOp = 0.10
+        if (p >= 0.34 && p <= 0.60) {
+          const tScrimIn = progressBetween(p, 0.34, 0.60)
+          scrimOp = 0.10 + tScrimIn * 0.30
+        } else if (p > 0.60 && p < 0.88) {
+          scrimOp = 0.40
+        } else if (p >= 0.88) {
+          const tScrimOut = progressBetween(p, 0.88, 1.0)
+          scrimOp = 0.40 + tScrimOut * 0.50
+        }
+        scrim.style.opacity = String(scrimOp)
       }
     }
 
-    window.addEventListener("scroll", update, { passive: true })
-    window.addEventListener("resize", update, { passive: true })
+    const requestTick = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(update)
+      }
+    }
+
+    window.addEventListener("scroll", requestTick, { passive: true })
+    window.addEventListener("resize", requestTick, { passive: true })
     update()
     return () => {
-      window.removeEventListener("scroll", update)
-      window.removeEventListener("resize", update)
+      window.removeEventListener("scroll", requestTick)
+      window.removeEventListener("resize", requestTick)
     }
   }, [])
 
   return (
     <>
       {/* ================================================================ */}
-      {/* WRAPPER: height=200vh gives us the scroll budget                 */}
+      {/* WRAPPER: height=460vh gives exact 3.6vh scroll budget like pinaka */}
       {/* ================================================================ */}
-      <div ref={wrapperRef} style={{ position: "relative", height: "200vh" }}>
+      <div ref={wrapperRef} style={{ position: "relative", height: "460vh" }}>
 
         {/* ============================================================== */}
-        {/* STICKY STAGE: pins for 100svh during 200vh scroll              */}
+        {/* STICKY STAGE: pins for 100vh during the entire scroll          */}
         {/* ============================================================== */}
         <div
           style={{
@@ -158,12 +224,14 @@ export default function PinakaStage() {
             />
             {/* subtle luminosity scrim */}
             <div
+              ref={scrimRef}
               style={{
                 position: "absolute",
                 inset: 0,
                 background:
                   "linear-gradient(180deg,#060402e0,#060402cc 60%,#060402e6)",
-                opacity: 0.08,
+                opacity: 0.1,
+                willChange: "opacity",
               }}
             />
           </div>
@@ -177,6 +245,7 @@ export default function PinakaStage() {
               zIndex: 1,
               pointerEvents: "none",
               opacity: 0,
+              transform: "translateY(100%)",
               willChange: "transform, opacity",
             }}
           >
@@ -191,7 +260,7 @@ export default function PinakaStage() {
                 width: "100%",
                 height: "100%",
                 transformOrigin: "50% 100%",
-                transform: "scale(1)",
+                transform: "scale(1.08)",
                 willChange: "transform",
                 display: "flex",
                 alignItems: "flex-end",
