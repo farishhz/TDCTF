@@ -522,6 +522,48 @@ textarea::-webkit-resizer {
   animation: blood-shake 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
+@keyframes firstblood-slide-impact {
+  0% {
+    transform: translateX(120%) scale(0.92);
+    opacity: 0;
+  }
+
+  36% {
+    transform: translateX(-12px) scale(1.04) rotate(-0.5deg);
+    opacity: 1;
+  }
+
+  46% {
+    transform: translateX(5px) scale(1.05) rotate(1.5deg);
+  }
+
+  56% {
+    transform: translateX(-3px) scale(1.02) rotate(-1.2deg);
+  }
+
+  66% {
+    transform: translateX(2px) scale(1.01) rotate(0.8deg);
+  }
+
+  76% {
+    transform: translateX(-1px) scale(1) rotate(-0.4deg);
+  }
+
+  86% {
+    transform: translateX(0.5px) scale(1) rotate(0deg);
+  }
+
+  100% {
+    transform: translateX(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-firstblood-slide {
+  animation: firstblood-slide-impact 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
 @keyframes toast-progress {
   from {
     width: 100%;

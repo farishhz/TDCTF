@@ -48,7 +48,7 @@ export default function NotificationToast({
         toast.isFirstBlood ? (
           <div
             key={toast.id}
-            className="pointer-events-auto relative w-full max-w-[460px] aspect-[2043/770] select-none filter drop-shadow-[0_14px_36px_rgba(220,38,38,0.45)] animate-toast-in animate-blood-shake transition-all duration-300"
+            className="pointer-events-auto relative w-full max-w-[460px] aspect-[2043/770] select-none filter drop-shadow-[0_14px_36px_rgba(220,38,38,0.45)] animate-firstblood-slide transition-transform duration-200 hover:scale-[1.02]"
           >
             {/* The ornate fantasy frame background */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
