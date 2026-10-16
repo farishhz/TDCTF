@@ -150,46 +150,39 @@ export default function PinakaNavbar() {
             })}
           </nav>
 
-          {/* RIGHT: Dev Config, Scoreboard, Dynamic CTA & TDCTF Logo */}
-          <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 flex-shrink-0">
+          {/* RIGHT: Dev Config, Dynamic CTA & TDCTF Logo */}
+          <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 flex-shrink-0">
             {/* Dev Config Widget (Localhost / Dev setup) */}
             <DevConfig />
 
-            {/* Arena / Scoreboard Quick Link on Desktop */}
-            <Link
-              href="/scoreboard"
-              className="hidden xl:flex items-center gap-1.5 font-cinzel text-[11px] xl:text-xs text-[#d8a856] hover:text-[#ffd282] px-2.5 py-1 rounded border border-[#d8a856]/30 bg-[#d8a856]/10 transition-colors whitespace-nowrap"
-            >
-              <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span>SCOREBOARD</span>
-            </Link>
-
-            {/* Dynamic CTA: Enter Arena if logged in, Login if guest */}
+            {/* Dynamic CTA: Enter Arena if logged in, Login if guest - Enlarged & Clarified */}
             <div className="flex-shrink-0">
               {user ? (
                 <Link
                   href="/challenges"
-                  className="group relative inline-block transition-transform duration-200 hover:scale-105 active:scale-95"
+                  className="group relative inline-flex items-center transition-transform duration-200 hover:scale-105 active:scale-95"
                 >
                   <Image
                     src="/assets/enterarenaCTA.webp"
                     alt="Enter Arena"
-                    width={124}
-                    height={38}
-                    className="h-7 sm:h-8 lg:h-8.5 w-auto object-contain drop-shadow-[0_0_12px_rgba(216,168,86,0.4)] group-hover:drop-shadow-[0_0_20px_rgba(216,168,86,0.7)] transition-all"
+                    width={150}
+                    height={46}
+                    priority
+                    className="h-9 sm:h-10 md:h-11 lg:h-11.5 w-auto object-contain drop-shadow-[0_0_14px_rgba(216,168,86,0.55)] group-hover:drop-shadow-[0_0_24px_rgba(255,210,130,0.85)] filter brightness-105 group-hover:brightness-115 transition-all"
                   />
                 </Link>
               ) : (
                 <Link
                   href="/login"
-                  className="group relative inline-block transition-transform duration-200 hover:scale-105 active:scale-95"
+                  className="group relative inline-flex items-center transition-transform duration-200 hover:scale-105 active:scale-95"
                 >
                   <Image
                     src="/assets/loginCTA.webp"
                     alt="Login"
-                    width={104}
-                    height={34}
-                    className="h-7 sm:h-8 lg:h-8.5 w-auto object-contain drop-shadow-[0_0_10px_rgba(216,168,86,0.35)] group-hover:drop-shadow-[0_0_18px_rgba(216,168,86,0.65)] transition-all"
+                    width={124}
+                    height={40}
+                    priority
+                    className="h-8 sm:h-9 md:h-10 lg:h-10.5 w-auto object-contain drop-shadow-[0_0_12px_rgba(216,168,86,0.5)] group-hover:drop-shadow-[0_0_22px_rgba(255,210,130,0.8)] filter brightness-105 group-hover:brightness-115 transition-all"
                   />
                 </Link>
               )}
@@ -197,7 +190,7 @@ export default function PinakaNavbar() {
 
             {/* TDCTF Brand Mark Emblem on the Far Right */}
             <div className="flex items-center flex-shrink-0 pl-0.5 sm:pl-1">
-              <div className="h-5 w-[1px] bg-gradient-to-b from-transparent via-[#d8a856]/50 to-transparent mr-2 sm:mr-2.5" />
+              <div className="h-6 w-[1px] bg-gradient-to-b from-transparent via-[#d8a856]/50 to-transparent mr-2 sm:mr-3" />
               <Link
                 href="#home"
                 onClick={(e) => handleSmoothScroll(e, "#home")}
@@ -208,7 +201,7 @@ export default function PinakaNavbar() {
                 <img
                   src="/assets/tdctf-mark.png"
                   alt="TDCTF Logo"
-                  className="h-6 sm:h-7 lg:h-7.5 w-auto object-contain drop-shadow-[0_0_8px_rgba(255,210,130,0.5)] group-hover:drop-shadow-[0_0_16px_rgba(255,210,130,1)] transition-all select-none"
+                  className="h-7 sm:h-8 lg:h-8.5 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,210,130,0.6)] group-hover:drop-shadow-[0_0_18px_rgba(255,210,130,1)] transition-all select-none"
                 />
               </Link>
             </div>
