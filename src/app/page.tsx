@@ -57,41 +57,97 @@ export default function Home() {
         </div>
 
         {/* ================================================================ */}
-        {/* BATTLEFIELD CITADEL SECTIONS (DOMAINS → PARTNERS → FAQ → CONTACT)*/}
-        {/* Background: wheel-section-bg-C9zinTah.webp clearly visible!      */}
+        {/* BATTLEFIELD CITADEL SECTIONS (DOMAINS → PARTNERS → FAQ)          */}
+        {/* Exact pinakactf.com transition: clip-path: inset(0) with fixed bg */}
         {/* ================================================================ */}
-        <div className="relative z-10 w-full" style={{ overflow: "hidden" }}>
-          {/* The grand burning fortress citadel background artwork */}
-          <div className="absolute inset-0 pointer-events-none z-0">
+        <div className="relative z-10 w-full" style={{ clipPath: "inset(0)" }}>
+          {/* Fixed Citadel Background Portal */}
+          <div className="fixed inset-0 pointer-events-none z-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/wheel-section-bg-C9zinTah.webp"
               alt="Battlefield Citadel"
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-center"
               style={{
                 opacity: 0.9,
                 filter: "brightness(1.05) contrast(1.15) saturate(1.1)",
               }}
             />
-            {/* Scrim: gentle atmospheric haze, keeping the fiery horizon & burning citadel clearly visible */}
+            {/* Scrim matching pinakactf radial scrim */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(180deg, #060402 0%, rgba(6,4,2,0.3) 8%, rgba(6,4,2,0.18) 35%, rgba(6,4,2,0.3) 70%, rgba(6,4,2,0.85) 95%, #060402 100%)",
+                  "radial-gradient(ellipse at 30% 50%, rgba(6,4,2,0.28), rgba(6,4,2,0.45) 55%, rgba(6,4,2,0.85))",
               }}
             />
           </div>
+
+          {/* Top gradient fade from About section */}
+          <div
+            className="pointer-events-none absolute top-0 left-0 right-0 z-[1]"
+            style={{
+              height: "clamp(160px,28vh,360px)",
+              background: "linear-gradient(180deg,#060402,transparent)",
+            }}
+          />
 
           <main className="relative z-[2]">
             <PinakaDomains />
             <PinakaPartners />
             <PinakaFaq />
-            <PinakaContact />
           </main>
         </div>
 
-        <PinakaFooter />
+        {/* ================================================================ */}
+        {/* CONTACT & FOOTER SECTION ("Get in Touch with the Organizers")    */}
+        {/* Exact background transition using /assets/baclgroundchen.png     */}
+        {/* ================================================================ */}
+        <div className="relative z-10 w-full" style={{ clipPath: "inset(0)" }}>
+          {/* Fixed Sunset Golden Temple Background Portal */}
+          <div className="fixed inset-0 pointer-events-none z-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/baclgroundchen.png"
+              alt="Sunset Golden Temple Citadel"
+              className="w-full h-full object-cover object-bottom"
+              style={{
+                opacity: 0.75,
+                filter: "brightness(0.95) contrast(1.1) saturate(1.15)",
+              }}
+            />
+            {/* Scrim: gentle atmospheric radial blend */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 50% 60%, rgba(6,4,2,0.4) 0%, rgba(6,4,2,0.7) 60%, rgba(6,4,2,0.92) 100%)",
+              }}
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(180deg, #060402 0%, transparent 15%, rgba(6,4,2,0.5) 80%, #060402 100%)",
+              }}
+            />
+          </div>
+
+          {/* Top gradient fade from FAQ into Contact */}
+          <div
+            className="pointer-events-none absolute top-0 left-0 right-0 z-[1]"
+            style={{
+              height: "clamp(140px,22vh,300px)",
+              background: "linear-gradient(180deg,#060402,transparent)",
+            }}
+          />
+
+          <div className="relative z-[2]">
+            <PinakaContact />
+            <PinakaFooter />
+          </div>
+        </div>
+
         <PinakaSoundtrack />
       </div>
     </>
