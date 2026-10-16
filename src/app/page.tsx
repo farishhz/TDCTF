@@ -9,6 +9,7 @@ import PinakaPartners from "@/features/pinaka-home/PinakaPartners"
 import PinakaFaq from "@/features/pinaka-home/PinakaFaq"
 import PinakaContact from "@/features/pinaka-home/PinakaContact"
 import PinakaFooter from "@/features/pinaka-home/PinakaFooter"
+import PinakaSoundtrack from "@/features/pinaka-home/PinakaSoundtrack"
 
 export const metadata: Metadata = {
   description:
@@ -91,6 +92,7 @@ export default function Home() {
         </div>
 
         <PinakaFooter />
+        <PinakaSoundtrack />
       </div>
     </>
   )
