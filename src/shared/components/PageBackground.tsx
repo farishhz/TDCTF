@@ -66,7 +66,7 @@ export default function PageBackground({
             className="w-full h-full object-cover"
             style={{ opacity: resolvedOpacity / 100, objectPosition: '62% 70%' }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#fafafa]/80 dark:to-[#060402]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#fafafa]/80 dark:to-[#060402]/50" />
         </div>
       )}
 

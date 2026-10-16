@@ -114,36 +114,36 @@ export default function ChallengesPage() {
       selectionClassName="selection:bg-amber-500/30 selection:text-amber-200"
       showOrbs={false}
       backgroundUrl="/assets/baclgroundchen.png"
-      backgroundOpacity={22}
+      backgroundOpacity={45}
     >
-      {/* Ambient Citadel Scrim & Radial Vignette: keeps cards crisp and high-contrast */}
+      {/* Subtle atmospheric vignette — bright & clear citadel sky */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 95% 85% at 50% 25%, transparent 25%, rgba(6,4,2,0.65) 70%, #060402 100%)',
+            'radial-gradient(ellipse 120% 90% at 50% 30%, transparent 45%, rgba(6,4,2,0.35) 80%, rgba(6,4,2,0.65) 100%)',
         }}
       />
 
-      {/* Ambient Guardian Archer (Lord Rama) — Pinned in bottom-right corner, non-intrusive silhouette */}
+      {/* Epic Full-Width Panoramic Duel (Rama draws Pinaka bow against Ravana) */}
       <div
-        className="fixed -right-2 -bottom-2 pointer-events-none z-0 select-none hidden md:block"
+        className="fixed left-0 right-0 bottom-0 pointer-events-none z-0 flex items-end justify-center select-none overflow-hidden"
         aria-hidden="true"
         style={{
-          width: 'clamp(200px, 22vw, 420px)',
+          height: 'clamp(320px, 48vw, 720px)',
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/intro-ram-640-_D78Fetc.webp"
+          src="/assets/intro-duel-1200-DheBpw2R.webp"
           alt=""
-          className="w-full h-auto object-contain opacity-20 lg:opacity-25 transition-opacity duration-500 drop-shadow-[0_0_35px_rgba(216,168,86,0.22)]"
+          className="w-full h-full object-contain md:object-cover object-bottom opacity-45 lg:opacity-55 transition-opacity duration-500 drop-shadow-[0_0_60px_rgba(255,120,40,0.35)]"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to top, rgba(0,0,0,1) 80%, transparent 100%), linear-gradient(to left, rgba(0,0,0,1) 85%, transparent 100%)',
+              'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.65) 22%, #000 100%)',
             maskImage:
-              'linear-gradient(to top, rgba(0,0,0,1) 80%, transparent 100%), linear-gradient(to left, rgba(0,0,0,1) 85%, transparent 100%)',
+              'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.65) 22%, #000 100%)',
           }}
         />
       </div>

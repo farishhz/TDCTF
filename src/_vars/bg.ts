@@ -9,7 +9,7 @@ export const PAGE_BACKGROUNDS = {
   },
   challenges: {
     url: '/assets/baclgroundchen.png',
-    opacity: 20,
+    opacity: 45,
   },
   scoreboard: {
     url: '/assets/baclgroundchen.png',
