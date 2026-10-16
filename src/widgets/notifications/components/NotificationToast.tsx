@@ -62,7 +62,7 @@ export default function NotificationToast({
             <div className="absolute inset-[15%] rounded-full bg-red-600/10 blur-xl pointer-events-none z-0" />
 
             {/* Content positioned in the central dark stone slab */}
-            <div className="relative z-10 w-full h-full flex items-center justify-between pl-[17%] pr-[16%] pt-[0.5%]">
+            <div className="relative z-10 w-full h-full flex items-center justify-between pl-[17%] pr-[16%] pt-[3.5%] pb-[1.5%]">
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                 {/* Profile Image with Golden Ruby Skull Badge Overlay */}
                 <div className="relative shrink-0">
@@ -81,7 +81,7 @@ export default function NotificationToast({
                 </div>
 
                 {/* Info Column */}
-                <div className="flex-1 min-w-0 pr-1">
+                <div className="flex-1 min-w-0 pr-1 flex flex-col justify-center">
                   <div className="flex items-center gap-1.5 leading-none">
                     <span className="truncate text-[12px] sm:text-[13px] font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                       {toast.username}
@@ -92,14 +92,22 @@ export default function NotificationToast({
                   </div>
 
                   {toast.teamName && (
-                    <div className="truncate text-[9.5px] font-medium text-gray-300 mt-0.5 leading-none">
+                    <div className="truncate text-[9.5px] font-medium text-gray-300 mt-1 leading-none">
                       Team: <span className="text-amber-300 font-bold">{toast.teamName}</span>
                     </div>
                   )}
 
-                  <div className="mt-1 text-[11px] sm:text-[11.5px] leading-tight text-gray-200 font-medium truncate">
-                    secured <span className="font-extrabold text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">{toast.challenge}</span>{' '}
-                    <span className="text-rose-400 font-extrabold font-mono text-[10.5px]">(+{toast.points || 0} pts)</span>
+                  <div className={cn(
+                    "flex items-center gap-1 text-[11px] sm:text-[11.5px] leading-tight text-gray-200 font-medium min-w-0",
+                    toast.teamName ? "mt-1" : "mt-1.5"
+                  )}>
+                    <span className="shrink-0 text-gray-300">secured</span>
+                    <span className="truncate font-extrabold text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                      {toast.challenge}
+                    </span>
+                    <span className="shrink-0 text-rose-400 font-extrabold font-mono text-[10.5px]">
+                      (+{toast.points || 0} pts)
+                    </span>
                   </div>
                 </div>
               </div>
@@ -115,7 +123,7 @@ export default function NotificationToast({
             </div>
 
             {/* Subtle ruby progress bar along bottom of stone slab */}
-            <div className="absolute bottom-[23%] left-[17%] right-[17%] h-[2px] bg-red-950/60 rounded-full overflow-hidden pointer-events-none">
+            <div className="absolute bottom-[27%] left-[21%] right-[21%] h-[2px] bg-red-950/60 rounded-full overflow-hidden pointer-events-none">
               <div className="h-full bg-gradient-to-r from-amber-500 via-red-500 to-rose-600 animate-toast-progress-12s shadow-[0_0_8px_rgba(239,68,68,0.9)]" />
             </div>
           </div>

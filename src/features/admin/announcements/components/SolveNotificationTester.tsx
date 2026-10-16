@@ -44,6 +44,14 @@ const PRESET_SOLVES = [
     isFirstBlood: true,
   },
   {
+    label: '🩸 First Blood - Solo Player',
+    username: 'LoneWolf',
+    challenge: 'Format String Exploitation',
+    points: 400,
+    teamName: null,
+    isFirstBlood: true,
+  },
+  {
     label: '⚔️ Normal Solve - Elliptic Curve',
     username: 'CryptoNinja',
     challenge: 'Broken ECDSA Nonce',
