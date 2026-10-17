@@ -10,8 +10,8 @@ const DynamicGeoMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <span className="flex items-center gap-2">
-        <span className="h-2 w-2 animate-ping rounded-full bg-blue-500"></span>
+      <span className="flex items-center gap-2 text-[#ffd282]">
+        <span className="h-2 w-2 animate-ping rounded-full bg-[#ffd282]"></span>
         Loading GeoGuessr Map Interface...
       </span>
     ),

@@ -304,7 +304,7 @@ ${links || '- (No links)'}
       onClose()
     }}>
       <DialogContent
-        className={`${DIALOG_CONTENT_CLASS_2XL} w-[95vw] h-[90vh] flex flex-col`}
+        className={`${DIALOG_CONTENT_CLASS_2XL} w-[95vw] h-[90vh] flex flex-col overflow-hidden bg-gradient-to-b from-[#18110b] via-[#100b07] to-[#080503] border border-[#d8a856]/30 shadow-[0_24px_64px_rgba(0,0,0,0.9),0_0_40px_rgba(231,168,62,0.12)] z-[10005]`}
         aria-describedby={undefined}
         onClick={(event) => event.stopPropagation()}
         onOpenAutoFocus={(event) => event.preventDefault()}
@@ -316,32 +316,73 @@ ${links || '- (No links)'}
           })
         }}
       >
+        {/* Sacred Pinaka Wheel Watermark */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/wheel-emblem-Ck8lZNVB.webp"
+          alt=""
+          className="absolute -right-16 -top-16 w-72 h-72 object-contain opacity-[0.04] pointer-events-none select-none filter invert"
+        />
+
+        {/* Ambient Top Glow Line */}
+        <div className="absolute top-0 inset-x-8 h-[2px] bg-gradient-to-r from-transparent via-[#e7a83e]/80 to-transparent pointer-events-none shadow-[0_0_12px_rgba(231,168,62,0.8)]" />
+
         {/* Fixed Header Section */}
-        <div className="p-4 md:px-6 pb-0 shrink-0">
+        <div className="p-4 md:px-6 pb-0 shrink-0 relative z-10">
           <div className="flex flex-col gap-3 mb-5">
-            {/* ROW 1: Title, Event & Copy */}
+            {/* ROW 1: Title, Character Guardian & Event Copy */}
             <div className="flex items-start justify-between gap-4">
-              <DialogTitle asChild>
-                <h2 className="select-text text-xl sm:text-2xl font-black text-gray-900 dark:text-gray-100 tracking-tight leading-tight flex-1 min-w-0">
-                  {dialogTitle}
-                </h2>
-              </DialogTitle>
+              <div className="flex items-center gap-3 flex-1 min-w-0">
+                {/* Persona Character Avatar Cameo */}
+                {(() => {
+                  const isBoss = normalizedDiff === 'Hard' || normalizedDiff === 'Impossible';
+                  const avatarSrc = isBoss
+                    ? '/assets/dialogchar/ravana_boss.webp'
+                    : isSolved
+                      ? '/assets/dialogchar/rama_impressed.webp'
+                      : '/assets/dialogchar/rama_focused.webp';
+                  const avatarBorder = isBoss ? 'border-rose-500/70 shadow-[0_0_10px_rgba(244,63,94,0.3)]' : 'border-[#e7a83e]/70 shadow-[0_0_10px_rgba(231,168,62,0.3)]';
+                  const avatarBg = isBoss ? 'bg-[#1a050b]' : 'bg-[#150d06]';
+
+                  return (
+                    <div
+                      title={isBoss ? 'Alengka Overlord Trial' : isSolved ? 'Pinaka Guardian (Solved!)' : 'Pinaka Guardian Trial'}
+                      className={`relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border-2 ${avatarBorder} ${avatarBg} transition-transform duration-300 hover:scale-105`}
+                      style={{ clipPath: 'polygon(0 0, 100% 4%, 90% 100%, 0% 96%)' }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={avatarSrc}
+                        alt=""
+                        className="w-full h-full object-cover object-top filter contrast-[1.08]"
+                      />
+                    </div>
+                  );
+                })()}
+
+                <DialogTitle asChild>
+                  <h2 className="select-text text-xl sm:text-2xl font-black text-neutral-100 tracking-tight leading-tight flex-1 min-w-0 drop-shadow-sm">
+                    {dialogTitle}
+                  </h2>
+                </DialogTitle>
+              </div>
+
               <div className="flex items-center gap-2 shrink-0 select-none mt-1 sm:mt-1.5">
-                <span className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] font-bold">
+                <span className="text-[10px] text-amber-400/80 uppercase tracking-[0.2em] font-black px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
                   {eventName}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="h-3 w-px bg-gray-200 dark:bg-gray-700"
+                  className="h-3 w-px bg-[#d8a856]/30"
                 />
                 <button
                   type="button"
                   title="Copy Challenge Markdown"
                   onClick={handleCopyChallengeMarkdown}
-                  className="flex items-center justify-center h-7 min-w-[28px] px-1.5 rounded-lg bg-transparent hover:bg-gray-100 text-gray-500 hover:text-gray-800 transition-all duration-200 dark:hover:bg-gray-800/60 dark:text-gray-400 dark:hover:text-gray-200 shrink-0"
+                  className="flex items-center justify-center h-7 min-w-[28px] px-1.5 rounded-lg bg-neutral-900/60 hover:bg-neutral-800 text-neutral-400 hover:text-amber-200 border border-white/5 transition-all duration-200 shrink-0"
                 >
                   {copiedMarkdown ? (
-                    <Check size={14} className="shrink-0 text-emerald-500 dark:text-emerald-400" />
+                    <Check size={14} className="shrink-0 text-emerald-400" />
                   ) : (
                     <ClipboardCopy size={14} className="shrink-0" />
                   )}
@@ -391,8 +432,8 @@ ${links || '- (No links)'}
                       <div className="w-[1px] h-3.5 bg-gray-300 dark:bg-gray-700 select-none" />
                       <div className="flex items-center gap-2">
                         {featureType.includes('T') && (
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded border border-blue-500/20">
-                            <ListChecks size={12} className="shrink-0" />
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/25">
+                            <ListChecks size={12} className="shrink-0 text-amber-400" />
                             Tasks
                           </span>
                         )}
@@ -426,26 +467,36 @@ ${links || '- (No links)'}
                   <button
                     type="button"
                     onClick={scrollToRatingSection}
-                    className="select-none flex items-center gap-1.5 px-2.5 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 rounded-md border border-cyan-500/30 text-[11px] font-bold transition-all active:scale-95 shadow-sm"
+                    className="select-none flex items-center gap-1.5 px-2.5 py-1 bg-[#e7a83e]/10 hover:bg-[#e7a83e]/20 text-[#ffd282] rounded-md border border-[#e7a83e]/30 text-[11px] font-bold transition-all active:scale-95 shadow-sm"
                   >
-                    <MessageSquareText size={12} className="text-cyan-400" />
+                    <MessageSquareText size={12} className="text-[#ffd282]" />
                     <span>Rating Soal</span>
                   </button>
                 )}
                 {isSolved && (
-                  <div className="select-none flex items-center gap-1.5 px-2 py-1 bg-green-500/15 rounded-md border border-green-500/20">
-                    <Flag size={12} className="text-green-400 fill-green-400" />
-                    <span className="text-[11px] font-bold text-green-400 uppercase tracking-widest">Solved</span>
+                  <div className="select-none flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/20 rounded border border-emerald-400/50 shadow-[0_0_10px_rgba(16,185,129,0.3)]">
+                    <Flag size={12} className="text-emerald-300 fill-emerald-300" />
+                    <span className="text-[11px] font-black text-emerald-300 uppercase tracking-widest">Solved</span>
                   </div>
                 )}
                 {!isSolved && isTeamSolved && (
-                  <div className="select-none flex items-center gap-1.5 px-2 py-1 bg-purple-500/15 rounded-md border border-purple-500/20">
-                    <CheckCircle2 size={12} className="text-purple-400" />
-                    <span className="text-[11px] font-bold text-purple-400 uppercase tracking-widest">Team Solved</span>
+                  <div className="select-none flex items-center gap-1.5 px-2.5 py-1 bg-purple-500/20 rounded border border-purple-400/50 shadow-[0_0_10px_rgba(168,85,247,0.3)]">
+                    <CheckCircle2 size={12} className="text-purple-300" />
+                    <span className="text-[11px] font-black text-purple-300 uppercase tracking-widest">Team Solved</span>
                   </div>
                 )}
-                <div className={`select-text text-2xl font-black tracking-tighter ${isSolved ? 'text-green-400' : isTeamSolved ? 'text-purple-400' : 'text-gray-900 dark:text-white'}`}>
-                  {challenge.points} <span className="text-[14px] font-bold opacity-60 ml-0.5">pts</span>
+                <div className={`select-text flex items-baseline gap-1.5 px-3 py-1 rounded border [transform:skewX(-10deg)] shadow-md transition-all
+                  ${isSolved
+                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                    : isTeamSolved
+                      ? 'bg-purple-500/15 border-purple-500/40 text-purple-300'
+                      : 'bg-gradient-to-r from-amber-500/20 via-amber-600/25 to-amber-700/30 border-[#e7a83e]/50 text-amber-100 shadow-[0_0_16px_rgba(231,168,62,0.25)]'}`}>
+                  <span className="[transform:skewX(10deg)] text-2xl font-black tracking-tight leading-none">
+                    {challenge.points}
+                  </span>
+                  <span className="[transform:skewX(10deg)] text-xs font-bold uppercase tracking-wider text-amber-300/80">
+                    pts
+                  </span>
                 </div>
               </div>
             </div>

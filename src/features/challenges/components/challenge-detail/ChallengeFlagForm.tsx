@@ -71,7 +71,7 @@ export default function ChallengeFlagForm({
           handleFlagSubmit(challenge.id)
         }}
       >
-        <div className="relative flex-1 h-[38px] overflow-hidden rounded-full border border-white/20 dark:border-white/10 bg-white/20 dark:bg-white/5 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] focus-within:ring-2 focus-within:ring-blue-500/40 focus-within:border-white/30 transition-all">
+        <div className="relative flex-1 h-[38px] overflow-hidden rounded-full border border-white/20 dark:border-white/10 bg-white/20 dark:bg-white/5 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] focus-within:ring-2 focus-within:ring-[#e7a83e]/50 focus-within:border-[#e7a83e]/60 transition-all">
           {challenge.flag_placeholder && placeholders[challenge.id] && (
             <div
               ref={overlayRef}
@@ -139,7 +139,7 @@ export default function ChallengeFlagForm({
               ? 'bg-gradient-to-b from-gray-600/60 to-gray-800/60 shadow-none border-white/10'
               : cooldownSeconds > 0
                 ? 'bg-gradient-to-b from-red-500/80 to-red-700/80 shadow-[0_4px_16px_rgba(239,68,68,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)]'
-                : 'bg-gradient-to-b from-blue-400/80 to-blue-600/80 hover:from-blue-400/95 hover:to-blue-600/95 shadow-[0_8px_24px_rgba(37,99,235,0.3),inset_0_1px_1px_rgba(255,255,255,0.5)]'}
+                : 'bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] hover:brightness-110 !text-[#140b04] border-[#e7a83e]/60 shadow-[0_8px_24px_rgba(231,168,62,0.35),inset_0_1px_1px_rgba(255,255,255,0.6)]'}
           `}
         >
           {submitting[challenge.id] ? (

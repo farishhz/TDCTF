@@ -55,8 +55,37 @@ const ScoreboardTable: React.FC<ScoreboardTableProps> = ({
       key: 'rank',
       header: 'Rank',
       headerClassName: 'w-16 text-center',
-      cellClassName: 'w-16 text-center font-mono text-gray-500 dark:text-gray-300',
-      render: (_entry, index) => rankOffset + index + 1,
+      render: (_entry, index) => {
+        const actualRank = rankOffset + index + 1
+        if (actualRank === 1) {
+          return (
+            <div className="flex items-center justify-center">
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-black text-xs shadow-[0_0_10px_rgba(245,158,11,0.5)]">
+                1
+              </span>
+            </div>
+          )
+        }
+        if (actualRank === 2) {
+          return (
+            <div className="flex items-center justify-center">
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-r from-slate-200 to-gray-400 text-black font-black text-xs shadow-[0_0_8px_rgba(203,213,225,0.4)]">
+                2
+              </span>
+            </div>
+          )
+        }
+        if (actualRank === 3) {
+          return (
+            <div className="flex items-center justify-center">
+              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-r from-amber-700 to-orange-700 text-white font-black text-xs shadow-[0_0_8px_rgba(180,83,9,0.4)]">
+                3
+              </span>
+            </div>
+          )
+        }
+        return <span className="font-mono font-bold text-neutral-400">#{actualRank}</span>
+      },
     },
     {
       key: 'user',

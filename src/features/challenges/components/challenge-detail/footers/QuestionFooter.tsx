@@ -68,7 +68,7 @@ export const QuestionFooter: React.FC<QuestionFooterProps> = ({
                 onClick={async () => {
                   await onSubmitFlag()
                 }}
-                className="h-[38px] px-5 shrink-0 select-none rounded-full bg-gradient-to-b from-blue-400/80 to-blue-600/80 hover:from-blue-400/95 hover:to-blue-600/95 dark:from-blue-500/60 dark:to-blue-700/60 border border-white/20 backdrop-blur-xl text-white text-xs font-black uppercase tracking-widest active:scale-[0.98] transition-all duration-300 gap-1.5 flex items-center justify-center shadow-[0_8px_24px_rgba(37,99,235,0.3),inset_0_1px_1px_rgba(255,255,255,0.5)] disabled:opacity-40"
+                className="h-[38px] px-5 shrink-0 select-none rounded-full bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] hover:brightness-110 border border-[#e7a83e]/50 backdrop-blur-xl !text-[#140b04] text-xs font-black uppercase tracking-widest active:scale-[0.98] transition-all duration-300 gap-1.5 flex items-center justify-center shadow-[0_8px_24px_rgba(231,168,62,0.35),inset_0_1px_1px_rgba(255,255,255,0.5)] disabled:opacity-40"
                 title="Submit Flag to Challenge"
               >
                 {submittingFlag ? (

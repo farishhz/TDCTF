@@ -84,17 +84,17 @@ export const ChallengeRatingSection: React.FC<ChallengeRatingSectionProps> = ({
   const selectedEmojiObj = ratingValue > 0 ? RATINGS[ratingValue - 1] : null
 
   return (
-    <div className="mt-6 overflow-hidden rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-slate-900/90 via-cyan-950/20 to-slate-900/90 p-4 md:p-5 backdrop-blur-xl shadow-xl shadow-cyan-950/20 transition-all">
-      <div className="flex items-center justify-between border-b border-cyan-500/10 pb-3 mb-4">
+    <div className="mt-6 overflow-hidden rounded-2xl border border-[#d8a856]/25 bg-gradient-to-br from-[#18110b] via-[#100b07] to-[#080503] p-4 md:p-5 backdrop-blur-xl shadow-xl shadow-black/60 transition-all">
+      <div className="flex items-center justify-between border-b border-[#d8a856]/15 pb-3 mb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e7a83e]/10 text-[#ffd282] border border-[#e7a83e]/20">
             <MessageSquareText className="h-4 w-4" />
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-gray-100 flex items-center gap-1.5">
+            <h4 className="text-sm font-semibold text-gray-100 flex items-center gap-1.5 font-cinzel tracking-wide">
               Evaluasi & Rating Soal
             </h4>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-[#cfc2ad]/80">
               Bagikan penilaianmu untuk membantu author meningkatkan kualitas soal CTF ini.
             </p>
           </div>
@@ -104,7 +104,7 @@ export const ChallengeRatingSection: React.FC<ChallengeRatingSectionProps> = ({
           <button
             type="button"
             onClick={() => setIsEditing(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 hover:text-cyan-200 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#e7a83e]/30 bg-[#e7a83e]/10 px-2.5 py-1 text-xs font-medium text-[#ffd282] hover:bg-[#e7a83e]/20 transition-colors"
           >
             <Edit3 className="h-3.5 w-3.5" />
             Edit Rating
@@ -114,7 +114,7 @@ export const ChallengeRatingSection: React.FC<ChallengeRatingSectionProps> = ({
 
       {loading ? (
         <div className="flex h-24 items-center justify-center text-xs text-gray-400">
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-cyan-500 border-t-transparent mr-2" />
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#e7a83e] border-t-transparent mr-2" />
           Memuat status rating...
         </div>
       ) : existingRating && !isEditing ? (
@@ -142,16 +142,16 @@ export const ChallengeRatingSection: React.FC<ChallengeRatingSectionProps> = ({
           </div>
 
           {existingRating.feedback && (
-            <div className="mt-1 flex items-start gap-2 rounded-lg bg-slate-950/40 p-2.5 text-xs text-gray-300 border border-white/5">
-              <MessageSquareText className="h-4 w-4 shrink-0 text-cyan-400 mt-0.5" />
-              <p className="italic text-gray-300 break-words">{`"${existingRating.feedback}"`}</p>
+            <div className="mt-1 flex items-start gap-2 rounded-lg bg-black/40 p-2.5 text-xs text-gray-300 border border-[#d8a856]/15">
+              <MessageSquareText className="h-4 w-4 shrink-0 text-[#ffd282] mt-0.5" />
+              <p className="italic text-[#ded3be] break-words">{`"${existingRating.feedback}"`}</p>
             </div>
           )}
         </motion.div>
       ) : (
         <form onSubmit={handleSubmitRating} className="flex flex-col gap-4">
-          <div className="flex flex-col items-center justify-center rounded-xl border border-white/5 bg-slate-950/40 py-4 px-2">
-            <label className="mb-3 text-xs font-medium text-cyan-300/90 text-center">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-[#d8a856]/15 bg-black/40 py-4 px-2">
+            <label className="mb-3 text-xs font-medium text-[#ffd282]/90 text-center">
               Seberapa bagus/menantang soal ini menurut kamu?
             </label>
             <Rating02
@@ -160,7 +160,7 @@ export const ChallengeRatingSection: React.FC<ChallengeRatingSectionProps> = ({
               size="md"
             />
             {selectedEmojiObj && (
-              <p className="mt-2 text-xs font-semibold text-cyan-400 tracking-wide">
+              <p className="mt-2 text-xs font-semibold text-[#ffd282] tracking-wide">
                 {selectedEmojiObj.label} ({ratingValue} / 5)
               </p>
             )}
@@ -177,7 +177,7 @@ export const ChallengeRatingSection: React.FC<ChallengeRatingSectionProps> = ({
               onChange={(e) => setFeedback(e.target.value.slice(0, 500))}
               placeholder="Tuliskan alasan kenapa kamu memilih rating di atas (misal: soal sangat kreatif, hint jelas, ada bug/glitch, atau alur soal terlalu ribet)..."
               rows={3}
-              className="w-full rounded-xl border border-gray-700/60 bg-slate-950/60 p-3 text-xs text-gray-200 placeholder-gray-500 outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all resize-none"
+              className="w-full rounded-xl border border-[#d8a856]/30 bg-[#0d0905]/80 p-3 text-xs text-gray-200 placeholder-gray-500 outline-none focus:border-[#e7a83e] focus:ring-1 focus:ring-[#e7a83e]/40 transition-all resize-none"
             />
           </div>
 
@@ -186,7 +186,7 @@ export const ChallengeRatingSection: React.FC<ChallengeRatingSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="rounded-xl border border-gray-700 px-4 py-2 text-xs font-medium text-gray-300 hover:bg-gray-800 transition-colors"
+                className="rounded-xl border border-[#d8a856]/30 px-4 py-2 text-xs font-medium text-gray-300 hover:bg-neutral-800 transition-colors"
               >
                 Batal
               </button>
@@ -194,7 +194,7 @@ export const ChallengeRatingSection: React.FC<ChallengeRatingSectionProps> = ({
             <button
               type="submit"
               disabled={isSubmitting || ratingValue === 0}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2 text-xs font-semibold text-white shadow-lg shadow-cyan-500/25 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] px-5 py-2 text-xs font-bold !text-[#140b04] shadow-lg shadow-[#e7a83e]/20 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95"
             >
               {isSubmitting ? (
                 <>

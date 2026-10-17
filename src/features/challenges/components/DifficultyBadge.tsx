@@ -14,7 +14,7 @@ const DifficultyBadge: React.FC<DifficultyBadgeProps> = ({ difficulty, className
   const styles = (APP as any).difficultyStyles || {};
   const colorName = styles[normalized];
   const colorMap: Record<string, string> = {
-    cyan: 'bg-cyan-600 text-white dark:bg-cyan-600 dark:text-white',
+    cyan: 'bg-teal-600 text-white dark:bg-teal-600 dark:text-white',
     green: 'bg-green-600 text-white dark:bg-green-600 dark:text-white',
     yellow: 'bg-yellow-500 text-white dark:bg-yellow-600 dark:text-white',
     red: 'bg-red-600 text-white dark:bg-red-600 dark:text-white',

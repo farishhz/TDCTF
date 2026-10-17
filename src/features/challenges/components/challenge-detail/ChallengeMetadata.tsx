@@ -29,7 +29,7 @@ export default function ChallengeMetadata({ challenge, events }: ChallengeMetada
           const sub = parts.slice(1).join('/')
           return (
             <div className="flex items-center gap-2">
-              <CustomBadge label={parent} color="bg-blue-200 text-blue-800 dark:bg-blue-900 dark:text-blue-200" />
+              <CustomBadge label={parent} color="bg-amber-500/15 text-amber-300 border border-amber-500/30" />
               {sub && (
                 <span className="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                   / {sub}

@@ -51,7 +51,7 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
     'inline-flex h-7 w-[104px] items-center justify-center gap-1 rounded-lg bg-amber-500/10 px-2.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-200 shrink-0'
 
   const extendBtnClass =
-    'inline-flex h-7 w-[104px] items-center justify-center gap-1 rounded-lg bg-cyan-500/10 px-2.5 text-[11px] font-bold text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 hover:bg-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-200 shrink-0'
+    'inline-flex h-7 w-[104px] items-center justify-center gap-1 rounded-lg bg-[#e7a83e]/15 px-2.5 text-[11px] font-bold text-[#ffd282] border border-[#e7a83e]/30 hover:bg-[#e7a83e]/25 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-200 shrink-0'
 
   const stopBtnClass =
     'inline-flex h-7 w-[76px] items-center justify-center gap-1 rounded-lg bg-red-500/10 px-2.5 text-[11px] font-bold text-red-600 dark:text-red-400 border border-red-500/20 hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-200 shrink-0'
@@ -480,7 +480,7 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
   return (
     <div>
       <p className="select-none text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2 flex items-center gap-1.5 opacity-90">
-        <Server className="h-3.5 w-3.5 text-indigo-500/70 shrink-0" />
+        <Server className="h-3.5 w-3.5 text-[#e7a83e]/80 shrink-0" />
         <span>TDCTL Services</span>
         {lastGlobalFetchTime > 0 && (() => {
           const elapsedMs = nowTick - lastGlobalFetchTime
@@ -545,7 +545,7 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
               : 'border-gray-600/40 bg-gray-800/30 text-gray-400'
 
           return (
-            <div key={`${service.name}-${idx}`} className="group flex min-h-[74px] flex-col gap-2 px-3 py-2.5 rounded-xl border border-gray-200/50 bg-gray-50/30 hover:border-indigo-500/30 hover:shadow-[0_4px_20px_rgba(99,102,241,0.05)] dark:border-gray-800/60 dark:bg-[#0e1320]/30 transition-all duration-200">
+            <div key={`${service.name}-${idx}`} className="group flex min-h-[74px] flex-col gap-2 px-3 py-2.5 rounded-xl border border-white/10 bg-[#100b07]/50 hover:border-[#e7a83e]/30 hover:shadow-[0_4px_20px_rgba(231,168,62,0.08)] transition-all duration-200">
               {/* Header: name + action buttons + timer */}
               <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 min-h-9">
                 <div className="min-w-0 color-primary font-medium truncate">
@@ -690,7 +690,7 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
               {/* Per-service loading */}
               {isLoading && !details && (
                 <div className="flex items-center gap-1.5 text-[11px] text-gray-400 select-none">
-                  <Loader2 size={10} className="animate-spin text-blue-500" />
+                  <Loader2 size={10} className="animate-spin text-[#ffd282]" />
                   <span>Checking...</span>
                 </div>
               )}
@@ -703,7 +703,7 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
                   {!errorMessage.includes('not visible') && (
                     <button
                       type="button"
-                      className="text-[11px] text-blue-500 hover:text-blue-400 hover:underline font-medium flex items-center gap-0.5 shrink-0 disabled:opacity-50"
+                      className="text-[11px] text-[#ffd282] hover:text-[#ffd282]/80 hover:underline font-medium flex items-center gap-0.5 shrink-0 disabled:opacity-50"
                       onClick={() => inspectService(service)}
                       disabled={isLoading}
                     >
@@ -727,7 +727,7 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
                         {endpoint.isTcp || !isHttpEndpoint(endpoint.endpoint) ? (
                           <div className="flex min-w-0 flex-col gap-1">
                             <div className={`grid items-center gap-2 min-w-0 ${endpoint.isSsh && endpoint.password ? 'grid-cols-[minmax(0,1fr)_minmax(70px,120px)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]'}`}>
-                              <code className={`min-w-0 truncate rounded border px-2 py-1 font-mono text-[11px] ${endpoint.isSsh ? 'border-cyan-500/20 bg-cyan-500/10 text-cyan-200' : 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300'}`}>
+                              <code className={`min-w-0 truncate rounded border px-2 py-1 font-mono text-[11px] ${endpoint.isSsh ? 'border-[#e7a83e]/30 bg-[#e7a83e]/10 text-[#ffd282]' : 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300'}`}>
                                 {endpoint.command}
                               </code>
                               {endpoint.isSsh && endpoint.password && (
@@ -740,7 +740,7 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
                                 </code>
                               )}
                               <button
-                                className={`select-none shrink-0 rounded px-2 py-1 text-[10px] font-bold transition duration-200 ${endpoint.isSsh ? 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20'}`}
+                                className={`select-none shrink-0 rounded px-2 py-1 text-[10px] font-bold transition duration-200 ${endpoint.isSsh ? 'bg-[#e7a83e]/15 text-[#ffd282] hover:bg-[#e7a83e]/25' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20'}`}
                                 onClick={() => {
                                   navigator.clipboard.writeText(endpoint.copyText)
                                   toast.success(endpoint.copyMessage)
@@ -751,7 +751,7 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
                             </div>
                           </div>
                         ) : (
-                          <a href={endpoint.endpoint} target="_blank" rel="noreferrer" className="col-span-2 block w-full truncate rounded border border-blue-500/15 bg-blue-500/5 px-2 py-1 text-[11px] font-medium text-blue-400 transition hover:text-blue-300 hover:underline">
+                          <a href={endpoint.endpoint} target="_blank" rel="noreferrer" className="col-span-2 block w-full truncate rounded border border-[#e7a83e]/25 bg-[#e7a83e]/5 px-2 py-1 text-[11px] font-medium text-[#ffd282] transition hover:text-amber-200 hover:underline">
                             {endpoint.endpoint}
                           </a>
                         )}

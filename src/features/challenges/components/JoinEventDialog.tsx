@@ -80,7 +80,7 @@ export default function JoinEventDialog({
         <form onSubmit={(e) => { e.preventDefault(); handleJoin() }}>
           <div className="space-y-3">
             {/* Event hero card */}
-            <div className="overflow-hidden rounded-xl border border-blue-500/10 bg-blue-500/[0.03]">
+            <div className="overflow-hidden rounded-xl border border-[#d8a856]/20 bg-[#e7a83e]/[0.03]">
               {/* Event image */}
               {imageUrl ? (
                 <div className="relative h-32 w-full overflow-hidden bg-gray-900/10 dark:bg-gray-800/30">
@@ -101,7 +101,7 @@ export default function JoinEventDialog({
               ) : (
                 /* No image — show a compact header with icon placeholder */
                 <div className="relative flex items-center gap-3 px-3 pt-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#e7a83e]/10 text-[#ffd282]">
                     <ImageIcon className="h-5 w-5" />
                   </div>
                   {status && (
@@ -114,7 +114,7 @@ export default function JoinEventDialog({
 
               {/* Event info */}
               <div className="space-y-2 p-3">
-                <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-tight">
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-tight font-cinzel">
                   {event?.name || 'Unknown Event'}
                 </h3>
 
@@ -163,7 +163,7 @@ export default function JoinEventDialog({
 
             {joinMode === 'key' && (
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-gray-500 font-cinzel">
                   Event Access Key
                 </label>
                 <Input
@@ -177,7 +177,7 @@ export default function JoinEventDialog({
 
             {joinMode === 'request' && (
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                <label className="block text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-gray-500 font-cinzel">
                   Join Request Note
                 </label>
                 <textarea
@@ -185,7 +185,7 @@ export default function JoinEventDialog({
                   onChange={(e) => setJoinNote(e.target.value)}
                   placeholder="Tell us why you'd like to join..."
                   rows={3}
-                  className="w-full rounded-xl border border-gray-200/80 bg-white px-4 py-2.5 text-sm text-gray-900 caret-blue-500 shadow-sm outline-none transition-all placeholder:text-gray-500 hover:border-blue-500/40 focus:border-blue-500/70 focus:ring-2 focus:ring-blue-500/30 resize-none dark:border-gray-700/80 dark:bg-[#111622]/80 dark:text-gray-100"
+                  className="w-full rounded-xl border border-gray-200/80 bg-white px-4 py-2.5 text-sm text-gray-900 caret-[#ffd282] shadow-sm outline-none transition-all placeholder:text-gray-500 hover:border-[#e7a83e]/40 focus:border-[#e7a83e] focus:ring-2 focus:ring-[#e7a83e]/30 resize-none dark:border-gray-700/80 dark:bg-[#111622]/80 dark:text-gray-100"
                   autoFocus
                 />
               </div>
@@ -214,7 +214,7 @@ export default function JoinEventDialog({
             <Button
               type="submit"
               disabled={loading || isPending}
-              className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 font-bold text-xs uppercase tracking-widest shadow-lg shadow-blue-500/20 transition-all"
+              className="bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] hover:brightness-110 !text-[#140b04] rounded-xl px-5 font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#e7a83e]/20 transition-all"
             >
               {loading ? "Processing..." : joinMode === 'request' ? 'Submit Request' : joinMode === 'key' ? 'Verify & Join' : 'Join Event'}
             </Button>

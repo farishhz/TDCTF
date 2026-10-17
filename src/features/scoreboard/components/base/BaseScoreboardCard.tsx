@@ -34,21 +34,28 @@ export default function BaseScoreboardCard({
     : 'flex flex-row items-center justify-between gap-3 border-b border-gray-200/30 px-4 py-3.5 dark:border-gray-800/30 sm:px-5'
 
   return (
-    <SurfaceCard variant="interactive" className={cn('overflow-hidden', className)}>
+    <SurfaceCard variant="interactive" className={cn('overflow-hidden relative bg-gradient-to-b from-[#18110b] via-[#100b07] to-[#080503] border border-[#d8a856]/25 shadow-[0_8px_32px_rgba(0,0,0,0.7)]', className)}>
+      {/* Sacred Pinaka Wheel Watermark */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/assets/wheel-emblem-Ck8lZNVB.webp"
+        alt=""
+        className="absolute -right-10 -bottom-10 w-44 h-44 object-contain opacity-[0.03] pointer-events-none select-none filter invert"
+      />
       {hasHeader && (
         <CardHeader
-          className={cn(headerLayoutClass, headerClassName)}
+          className={cn(headerLayoutClass, 'border-b border-[#d8a856]/20', headerClassName)}
         >
           <div className="min-w-0">
             {title && (
               <div className="space-y-1">
                 <CardTitle
                   className={cn(
-                    'flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white',
+                    'flex items-center gap-2 text-lg font-black tracking-tight text-neutral-100',
                     titleClassName
                   )}
                 >
-                  {Icon && <Icon size={18} className="text-blue-500 dark:text-blue-400" />}
+                  {Icon && <Icon size={18} className="text-amber-400" />}
                   {title}
                 </CardTitle>
                 {description && (

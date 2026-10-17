@@ -281,7 +281,7 @@ export default function GeoMap({
             <button
               onClick={handleSearch}
               disabled={!searchQuery.trim() || searchLoading}
-              className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider bg-blue-500 hover:bg-blue-600 disabled:opacity-40 text-white transition-colors shrink-0 cursor-pointer"
+              className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider bg-gradient-to-r from-[#d8a856] to-[#b3741e] hover:brightness-110 disabled:opacity-40 !text-[#140b04] transition-colors shrink-0 cursor-pointer"
             >
               {searchLoading ? '…' : 'Go'}
             </button>
@@ -342,8 +342,8 @@ export default function GeoMap({
         {/* BOTTOM-LEFT: Legend — hidden by default, fades in on map hover */}
         <div className="absolute bottom-2 left-2 z-20 bg-white/70 dark:bg-black/70 backdrop-blur-md border border-gray-200/70 dark:border-gray-800/70 rounded-lg p-2.5 text-[10px] font-mono shadow select-none flex flex-col gap-1 pointer-events-none opacity-0 group-hover/map:opacity-100 transition-opacity duration-200">
           <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-blue-500 inline-block shrink-0"></span>
-            <span className="text-gray-700 dark:text-gray-200">Blue = Your guess</span>
+            <span className="h-2 w-2 rounded-full bg-[#ffd282] inline-block shrink-0"></span>
+            <span className="text-gray-700 dark:text-gray-200">Gold = Your guess</span>
           </div>
           {showInfoCard && (
             <div className="flex items-center gap-1.5">
@@ -391,7 +391,7 @@ export default function GeoMap({
                 </span>
                 <button
                   onClick={() => { navigator.clipboard.writeText(`${targetCoords.lat.toFixed(6)}, ${targetCoords.lng.toFixed(6)}`); toast.success('Coords copied!') }}
-                  className="shrink-0 p-0.5 rounded text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors cursor-pointer"
+                  className="shrink-0 p-0.5 rounded text-gray-400 hover:text-[#ffd282] hover:bg-[#e7a83e]/10 transition-colors cursor-pointer"
                   title="Copy coordinates"
                 >
                   <Copy size={10} />

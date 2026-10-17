@@ -24,8 +24,8 @@ export const SolversFooter: React.FC<SolversFooterProps> = ({
             onClick={() => setSolvesSortOrder('oldest')}
             className={`flex items-center justify-center px-4 h-full text-[11px] font-black uppercase tracking-wider rounded-lg transition-all active:scale-95 ${
               solvesSortOrder === 'oldest'
-                ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 shadow-sm'
-                : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-300/50 dark:hover:bg-gray-700/50'
+                ? 'bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] text-[#140b04] font-bold shadow-sm'
+                : 'text-gray-400 hover:text-[#ffd282] hover:bg-white/5'
             }`}
           >
             Oldest
@@ -34,8 +34,8 @@ export const SolversFooter: React.FC<SolversFooterProps> = ({
             onClick={() => setSolvesSortOrder('newest')}
             className={`flex items-center justify-center px-4 h-full text-[11px] font-black uppercase tracking-wider rounded-lg transition-all active:scale-95 ${
               solvesSortOrder === 'newest'
-                ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 shadow-sm'
-                : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-300/50 dark:hover:bg-gray-700/50'
+                ? 'bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] text-[#140b04] font-bold shadow-sm'
+                : 'text-gray-400 hover:text-[#ffd282] hover:bg-white/5'
             }`}
           >
             Newest

@@ -133,10 +133,10 @@ export default function EventPreviewDialog({
             </h3>
 
             {/* Date and Time Info */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl border border-blue-500/10 bg-blue-500/[0.02]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl border border-[#d8a856]/20 bg-[#e7a83e]/[0.03]">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
-                  <Calendar className="h-3.5 w-3.5 shrink-0 opacity-60 text-blue-500" />
+                  <Calendar className="h-3.5 w-3.5 shrink-0 opacity-60 text-[#ffd282]" />
                   <span>Start Time</span>
                 </div>
                 <div className="text-[11px] font-semibold text-gray-800 dark:text-gray-200 pl-5">
@@ -146,7 +146,7 @@ export default function EventPreviewDialog({
 
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
-                  <Calendar className="h-3.5 w-3.5 shrink-0 opacity-60 text-blue-500" />
+                  <Calendar className="h-3.5 w-3.5 shrink-0 opacity-60 text-[#ffd282]" />
                   <span>End Time</span>
                 </div>
                 <div className="text-[11px] font-semibold text-gray-800 dark:text-gray-200 pl-5">
@@ -155,7 +155,7 @@ export default function EventPreviewDialog({
               </div>
 
               {timeRemaining && (
-                <div className="col-span-1 sm:col-span-2 flex items-center gap-1.5 border-t border-blue-500/5 pt-2 mt-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+                <div className="col-span-1 sm:col-span-2 flex items-center gap-1.5 border-t border-[#d8a856]/15 pt-2 mt-1 text-[11px] font-semibold text-[#ffd282]">
                   <Clock className="h-3.5 w-3.5" />
                   <span>{timeRemaining}</span>
                 </div>
@@ -165,7 +165,7 @@ export default function EventPreviewDialog({
 
           {/* Description (Markdown) */}
           <div className="space-y-1.5">
-            <h4 className="text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-gray-500">
+            <h4 className="text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-gray-500 font-cinzel">
               Description
             </h4>
             <div className="prose prose-sm dark:prose-invert max-w-none text-xs rounded-xl border border-gray-100 dark:border-gray-800/80 bg-gray-50/50 dark:bg-gray-900/20 p-3.5 leading-relaxed text-gray-600 dark:text-gray-300">
@@ -194,7 +194,7 @@ export default function EventPreviewDialog({
             className={`rounded-xl px-5 font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-1.5 ${
               buttonDisabled
                 ? "bg-gray-200 text-gray-400 dark:bg-gray-800 dark:text-gray-600 cursor-not-allowed"
-                : "bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20"
+                : "bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] hover:brightness-110 !text-[#140b04] shadow-lg shadow-[#e7a83e]/20"
             }`}
           >
             <span>{buttonLabel}</span>

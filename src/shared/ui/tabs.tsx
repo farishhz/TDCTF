@@ -43,20 +43,20 @@ const sizeClasses: Record<AppTabsSize, string> = {
 }
 
 const activeClasses: Record<AppTabsVariant, string> = {
-  panel: 'bg-gradient-to-b from-blue-400/80 to-blue-600/80 text-white border border-white/20 backdrop-blur-xl shadow-[0_8px_24px_0_rgba(37,99,235,0.3),inset_0_1px_1px_rgba(255,255,255,0.5)] dark:from-blue-500/50 dark:to-blue-700/50 dark:border-white/20',
-  pill: 'bg-gradient-to-b from-blue-400/80 to-blue-600/80 text-white border border-white/20 backdrop-blur-xl shadow-[0_8px_24px_0_rgba(37,99,235,0.3),inset_0_1px_1px_rgba(255,255,255,0.5)] dark:from-blue-500/50 dark:to-blue-700/50 dark:border-white/20',
-  compact: 'bg-gradient-to-b from-blue-400/80 to-blue-600/80 text-white border border-white/20 backdrop-blur-xl shadow-[0_8px_24px_0_rgba(37,99,235,0.3),inset_0_1px_1px_rgba(255,255,255,0.5)] dark:from-blue-500/50 dark:to-blue-700/50 dark:border-white/20',
+  panel: 'bg-gradient-to-r from-[#d8a856]/35 via-[#e7a83e]/45 to-[#b3741e]/35 text-[#ffd282] border border-[#e7a83e]/70 backdrop-blur-xl shadow-[0_4px_20px_rgba(216,168,86,0.3),inset_0_1px_1px_rgba(255,255,255,0.25)] font-bold',
+  pill: 'bg-gradient-to-r from-[#d8a856]/35 via-[#e7a83e]/45 to-[#b3741e]/35 text-[#ffd282] border border-[#e7a83e]/70 backdrop-blur-xl shadow-[0_4px_20px_rgba(216,168,86,0.3),inset_0_1px_1px_rgba(255,255,255,0.25)] font-bold',
+  compact: 'bg-gradient-to-r from-[#d8a856]/35 via-[#e7a83e]/45 to-[#b3741e]/35 text-[#ffd282] border border-[#e7a83e]/70 backdrop-blur-xl shadow-[0_4px_20px_rgba(216,168,86,0.3),inset_0_1px_1px_rgba(255,255,255,0.25)] font-bold',
 }
 
 const inactiveClasses: Record<AppTabsVariant, string> = {
-  panel: 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white',
-  pill: 'text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white',
-  compact: 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white',
+  panel: 'text-neutral-400 hover:text-[#ffd282] hover:bg-white/5 transition-colors',
+  pill: 'text-neutral-400 hover:text-[#ffd282] hover:bg-white/5 transition-colors',
+  compact: 'text-neutral-400 hover:text-[#ffd282] hover:bg-white/5 transition-colors',
 }
 
 function renderIcon(icon: AppTabItem<string>['icon'], isActive: boolean) {
   if (!icon) return null
-  const iconClassName = cn('h-4 w-4 shrink-0', isActive && 'text-blue-600 dark:text-blue-400')
+  const iconClassName = cn('h-4 w-4 shrink-0', isActive ? 'text-[#ffd282]' : 'text-neutral-400')
 
   if (React.isValidElement<{ className?: string }>(icon)) {
     return React.cloneElement(icon, {

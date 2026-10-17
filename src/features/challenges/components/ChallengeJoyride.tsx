@@ -13,14 +13,16 @@ import {
   CHALLENGE_TOUR_VERSION,
   buildChallengeTourSteps,
   getAvailableChallengeTourSteps,
+  type TourStepWithVN,
 } from '../lib/challenge-tour-steps'
+import VisualNovelTourTooltip from './tour/VisualNovelTourTooltip'
 
 export default function ChallengeJoyride() {
   const { user } = useAuth()
   const [mounted, setMounted] = useState(false)
   const [runTour, setRunTour] = useState(false)
   const [stepIndex, setStepIndex] = useState(0)
-  const [steps, setSteps] = useState<Step[]>([])
+  const [steps, setSteps] = useState<TourStepWithVN[]>([])
   const storeRef = useRef<StoreHelpers | null>(null)
 
   const startTour = useCallback(() => {
@@ -118,35 +120,37 @@ export default function ChallengeJoyride() {
       steps={steps}
       run={runTour}
       continuous
+      spotlightClicks={true}
       showProgress={false}
       showSkipButton={true}
       hideCloseButton={true}
       hideBackButton={false}
       disableCloseOnEsc={false}
       disableOverlayClose={false}
-      disableScrolling={true}
-      scrollDuration={500}
+      disableScrolling={false}
+      scrollDuration={400}
+      scrollOffset={140}
+      tooltipComponent={VisualNovelTourTooltip}
       getHelpers={(helpers) => {
         storeRef.current = helpers
       }}
       styles={{
         options: {
-          arrowColor: '#fff',
-          backgroundColor: '#1f2937',
-          overlayColor: 'rgba(0, 0, 0, 0.5)',
-          primaryColor: '#3b82f6',
+          arrowColor: 'transparent',
+          backgroundColor: 'transparent',
+          overlayColor: 'rgba(0, 0, 0, 0.7)',
+          primaryColor: '#e7a83e',
           textColor: '#fff',
-          width: 300,
           zIndex: 10000,
         },
       }}
       callback={handleTourStatus}
       locale={{
-        back: 'Back',
-        close: '',
-        last: 'Finish',
-        next: 'Next',
-        skip: 'Skip Tour',
+        back: 'Kembali',
+        close: 'Tutup',
+        last: 'Mulai Bertarung!',
+        next: 'Lanjut',
+        skip: 'Lewati Panduan',
       }}
     />
   )

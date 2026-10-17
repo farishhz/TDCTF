@@ -55,7 +55,7 @@ const QuestionMarkdown = memo(function QuestionMarkdown({ content }: { content: 
         <button
           type="button"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="text-[10px] font-bold tracking-wide uppercase text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors flex items-center gap-1 py-0.5"
+          className="text-[10px] font-bold tracking-wide uppercase text-[#ffd282] hover:text-[#ffd282]/80 transition-colors flex items-center gap-1 py-0.5"
         >
           {isExpanded ? (
             <>
@@ -186,8 +186,8 @@ function QuestionCard({
   const cardClassName = `group flex min-h-[74px] flex-col gap-2 px-3 py-2.5 rounded-xl border transition-all duration-200 ${completed
     ? 'border-emerald-500/20 bg-emerald-500/5 dark:border-emerald-500/10 dark:bg-emerald-500/5 opacity-90'
     : current
-      ? 'border-blue-500/30 bg-blue-500/5 hover:border-blue-500/40 dark:border-blue-500/20 dark:bg-blue-500/5 hover:shadow-[0_4px_20px_rgba(59,130,246,0.05)]'
-      : 'border-gray-200/50 bg-gray-50/30 hover:border-indigo-500/30 dark:border-gray-800/60 dark:bg-[#0e1320]/30 hover:shadow-[0_4px_20px_rgba(99,102,241,0.05)]'
+      ? 'border-[#e7a83e]/40 bg-[#e7a83e]/5 hover:border-[#e7a83e]/60 hover:shadow-[0_4px_20px_rgba(231,168,62,0.1)]'
+      : 'border-white/10 bg-[#100b07]/50 hover:border-[#e7a83e]/30 hover:shadow-[0_4px_20px_rgba(231,168,62,0.05)]'
     }`
 
   const prepareSubmitScrollRestore = useCallback(() => {
@@ -226,8 +226,8 @@ function QuestionCard({
             <p className={`text-[10px] uppercase tracking-[0.18em] ${completed
               ? 'text-gray-400 dark:text-gray-500'
               : current
-                ? 'text-blue-500 dark:text-blue-400 font-bold'
-                : 'text-gray-500 dark:text-gray-400'
+                ? 'text-[#ffd282] font-bold'
+                : 'text-[#cfc2ad]/70'
               }`}>
               Question #{question.order_number}
             </p>
@@ -268,7 +268,7 @@ function QuestionCard({
           className={
             completed
               ? "h-8 flex-1 bg-gray-500/5 border border-gray-200/30 rounded-lg text-xs px-2.5 text-gray-400 dark:bg-[#0e1320]/20 dark:border-gray-800/40 dark:text-gray-500 cursor-not-allowed select-none outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 transition-all duration-200"
-              : "h-8 flex-1 bg-white/40 border border-gray-200/50 rounded-lg text-xs px-2.5 text-gray-900 placeholder:text-gray-400 outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 focus:border-blue-500/50 dark:bg-[#0e1320]/40 dark:border-gray-800/80 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-blue-500/50 transition-all duration-200"
+              : "h-8 flex-1 bg-black/40 border border-[#d8a856]/30 rounded-lg text-xs px-2.5 text-gray-100 placeholder:text-gray-500 outline-none focus:outline-none focus-visible:outline-none focus:ring-1 focus:ring-[#e7a83e]/50 focus:border-[#e7a83e] transition-all duration-200"
           }
           readOnly={completed}
 
@@ -290,7 +290,7 @@ function QuestionCard({
             onTouchStart={prepareSubmitScrollRestore}
             onClick={submitWithoutScrollJump}
             disabled={submitting || !answer?.trim()}
-            className="h-8 select-none rounded-lg bg-blue-500/10 text-blue-600 border border-blue-500/20 hover:bg-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20 dark:hover:bg-blue-500/20 px-3 text-xs font-bold transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed min-w-[64px] flex items-center justify-center shrink-0"
+            className="h-8 select-none rounded-lg bg-[#e7a83e]/15 text-[#ffd282] border border-[#e7a83e]/30 hover:bg-[#e7a83e]/25 px-3 text-xs font-bold transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed min-w-[64px] flex items-center justify-center shrink-0"
           >
             {submitting ? '...' : 'Check'}
           </button>
@@ -515,7 +515,7 @@ export default function SubChallengePanel({
         </div>
       )}
       {message && !isShowingEmptyQuestionMessage && (
-        <div className="select-none rounded-xl border border-blue-500/20 bg-blue-500/5 p-2.5 text-xs font-semibold text-gray-800 dark:text-gray-200">
+        <div className="select-none rounded-xl border border-[#e7a83e]/25 bg-[#e7a83e]/5 p-2.5 text-xs font-semibold text-[#ffd282]">
           {message}
         </div>
       )}
@@ -536,7 +536,7 @@ export default function SubChallengePanel({
                 onClick={submitAllWithoutScrollJump}
                 className={`h-8 w-[160px] select-none rounded-lg text-xs font-bold transition-all duration-200 flex items-center justify-center shrink-0 ${completed
                   ? 'bg-gray-500/10 text-gray-500 border border-gray-200/20 dark:bg-gray-500/5 dark:text-gray-550 dark:border-gray-800/40 cursor-not-allowed'
-                  : 'bg-blue-600 text-white shadow-sm shadow-blue-500/20 hover:bg-blue-550 active:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed'
+                  : 'bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] !text-[#140b04] font-bold shadow-sm shadow-[#e7a83e]/20 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed'
                   }`}
               >
                 {completed ? (
@@ -562,7 +562,7 @@ export default function SubChallengePanel({
           <button
             type="button"
             onClick={handleCopyQuestionsAndAnswers}
-            className="h-8 select-none rounded-lg bg-blue-500/10 text-blue-600 border border-blue-500/20 hover:bg-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20 dark:hover:bg-blue-500/20 px-3 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 w-[110px] shrink-0 ml-auto"
+            className="h-8 select-none rounded-lg bg-[#e7a83e]/15 text-[#ffd282] border border-[#e7a83e]/30 hover:bg-[#e7a83e]/25 px-3 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 w-[110px] shrink-0 ml-auto"
           >
             {copiedQA ? (
               <>

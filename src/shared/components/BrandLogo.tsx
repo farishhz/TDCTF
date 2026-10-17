@@ -16,12 +16,12 @@ const BrandLogo = ({ name = "", className }: BrandLogoProps) => {
         const suffix = name.substring(name.length - 3);
 
         return (
-            <span className={cn("inline-flex items-center font-black tracking-tighter select-none group", className)}>
-                <span className="text-gray-900 dark:text-white transition-colors">
+            <span className={cn("inline-flex items-center font-black tracking-wider select-none group font-cinzel", className)}>
+                <span className="text-white transition-colors">
                     {prefix}
                 </span>
                 <span className="relative ml-0.5 inline-block transition-transform duration-300 group-hover:scale-105">
-                    <span className="bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-500 dark:from-blue-400 dark:via-cyan-300 dark:to-indigo-400 bg-clip-text text-transparent animate-shimmer-slow drop-shadow-[0_0_10px_rgba(59,130,246,0.3)] group-hover:drop-shadow-[0_0_16px_rgba(59,130,246,0.6)]">
+                    <span className="bg-gradient-to-r from-[#ffd282] via-[#e7a83e] to-[#d8a856] bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(216,168,86,0.5)] group-hover:drop-shadow-[0_0_16px_rgba(255,210,130,0.8)]">
                         {suffix}
                     </span>
                 </span>
@@ -30,7 +30,7 @@ const BrandLogo = ({ name = "", className }: BrandLogoProps) => {
     }
 
     return (
-        <span className={cn("bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-400 dark:from-blue-400 dark:via-cyan-300 dark:to-indigo-400 bg-clip-text text-transparent animate-shimmer-slow font-black tracking-tighter", className)}>
+        <span className={cn("bg-gradient-to-r from-[#ffd282] via-[#e7a83e] to-[#d8a856] bg-clip-text text-transparent font-black tracking-wider font-cinzel drop-shadow-[0_0_10px_rgba(216,168,86,0.5)]", className)}>
             {name}
         </span>
     );

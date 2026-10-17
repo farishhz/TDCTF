@@ -97,18 +97,18 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <DialogContent className="w-[92vw] max-w-md overflow-hidden rounded-2xl border border-cyan-500/20 bg-slate-950/95 p-6 shadow-2xl backdrop-blur-2xl sm:max-w-lg">
+      <DialogContent className="w-[92vw] max-w-md overflow-hidden rounded-2xl border border-[#d8a856]/30 bg-[#100b07]/98 p-6 shadow-2xl backdrop-blur-2xl sm:max-w-lg">
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-white/10 pb-4">
+        <div className="flex items-start justify-between border-b border-[#d8a856]/20 pb-4">
           <div>
-            <span className="inline-flex items-center gap-1 rounded-md bg-cyan-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-400 border border-cyan-500/20 mb-1.5">
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#e7a83e]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#ffd282] border border-[#e7a83e]/20 mb-1.5">
               {category}
             </span>
-            <DialogTitle className="text-lg font-black tracking-tight text-white flex items-center gap-2">
-              <Flag className="h-4 w-4 text-cyan-400" />
+            <DialogTitle className="text-lg font-black tracking-tight text-white flex items-center gap-2 font-cinzel">
+              <Flag className="h-4 w-4 text-[#ffd282]" />
               {challengeTitle}
             </DialogTitle>
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-[#cfc2ad]/80">
               Bagikan penilaian & masukan kamu untuk soal ini.
             </p>
           </div>
@@ -116,7 +116,7 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
+            className="rounded-lg p-1.5 text-[#cfc2ad]/70 hover:bg-white/10 hover:text-white transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -125,7 +125,7 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
         {/* Content */}
         {loading ? (
           <div className="flex h-40 items-center justify-center text-xs text-gray-400">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-cyan-500 border-t-transparent mr-2" />
+            <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#e7a83e] border-t-transparent mr-2" />
             Memuat rating...
           </div>
         ) : existingRating && !isEditing ? (
@@ -142,7 +142,7 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#ffd282] hover:text-[#ffd282]/80 transition-colors"
               >
                 <Edit3 className="h-3 w-3" /> Edit
               </button>
@@ -153,15 +153,15 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
             </div>
 
             {existingRating.feedback && (
-              <div className="flex items-start gap-2 rounded-lg bg-slate-900/80 p-3 text-xs text-gray-300 border border-white/5">
-                <MessageSquareText className="h-4 w-4 shrink-0 text-cyan-400 mt-0.5" />
-                <p className="italic text-gray-200 break-words">{`"${existingRating.feedback}"`}</p>
+              <div className="flex items-start gap-2 rounded-lg bg-black/40 p-3 text-xs text-gray-300 border border-[#d8a856]/15">
+                <MessageSquareText className="h-4 w-4 shrink-0 text-[#ffd282] mt-0.5" />
+                <p className="italic text-[#ded3be] break-words">{`"${existingRating.feedback}"`}</p>
               </div>
             )}
           </motion.div>
         ) : (
           <form onSubmit={handleSubmitRating} className="mt-4 flex flex-col gap-5">
-            <div className="flex flex-col items-center justify-center rounded-xl border border-white/5 bg-slate-900/50 py-5 px-3">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-[#d8a856]/15 bg-black/40 py-5 px-3">
               <label className="mb-4 text-xs font-semibold text-gray-300 text-center">
                 Seberapa bagus & menantang soal ini menurut kamu?
               </label>
@@ -173,7 +173,7 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
               />
 
               {selectedEmojiObj && (
-                <p className="mt-3 text-xs font-bold text-cyan-400 tracking-wide">
+                <p className="mt-3 text-xs font-bold text-[#ffd282] tracking-wide">
                   {selectedEmojiObj.label} ({ratingValue} / 5)
                 </p>
               )}
@@ -190,7 +190,7 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
                 onChange={(e) => setFeedback(e.target.value.slice(0, 500))}
                 placeholder="Mengapa kamu memilih rating ini? (contoh: hint jelas, soal unik, ada glitch, dll)..."
                 rows={3}
-                className="w-full rounded-xl border border-gray-700/60 bg-slate-900/80 p-3 text-xs text-gray-200 placeholder-gray-500 outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all resize-none"
+                className="w-full rounded-xl border border-[#d8a856]/30 bg-[#0d0905]/80 p-3 text-xs text-gray-200 placeholder-gray-500 outline-none focus:border-[#e7a83e] focus:ring-1 focus:ring-[#e7a83e]/40 transition-all resize-none"
               />
             </div>
 
@@ -199,7 +199,7 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="rounded-xl border border-gray-700 px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-gray-800 transition-colors"
+                  className="rounded-xl border border-[#d8a856]/30 px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-neutral-800 transition-colors"
                 >
                   Batal
                 </button>
@@ -207,7 +207,7 @@ export const ChallengeRatingDialog: React.FC<ChallengeRatingDialogProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting || ratingValue === 0}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-cyan-500/20 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] px-5 py-2.5 text-xs font-bold !text-[#140b04] shadow-lg shadow-[#e7a83e]/20 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95"
               >
                 {isSubmitting ? (
                   <>

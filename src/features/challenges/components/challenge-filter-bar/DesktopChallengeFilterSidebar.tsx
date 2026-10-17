@@ -261,6 +261,34 @@ export default function DesktopChallengeFilterSidebar({
               )
             })}
           </div>
+
+          {/* Tactical Guardian Mini-Banner (Sri Rama's Tactical Tip) */}
+          <div className="mt-5 pt-4 border-t border-[#d8a856]/20">
+            <div className="relative overflow-hidden rounded-xl border border-[#d8a856]/25 bg-gradient-to-b from-[#18110b]/90 via-[#100b07]/95 to-[#080503]/98 p-3 shadow-md group transition-all duration-300 hover:border-[#e7a83e]/50">
+              <div className="absolute -top-10 -right-10 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
+              <div className="flex items-center gap-2.5">
+                <div
+                  className="relative shrink-0 w-11 h-11 rounded-lg overflow-hidden border border-[#e7a83e]/60 shadow-[0_0_10px_rgba(231,168,62,0.25)] bg-[#0d0905]"
+                  style={{ clipPath: 'polygon(0 0, 100% 0, 90% 100%, 0 100%)' }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/assets/dialogchar/rama_focused.webp"
+                    alt="Sri Rama"
+                    className="w-full h-full object-cover object-top filter contrast-[1.05]"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                    <span>Pinaka Compass</span>
+                  </div>
+                  <p className="text-[11px] text-neutral-400 font-medium leading-tight mt-0.5">
+                    Tekan <kbd className="px-1 py-0.5 rounded bg-black/60 border border-amber-500/40 text-[9px] font-mono text-amber-200">/</kbd> untuk cari cepat!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </aside>
 

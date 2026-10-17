@@ -22,12 +22,12 @@ export default function NotificationBell({
     <div className="relative mr-2" data-tour="navbar-notifications">
       <button
         ref={notifButtonRef}
-        className={`rounded-full p-1 transition-colors duration-150 ${notifOpen ? (theme === 'dark' ? 'bg-blue-900' : 'bg-blue-100') : ''}`}
+        className={`rounded-full p-1.5 transition-colors duration-150 hover:bg-[#d8a856]/10 ${notifOpen ? 'bg-[#d8a856]/20' : ''}`}
         title="Notifications"
         aria-label="Notifications"
         onClick={onToggle}
       >
-        <Bell size={22} className="text-blue-500" />
+        <Bell size={20} className="text-[#ffd282] hover:text-[#ffe4a0] transition-colors drop-shadow-[0_0_6px_rgba(216,168,86,0.4)]" />
       </button>
 
       {unreadCount > 0 && (

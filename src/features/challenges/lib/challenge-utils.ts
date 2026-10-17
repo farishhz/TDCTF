@@ -14,15 +14,15 @@ export function getCategoryDetails(category: string): CategoryDetails {
   const cat = (category || '').toLowerCase()
   if (cat.includes('intro'))        return { color: 'text-yellow-500',  borderColor: 'border-yellow-500/30',  badgeColor: 'bg-yellow-500/15 text-yellow-500'   }
   if (cat.includes('boot to root')) return { color: 'text-emerald-500', borderColor: 'border-emerald-500/30', badgeColor: 'bg-emerald-500/15 text-emerald-500'  }
-  if (cat.includes('linux'))        return { color: 'text-sky-500',     borderColor: 'border-sky-500/30',     badgeColor: 'bg-sky-500/15 text-sky-500'          }
-  if (cat.includes('web'))          return { color: 'text-blue-500',    borderColor: 'border-blue-500/30',    badgeColor: 'bg-blue-500/15 text-blue-500'        }
+  if (cat.includes('linux'))        return { color: 'text-stone-400',   borderColor: 'border-stone-500/30',   badgeColor: 'bg-stone-500/15 text-stone-400'       }
+  if (cat.includes('web'))          return { color: 'text-amber-400',   borderColor: 'border-amber-500/30',   badgeColor: 'bg-amber-500/15 text-amber-400'     }
   if (cat.includes('forensic'))     return { color: 'text-teal-500',    borderColor: 'border-teal-500/30',    badgeColor: 'bg-teal-500/15 text-teal-500'        }
-  if (cat.includes('osint'))        return { color: 'text-cyan-500',    borderColor: 'border-cyan-500/30',    badgeColor: 'bg-cyan-500/15 text-cyan-500'        }
+  if (cat.includes('osint'))        return { color: 'text-rose-400',    borderColor: 'border-rose-500/30',    badgeColor: 'bg-rose-500/15 text-rose-400'        }
   if (cat.includes('crypto'))       return { color: 'text-purple-500',  borderColor: 'border-purple-500/30',  badgeColor: 'bg-purple-500/15 text-purple-500'    }
   if (cat.includes('rev'))          return { color: 'text-orange-500',  borderColor: 'border-orange-500/30',  badgeColor: 'bg-orange-500/15 text-orange-500'    }
   if (cat.includes('pwn') || cat.includes('exploit')) return { color: 'text-red-500', borderColor: 'border-red-500/30', badgeColor: 'bg-red-500/15 text-red-500' }
   if (cat.includes('steg'))         return { color: 'text-pink-500',    borderColor: 'border-pink-500/30',    badgeColor: 'bg-pink-500/15 text-pink-500'        }
-  if (cat.includes('network'))      return { color: 'text-indigo-500',  borderColor: 'border-indigo-500/30',  badgeColor: 'bg-indigo-500/15 text-indigo-500'    }
+  if (cat.includes('network'))      return { color: 'text-violet-400',  borderColor: 'border-violet-500/30',  badgeColor: 'bg-violet-500/15 text-violet-400'    }
   if (cat.includes('blockchain') || cat.includes('web3')) return { color: 'text-fuchsia-500', borderColor: 'border-fuchsia-500/30', badgeColor: 'bg-fuchsia-500/15 text-fuchsia-500' }
   if (cat.includes('ai'))           return { color: 'text-violet-500',  borderColor: 'border-violet-500/30',  badgeColor: 'bg-violet-500/15 text-violet-500'    }
   if (cat.includes('misc'))         return { color: 'text-gray-500',    borderColor: 'border-gray-500/30',    badgeColor: 'bg-gray-500/15 text-gray-500'        }
@@ -32,15 +32,15 @@ export function getCategoryDetails(category: string): CategoryDetails {
 const CATEGORY_ICON_MAP: Record<string, ElementType> = {
   'text-yellow-500': Lightbulb,
   'text-emerald-500': Terminal,
-  'text-sky-500': Server,
-  'text-blue-500': Globe,
+  'text-stone-400': Server,
+  'text-amber-400': Globe,
   'text-teal-500': Search,
-  'text-cyan-500': Eye,
+  'text-rose-400': Eye,
   'text-purple-500': Binary,
   'text-orange-500': Cpu,
   'text-red-500': Bomb,
   'text-pink-500': ImageIcon,
-  'text-indigo-500': Wifi,
+  'text-violet-400': Wifi,
   'text-violet-500': Bot,
   'text-fuchsia-500': Link2,
   'text-gray-500': Puzzle,
@@ -59,7 +59,7 @@ export interface DifficultyStyle {
 
 export function getDifficultyStyle(colorName: string): DifficultyStyle {
   const map: Record<string, DifficultyStyle> = {
-    cyan:   { dotClass: 'bg-cyan-500',   textClass: 'text-cyan-600 dark:text-cyan-400',   badgeClass: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/20'     },
+    cyan:   { dotClass: 'bg-teal-400',   textClass: 'text-teal-500 dark:text-teal-300',   badgeClass: 'bg-teal-500/15 text-teal-300 border-teal-500/30'     },
     green:  { dotClass: 'bg-green-500',  textClass: 'text-green-600 dark:text-green-400',  badgeClass: 'bg-green-500/10 text-green-700 dark:text-green-300 border-green-500/20'   },
     yellow: { dotClass: 'bg-yellow-500', textClass: 'text-yellow-600 dark:text-yellow-500', badgeClass: 'bg-yellow-500/10 text-yellow-700 dark:text-yellow-300 border-yellow-500/20' },
     red:    { dotClass: 'bg-red-500',    textClass: 'text-red-600 dark:text-red-400',    badgeClass: 'bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/20'     },

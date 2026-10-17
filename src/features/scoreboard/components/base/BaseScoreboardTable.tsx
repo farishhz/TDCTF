@@ -21,10 +21,10 @@ type BaseScoreboardTableProps<TEntry> = {
 }
 
 const headerTextClass =
-  'text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300'
+  'text-[11px] font-black uppercase tracking-widest text-amber-400/80'
 
 const rowClass =
-  'border-b border-gray-100/80 transition-colors duration-150 ease-in-out last:border-b-0 hover:bg-blue-50/40 dark:border-gray-800/70 dark:hover:bg-blue-900/10'
+  'border-b border-[#d8a856]/15 transition-colors duration-200 ease-in-out last:border-b-0 hover:bg-amber-500/[0.06]'
 
 export default function BaseScoreboardTable<TEntry>({
   entries,

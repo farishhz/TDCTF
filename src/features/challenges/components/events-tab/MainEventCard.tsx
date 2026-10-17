@@ -39,7 +39,7 @@ export default function MainEventCard({
         className={cn(
           'relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/30 dark:border-white/10 bg-gradient-to-b from-white/60 to-white/30 dark:from-[#111622]/85 dark:to-[#0d111a]/95 backdrop-blur-xl transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.4)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.1)]',
           !disabled && 'group-hover:border-white/40 dark:group-hover:border-white/20 group-hover:shadow-[0_12px_36px_0_rgba(0,0,0,0.25),inset_0_1px_1px_rgba(255,255,255,0.5)]',
-          selected && !disabled && 'border-blue-500/60 dark:border-blue-500/40 bg-gradient-to-b from-blue-500/10 to-indigo-600/10 shadow-[0_8px_32px_0_rgba(37,99,235,0.15),inset_0_1px_1px_rgba(255,255,255,0.4)]'
+          selected && !disabled && 'border-[#e7a83e]/70 bg-gradient-to-b from-[#e7a83e]/15 to-[#b3741e]/15 shadow-[0_8px_32px_0_rgba(231,168,62,0.25),inset_0_1px_1px_rgba(255,210,130,0.4)]'
         )}
       >
         {/* Image Section */}
@@ -53,8 +53,8 @@ export default function MainEventCard({
               unoptimized
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 flex items-center justify-center">
-              <Calendar size={24} className="text-blue-500/20" />
+            <div className="w-full h-full bg-gradient-to-br from-[#18110b] to-[#100b07] flex items-center justify-center">
+              <Calendar size={24} className="text-[#ffd282]/30" />
             </div>
           )}
 
@@ -71,15 +71,15 @@ export default function MainEventCard({
                   Disabled
                 </div>
               ) : (
-                <div className="text-[10px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-400 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
+                <div className="text-[10px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full bg-[#e7a83e]/15 border border-[#e7a83e]/30 text-[#ffd282] backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
                   Main
                 </div>
               )}
             </div>
 
             <h4 className={cn(
-              "text-sm md:text-base font-black leading-tight transition-colors line-clamp-1",
-              disabled ? "text-gray-400 dark:text-gray-500" : "text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400"
+              "text-sm md:text-base font-black leading-tight transition-colors line-clamp-1 font-cinzel",
+              disabled ? "text-gray-400 dark:text-gray-500" : "text-gray-900 dark:text-gray-100 group-hover:text-[#ffd282]"
             )}>
               {label}
             </h4>
@@ -88,7 +88,7 @@ export default function MainEventCard({
           {/* Footer Metadata */}
           <div className="flex items-center justify-between mt-auto pt-2 border-t border-white/10">
             <div className="flex items-center gap-1.5 text-[10px] font-medium text-gray-500 dark:text-gray-400">
-              <Calendar size={12} className="text-blue-400/70" />
+              <Calendar size={12} className="text-[#ffd282]/70" />
               <span>{disabled ? 'Currently Unavailable' : 'Platform Default'}</span>
             </div>
           </div>

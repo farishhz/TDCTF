@@ -192,7 +192,7 @@ export default function WriteupSection({ eventId, writeupDeadline }: WriteupSect
   if (loading) {
     return (
       <div className="flex h-24 items-center justify-center rounded-2xl border border-gray-800/40 bg-gray-950/20 backdrop-blur-md">
-        <Loader2 className="h-6 w-6 text-blue-500 animate-spin mr-2" />
+        <Loader2 className="h-6 w-6 text-[#ffd282] animate-spin mr-2" />
         <span className="text-sm font-semibold text-gray-400">Loading write-up section...</span>
       </div>
     )
@@ -208,15 +208,15 @@ export default function WriteupSection({ eventId, writeupDeadline }: WriteupSect
   })
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-gray-800/60 bg-gray-950/40 p-5 backdrop-blur-md shadow-xl transition-all hover:border-gray-800/80">
+    <div className="relative overflow-hidden rounded-2xl border border-[#d8a856]/20 bg-[#100b07]/60 p-5 backdrop-blur-md shadow-xl transition-all hover:border-[#d8a856]/30">
       {/* Decorative Glow */}
-      <div className="absolute -right-8 -top-8 h-24 w-24 bg-blue-500/10 rounded-full blur-xl pointer-events-none" />
+      <div className="absolute -right-8 -top-8 h-24 w-24 bg-[#e7a83e]/10 rounded-full blur-xl pointer-events-none" />
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
-            <h3 className="text-base font-black tracking-tight text-white uppercase">Pengumpulan Write-Up</h3>
+            <span className="inline-flex h-2 w-2 rounded-full bg-[#ffd282] animate-pulse" />
+            <h3 className="text-base font-black tracking-tight text-white uppercase font-cinzel">Pengumpulan Write-Up</h3>
           </div>
           <p className="text-xs text-gray-400 font-medium max-w-xl">
             Silakan unduh template resmi di bawah ini, isi dengan write-up/penjelasan penyelesaian tantangan (challenges) yang berhasil diselesaikan tim Anda, kemudian unggah file PDF/DOCX hasil pengerjaan.
@@ -226,14 +226,14 @@ export default function WriteupSection({ eventId, writeupDeadline }: WriteupSect
             <a
               href="/Template-WU.docx"
               download
-              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/20 bg-blue-500/5 px-3 py-1.5 text-xs font-bold text-blue-400 hover:bg-blue-500/15 transition-all"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7a83e]/30 bg-[#e7a83e]/10 px-3 py-1.5 text-xs font-bold text-[#ffd282] hover:bg-[#e7a83e]/20 transition-all"
             >
               <FileDown className="h-3.5 w-3.5" />
               Download Template-WU.docx
             </a>
 
             <div className="inline-flex items-center gap-1.5 rounded-xl border border-gray-800 bg-gray-900/40 px-3 py-1.5 text-xs font-semibold text-gray-400">
-              <Clock className="h-3.5 w-3.5 text-indigo-400" />
+              <Clock className="h-3.5 w-3.5 text-[#ffd282]/70" />
               <span>Batas: {formattedDeadline}</span>
               {timeRemainingText && (
                 <span className={`ml-1 font-bold ${isExpired ? 'text-red-400' : 'text-yellow-400'}`}>
@@ -263,7 +263,7 @@ export default function WriteupSection({ eventId, writeupDeadline }: WriteupSect
                   href={writeup.file_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-bold text-blue-400 hover:underline break-all"
+                  className="flex items-center gap-1.5 text-xs font-bold text-[#ffd282] hover:underline break-all"
                 >
                   <FileText className="h-4 w-4 text-emerald-400 shrink-0" />
                   {writeup.filename}
@@ -309,7 +309,7 @@ export default function WriteupSection({ eventId, writeupDeadline }: WriteupSect
                     variant="ghost"
                     onClick={triggerFileSelect}
                     disabled={uploading}
-                    className="w-full text-xs font-bold uppercase tracking-widest text-indigo-400 border border-indigo-500/10 hover:bg-indigo-500/5 h-8 rounded-lg"
+                    className="w-full text-xs font-bold uppercase tracking-widest text-[#ffd282] border border-[#e7a83e]/20 hover:bg-[#e7a83e]/10 h-8 rounded-lg"
                   >
                     {uploading ? 'Mengunggah...' : 'Unggah Ulang File'}
                   </Button>
@@ -325,7 +325,7 @@ export default function WriteupSection({ eventId, writeupDeadline }: WriteupSect
                   <span>Batas waktu pengumpulan write-up telah habis.</span>
                 </div>
               ) : !teamStatus.is_captain ? (
-                <div className="flex items-center gap-2 p-3.5 rounded-xl border border-blue-500/20 bg-blue-500/5 text-xs font-semibold text-blue-400">
+                <div className="flex items-center gap-2 p-3.5 rounded-xl border border-[#e7a83e]/30 bg-[#e7a83e]/5 text-xs font-semibold text-[#ffd282]">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>Hanya Kapten Tim yang dapat mengunggah file write-up.</span>
                 </div>
@@ -339,8 +339,8 @@ export default function WriteupSection({ eventId, writeupDeadline }: WriteupSect
                   onClick={triggerFileSelect}
                   className={`flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed cursor-pointer transition-all text-center
                     ${dragActive
-                      ? 'border-blue-500 bg-blue-500/[0.03]'
-                      : 'border-gray-800 hover:border-blue-500/40 hover:bg-gray-900/10'}
+                      ? 'border-[#e7a83e] bg-[#e7a83e]/[0.05]'
+                      : 'border-white/10 hover:border-[#e7a83e]/50 hover:bg-black/30'}
                   `}
                 >
                   <input
@@ -354,7 +354,7 @@ export default function WriteupSection({ eventId, writeupDeadline }: WriteupSect
 
                   {uploading ? (
                     <div className="space-y-2">
-                      <Loader2 className="h-8 w-8 text-blue-500 animate-spin mx-auto" />
+                      <Loader2 className="h-8 w-8 text-[#ffd282] animate-spin mx-auto" />
                       <p className="text-xs font-bold text-gray-300">Mengunggah file...</p>
                     </div>
                   ) : (

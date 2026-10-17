@@ -76,40 +76,51 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
       <div className={`absolute inset-0 rounded-2xl transition-all duration-300 pointer-events-none
         ${isSolved ? 'group-hover:bg-emerald-500/[0.08]' :
           isTeamSolved ? 'group-hover:bg-purple-500/[0.08]' :
-            cardHover.glowHover || 'group-hover:bg-amber-500/[0.05]'}`} />
+            cardHover.glowHover || 'group-hover:bg-amber-500/[0.06]'}`} />
 
       {/* Top Accent Line — only for unsolved */}
       {!isAnySolved && !isMaintenance && (
-        <div className={`absolute top-0 left-6 right-6 h-[2px] rounded-full bg-gradient-to-r from-transparent ${cardHover.accentLine || 'via-[#e7a83e]/80'} to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+        <div className={`absolute top-0 left-6 right-6 h-[2px] rounded-full bg-gradient-to-r from-transparent ${cardHover.accentLine || 'via-[#e7a83e]'} to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_8px_rgba(231,168,62,0.8)]`} />
       )}
 
-      <div className={`relative h-full flex flex-col p-4 md:p-5 rounded-2xl border backdrop-blur-md transition-all duration-300 z-0
+      <div className={`relative h-full flex flex-col p-4 md:p-5 rounded-2xl border backdrop-blur-md transition-all duration-300 z-0 overflow-hidden
         ${isMaintenance
           ? 'bg-amber-950/20 border-amber-500/25 border-dashed shadow-none'
           : isSolved
-            ? 'bg-gradient-to-b from-[#0a1810]/85 via-[#06120b]/90 to-[#030a06]/95 border-emerald-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(16,185,129,0.2)]'
+            ? 'bg-gradient-to-b from-[#0a1810]/90 via-[#06120b]/95 to-[#030a06]/98 border-emerald-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(16,185,129,0.25)]'
             : isTeamSolved
-              ? 'bg-gradient-to-b from-[#140a1c]/85 via-[#0e0714]/90 to-[#07030a]/95 border-purple-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(168,85,247,0.2)]'
-              : 'bg-gradient-to-b from-[#18120c]/85 via-[#100b07]/90 to-[#080503]/95 border-[#d8a856]/20 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.12)] group-hover:border-[#e7a83e]/50 group-hover:shadow-[0_12px_36px_rgba(0,0,0,0.8),0_0_24px_rgba(231,168,62,0.12),inset_0_1px_1px_rgba(231,168,62,0.25)]'}`}
+              ? 'bg-gradient-to-b from-[#140a1c]/90 via-[#0e0714]/95 to-[#07030a]/98 border-purple-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(168,85,247,0.25)]'
+              : 'bg-gradient-to-b from-[#18110b]/90 via-[#100b07]/95 to-[#080503]/98 border-[#d8a856]/25 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.15)] group-hover:border-[#e7a83e]/60 group-hover:shadow-[0_12px_36px_rgba(0,0,0,0.85),0_0_24px_rgba(231,168,62,0.18),inset_0_1px_1px_rgba(231,168,62,0.35)]'}`}
       >
 
+        {/* Sacred Pinaka Wheel Emblem Background Watermark (Gently Rotates on Hover) */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/wheel-emblem-Ck8lZNVB.webp"
+          alt=""
+          className={`absolute -right-6 -bottom-6 w-32 h-32 object-contain pointer-events-none select-none transition-all duration-700 filter invert
+            ${isAnySolved ? 'opacity-[0.02]' : 'opacity-[0.05] group-hover:opacity-[0.14] group-hover:rotate-45'}`}
+        />
+
         {/* Subtle Background Category Icon */}
-        <div className={`absolute right-0 bottom-0 pointer-events-none z-0 overflow-hidden rounded-br-2xl transition-transform duration-300 ${categoryIconColor}
-          ${isAnySolved ? 'opacity-[0.04]' : 'opacity-[0.14] group-hover:opacity-[0.24] group-hover:scale-105'}`}>
-          <CategoryIcon size={110} strokeWidth={1.2} />
+        <div className={`absolute right-1 bottom-1 pointer-events-none z-0 overflow-hidden transition-all duration-300 ${categoryIconColor}
+          ${isAnySolved ? 'opacity-[0.04]' : 'opacity-[0.12] group-hover:opacity-[0.22] group-hover:scale-105'}`}>
+          <CategoryIcon size={100} strokeWidth={1.2} />
         </div>
 
-        {/* Solved Flag Badge — flush top-right corner, only user-solved */}
+        {/* Solved Flag Badge — Persona Angled Ribbon, only user-solved */}
         {isSolved && (
-          <div className="absolute top-0 right-0 z-20 flex items-center justify-center w-6 h-6 rounded-tr-2xl rounded-bl-xl bg-emerald-500/20 border-b border-l border-emerald-500/50 shadow-[0_0_8px_rgba(16,185,129,0.3)]">
-            <Flag size={10} className="text-emerald-300 fill-emerald-300" strokeWidth={2} />
+          <div className="absolute top-0 right-0 z-20 flex items-center justify-center px-2 py-1 rounded-bl-xl bg-gradient-to-bl from-emerald-500/30 to-emerald-700/20 border-b border-l border-emerald-400/50 shadow-[0_0_12px_rgba(16,185,129,0.4)]">
+            <Flag size={11} className="text-emerald-300 fill-emerald-300" strokeWidth={2} />
+            <span className="ml-1 text-[9px] font-black uppercase tracking-wider text-emerald-300">SOLVED</span>
           </div>
         )}
 
         {/* Team Solved Badge — top-right, only team solved (not personally) */}
         {isTeamSolved && !isSolved && (
-          <div className="absolute top-0 right-0 z-20 flex items-center justify-center w-6 h-6 rounded-tr-2xl rounded-bl-xl bg-purple-500/20 border-b border-l border-purple-500/50 shadow-[0_0_8px_rgba(168,85,247,0.3)]">
-            <CheckCircle2 size={10} className="text-purple-300" strokeWidth={2} />
+          <div className="absolute top-0 right-0 z-20 flex items-center justify-center px-2 py-1 rounded-bl-xl bg-gradient-to-bl from-purple-500/30 to-purple-700/20 border-b border-l border-purple-400/50 shadow-[0_0_12px_rgba(168,85,247,0.4)]">
+            <CheckCircle2 size={11} className="text-purple-300" strokeWidth={2} />
+            <span className="ml-1 text-[9px] font-black uppercase tracking-wider text-purple-300">TEAM</span>
           </div>
         )}
 
@@ -160,14 +171,19 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
               })()}
             </div>
 
-            {/* RIGHT: Points */}
-            <div className={`shrink-0 text-base font-black tracking-tight leading-none transition-colors duration-300
+            {/* RIGHT: Points (Persona Angled Badge) */}
+            <div className={`shrink-0 flex items-baseline gap-1 px-2 py-0.5 rounded-[3px] border transition-all duration-300 [transform:skewX(-10deg)] shadow-sm
                 ${isSolved
-                ? 'text-emerald-400'
+                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
                 : isTeamSolved
-                  ? 'text-purple-400'
-                  : 'text-amber-100 group-hover:text-[#f3c87a]'}`}>
-              {challenge.points} <span className="text-[10px] font-bold text-amber-400/70">pts</span>
+                  ? 'bg-purple-500/15 border-purple-500/40 text-purple-300'
+                  : 'bg-gradient-to-r from-amber-500/15 via-amber-600/20 to-amber-700/25 border-[#e7a83e]/40 text-amber-100 group-hover:border-[#e7a83e]/80 group-hover:shadow-[0_0_12px_rgba(231,168,62,0.3)]'}`}>
+              <span className="[transform:skewX(10deg)] text-sm md:text-base font-black tracking-tight leading-none">
+                {challenge.points}
+              </span>
+              <span className="[transform:skewX(10deg)] text-[9px] font-bold uppercase tracking-wider text-amber-300/80">
+                pts
+              </span>
             </div>
           </div>
 

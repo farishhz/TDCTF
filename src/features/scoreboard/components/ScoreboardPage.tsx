@@ -25,6 +25,7 @@ import ScoreboardChart from './ScoreboardChart'
 import ScoreboardTable from './ScoreboardTable'
 import ScoreboardScopeTabs from './ScoreboardScopeTabs'
 import ScoreboardExportActions from './ScoreboardExportActions'
+import ScoreboardPodium from './ScoreboardPodium'
 import { cn } from '@/shared/lib/utils'
 
 export default function ScoreboardPage() {
@@ -77,7 +78,9 @@ export default function ScoreboardPage() {
   return (
     <PageBackground
       selectionClassName={THEME_PRIMARY_SELECTION_CLASS}
-      contentClassName={cn(PAGE_MAIN_CONTAINER_6XL, "space-y-4 py-4 sm:py-6")}
+      contentClassName={cn(PAGE_MAIN_CONTAINER_6XL, "space-y-6 py-4 sm:py-6")}
+      backgroundUrl="/assets/baclgroundchen.png"
+      backgroundOpacity={35}
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
@@ -138,6 +141,15 @@ export default function ScoreboardPage() {
         <PageLoader />
       ) : (
         <div className={`space-y-4 ${hasMounted ? '' : 'opacity-0'} transition-opacity duration-500`}>
+          {/* Top 3 Champions Podium (Persona/Ramayana Celestial Styling) */}
+          {!isEmpty && leaderboard.length > 0 && (
+            <ScoreboardPodium
+              topEntries={leaderboard.slice(0, 3)}
+              recentSolvesMap={recentSolvesMap}
+              firstBloodMode={firstBloodMode}
+            />
+          )}
+
           {!isAllView && stableLeaderboard.length > 0 && !isEmpty && (
             <div>
               <ScoreboardChart

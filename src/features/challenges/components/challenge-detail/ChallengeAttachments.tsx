@@ -5,10 +5,10 @@ import type { Attachment, ChallengeWithSolve } from '@/shared/types'
 import type { KeyedBooleanMap } from '../../types'
 
 const FILE_BUTTON_CLASS =
-  "flex select-none items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-gradient-to-b from-white/40 to-white/10 dark:from-white/10 dark:to-white/5 text-gray-800 dark:text-gray-200 border border-white/20 dark:border-white/10 backdrop-blur-xl shadow-[0_4px_16px_0_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[0_4px_16px_0_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.1)] hover:from-white/60 hover:to-white/20 dark:hover:from-white/20 dark:hover:to-white/10 hover:text-blue-600 dark:hover:text-blue-300 active:scale-[0.98] disabled:opacity-50"
+  "flex select-none items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-gradient-to-b from-white/40 to-white/10 dark:from-white/10 dark:to-white/5 text-gray-800 dark:text-gray-200 border border-white/20 dark:border-white/10 backdrop-blur-xl shadow-[0_4px_16px_0_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[0_4px_16px_0_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.1)] hover:from-white/60 hover:to-white/20 dark:hover:from-white/20 dark:hover:to-white/10 hover:text-[#ffd282] dark:hover:text-[#ffd282] hover:border-[#d8a856]/40 active:scale-[0.98] disabled:opacity-50"
 
 const LINK_BUTTON_CLASS =
-  "flex select-none items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-gradient-to-b from-blue-400/20 to-blue-600/20 text-blue-600 dark:text-blue-300 border border-blue-500/30 backdrop-blur-xl shadow-[0_4px_16px_0_rgba(37,99,235,0.1),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:from-blue-400/35 hover:to-blue-600/35 active:scale-[0.98]"
+  "flex select-none items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 bg-gradient-to-b from-[#d8a856]/15 to-[#b3741e]/25 text-[#ffd282] border border-[#d8a856]/40 backdrop-blur-xl shadow-[0_4px_16px_0_rgba(216,168,86,0.12),inset_0_1px_1px_rgba(255,210,130,0.25)] hover:from-[#d8a856]/30 hover:to-[#b3741e]/40 active:scale-[0.98]"
 
 type ChallengeAttachmentsProps = {
   challenge: ChallengeWithSolve
@@ -61,7 +61,7 @@ export default function ChallengeAttachments({
       {challenge.attachments.some((attachment) => attachment.type !== 'file') && (
         <div>
           <p className="select-none text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2 flex items-center gap-1.5 opacity-90">
-            <LinkIcon className="h-3.5 w-3.5 text-blue-500/70" />
+            <LinkIcon className="h-3.5 w-3.5 text-[#e7a83e]/80" />
             <span>Links</span>
           </p>
           <div className="flex flex-wrap items-center gap-2">

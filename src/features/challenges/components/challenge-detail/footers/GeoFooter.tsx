@@ -32,7 +32,7 @@ export const GeoFooter: React.FC<GeoFooterProps> = ({
     <DialogFooterLayout>
       <div className="flex items-center justify-between gap-4 w-full">
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
+          <div className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl bg-[#e7a83e]/10 text-[#ffd282]">
             <MapPin size={18} />
           </div>
           <div className="flex flex-col min-w-0">
@@ -61,7 +61,7 @@ export const GeoFooter: React.FC<GeoFooterProps> = ({
             className={`flex h-[38px] min-w-[104px] px-5 select-none items-center justify-center rounded-full text-xs font-black uppercase tracking-widest text-white backdrop-blur-xl border border-white/20 shadow-lg transition-all duration-300 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed
               ${geoCooldownSeconds > 0
                 ? 'bg-gradient-to-b from-red-500/80 to-red-700/80 shadow-[0_4px_16px_rgba(239,68,68,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)]'
-                : 'bg-gradient-to-b from-blue-400/80 to-blue-600/80 hover:from-blue-400/95 hover:to-blue-600/95 shadow-[0_8px_24px_rgba(37,99,235,0.3),inset_0_1px_1px_rgba(255,255,255,0.5)]'}
+                : 'bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] hover:brightness-110 !text-[#140b04] border-[#e7a83e]/50 shadow-[0_8px_24px_rgba(231,168,62,0.35),inset_0_1px_1px_rgba(255,255,255,0.5)]'}
             `}
           >
             {submitting ? (

@@ -18,7 +18,7 @@ function NavbarLogsButtonContent({ pathname, theme }: NavbarLogsButtonProps) {
   return (
     <div className="relative mr-2" data-tour="navbar-logs">
       <button
-        className={`rounded-full p-1 transition-colors duration-150 ${pathname === '/logs' ? (theme === 'dark' ? 'bg-blue-900' : 'bg-blue-100') : ''}`}
+        className={`rounded-full p-1.5 transition-colors duration-150 hover:bg-[#d8a856]/10 ${pathname === '/logs' ? 'bg-[#d8a856]/20' : ''}`}
         title="Logs"
         aria-label="Logs"
         onClick={() => {
@@ -33,7 +33,7 @@ function NavbarLogsButtonContent({ pathname, theme }: NavbarLogsButtonProps) {
           }
         }}
       >
-        <FileText size={22} className="text-blue-500" />
+        <FileText size={20} className="text-[#ffd282] hover:text-[#ffe4a0] transition-colors drop-shadow-[0_0_6px_rgba(216,168,86,0.4)]" />
       </button>
 
       {unreadCount > 0 && (
