@@ -23,7 +23,7 @@ export default function ProfilePage() {
   if (authLoading) {
     return (
       <div className="flex justify-center py-16">
-        <Loader fullscreen color="text-blue-500" />
+        <Loader fullscreen color="text-[#ffd282]" />
       </div>
     )
   }

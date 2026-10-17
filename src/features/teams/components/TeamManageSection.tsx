@@ -76,7 +76,7 @@ export default function TeamManageSection({
             <button
               type="button"
               onClick={() => setShowToken((value) => !value)}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 transition-colors hover:text-blue-500"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 transition-colors hover:text-[#ffd282]"
               title={showToken ? 'Hide token' : 'Show token'}
             >
               {showToken ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -85,7 +85,7 @@ export default function TeamManageSection({
               type="button"
               onClick={onCopyInvite}
               disabled={busy || !token}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 transition-colors hover:text-blue-500 disabled:opacity-50"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 transition-colors hover:text-[#ffd282] disabled:opacity-50"
               title="Copy token"
             >
               <Copy size={14} />
@@ -107,7 +107,7 @@ export default function TeamManageSection({
       {canManage && eventTokens.length > 0 && (
         <ManageCard
           title="Event Registration Tokens"
-          icon={<KeyRound size={18} className="text-blue-500" />}
+          icon={<KeyRound size={18} className="text-[#ffd282]" />}
         >
           <div className="space-y-3.5">
             <p className="text-[11px] font-medium text-gray-500 leading-normal">
@@ -134,7 +134,7 @@ export default function TeamManageSection({
                         type="text"
                         value={item.token}
                         readOnly
-                        className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 pr-10 font-mono text-xs font-bold text-gray-950 shadow-sm focus:border-blue-500 outline-none dark:border-gray-800 dark:bg-gray-950 dark:text-gray-100 select-all"
+                        className="w-full rounded-lg border border-[#d8a856]/30 bg-[#120a05] px-2 py-1.5 pr-10 font-mono text-xs font-bold text-[#ffd282] shadow-sm focus:border-[#ffd282] outline-none select-all"
                       />
                       <button
                         type="button"
@@ -142,7 +142,7 @@ export default function TeamManageSection({
                           void navigator.clipboard.writeText(item.token)
                           toast.success('Token disalin!')
                         }}
-                        className="absolute right-1 top-1 h-7 px-2 text-gray-400 hover:text-blue-500 transition-colors"
+                        className="absolute right-1 top-1 h-7 px-2 text-gray-400 hover:text-[#ffd282] transition-colors"
                         title="Copy token"
                       >
                         <Copy size={12} />

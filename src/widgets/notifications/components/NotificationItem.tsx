@@ -40,9 +40,9 @@ type NotificationItemProps = {
 function getIconAndLabel(level: string) {
   switch (level) {
     case 'info_challenges':
-      return { Icon: Flag, label: 'Challenges', colorClass: 'text-blue-500 bg-blue-500/10 ring-blue-500/20 dark:text-blue-400' }
+      return { Icon: Flag, label: 'Challenges', colorClass: 'text-[#ffd282] bg-amber-500/10 ring-amber-500/30' }
     case 'info_platform':
-      return { Icon: Server, label: 'System', colorClass: 'text-indigo-500 bg-indigo-500/10 ring-indigo-500/20 dark:text-indigo-400' }
+      return { Icon: Server, label: 'System', colorClass: 'text-violet-400 bg-violet-500/10 ring-violet-500/30' }
     case 'hint':
       return { Icon: Lightbulb, label: 'Hint', colorClass: 'text-amber-500 bg-amber-500/10 ring-amber-500/20 dark:text-amber-400' }
     case 'info':
@@ -72,10 +72,10 @@ export default function NotificationItem({
         "group relative flex items-start gap-3.5 rounded-xl p-3.5 transition-all duration-200 border",
         onClick ? "cursor-pointer" : "",
         isExpanded
-          ? "bg-white/85 dark:bg-[#111622]/40 border-blue-500/30 dark:border-blue-500/20 shadow-md shadow-blue-500/[0.02]"
+          ? "bg-white/85 dark:bg-[#150d07] border-[#d8a856]/40 shadow-md shadow-black/40"
           : !isRead
-            ? "bg-blue-500/[0.03] dark:bg-blue-400/[0.04] border-blue-500/10 dark:border-blue-500/10"
-            : "bg-transparent border-transparent hover:bg-gray-50/50 dark:hover:bg-gray-800/10 hover:border-gray-100 dark:hover:border-gray-800/30"
+            ? "bg-[#e7a83e]/[0.06] border-[#e7a83e]/20"
+            : "bg-transparent border-transparent hover:bg-white/5 hover:border-white/10"
       )}
     >
       <div className={cn("mt-0.5 flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-lg ring-1 transition-all", 
@@ -88,15 +88,15 @@ export default function NotificationItem({
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-start justify-between gap-2">
           <h4 className={cn(
-            "text-[13px] font-bold leading-tight transition-colors", 
-            isExpanded ? "whitespace-normal break-words text-blue-600 dark:text-blue-400" : "truncate", 
+            "text-[13px] font-bold leading-tight transition-colors font-cinzel", 
+            isExpanded ? "whitespace-normal break-words text-[#ffd282]" : "truncate text-[#ded3be]", 
             theme === 'dark' ? 'text-gray-100' : 'text-gray-900'
           )} title={notification.title}>
             {notification.title}
           </h4>
           <div className="flex items-center gap-2 shrink-0">
             {!isRead && (
-              <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500 ring-2 ring-blue-500/20" />
+              <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ffd282] ring-2 ring-[#ffd282]/30" />
             )}
             {onDelete && (
               <button

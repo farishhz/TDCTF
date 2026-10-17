@@ -53,11 +53,11 @@ export default function TeamScoreboardTable({
             size={28}
             rounded={false}
             className="shrink-0 overflow-hidden rounded-lg ring-1 ring-gray-200/70 dark:ring-gray-800"
-            fallbackBg="bg-blue-600 text-white"
+            fallbackBg="bg-[#1a0f07] text-[#ffd282]"
           />
           <Link
             href={`/teams/${encodeURIComponent(entry.team_name)}`}
-            className="block max-w-[120px] truncate whitespace-nowrap font-medium transition-colors hover:text-blue-600 hover:underline dark:hover:text-blue-400 md:max-w-xs"
+            className="block max-w-[120px] truncate whitespace-nowrap font-medium transition-colors hover:text-[#ffd282] hover:underline md:max-w-xs"
             title={entry.team_name}
           >
             {entry.team_name}
@@ -71,7 +71,7 @@ export default function TeamScoreboardTable({
               {entry.member_tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-100/80 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300 font-mono border border-blue-500/10"
+                  className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#ffd282]/10 text-[#ffd282] font-mono border border-[#d8a856]/20"
                 >
                   {tag}
                 </span>
@@ -117,7 +117,7 @@ export default function TeamScoreboardTable({
         getRowId={(_entry, index) => `scoreboard-row-${rankOffset + index + 1}`}
         getRowClassName={(entry) =>
           currentTeamName && entry.team_name === currentTeamName
-            ? 'bg-blue-50/60 font-semibold dark:bg-blue-900/20'
+            ? 'bg-[#ffd282]/10 border-l-2 border-[#ffd282] font-semibold text-[#ffd282]'
             : undefined
         }
       />

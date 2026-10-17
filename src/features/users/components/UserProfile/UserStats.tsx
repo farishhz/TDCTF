@@ -28,17 +28,17 @@ type Props = {
 /* ===================== THEME ===================== */
 
 const theme = (isDark: boolean) => ({
-  bg: isDark ? "rgba(17,24,39,0.2)" : "rgba(255,255,255,0.2)",
-  text: isDark ? "#e5e7eb" : "#111827",
-  grid: isDark ? "rgba(55,65,81,0.8)" : "rgba(229,231,235,0.9)",
+  bg: "rgba(12,7,4,0.6)",
+  text: "#f3e7cb",
+  grid: "rgba(216,168,86,0.15)",
 })
 
 const pieColors = [
-  "#60a5fa",
-  "#3b82f6",
-  "#2563eb",
-  "#93c5fd",
-  "#1d4ed8",
+  "#ffd282",
+  "#e7a83e",
+  "#d8a856",
+  "#b87333",
+  "#f59e0b",
 ]
 
 /** Map difficulty color names from APP.difficultyStyles to actual hex values */
@@ -145,6 +145,10 @@ export default function UserStatsPlotly({
   const radarTheta = catKeys.length > 0 ? [...catKeys, catKeys[0]] : []
   const radarR = catValues.length > 0 ? [...catValues, catValues[0]] : []
 
+  const topCategoryEntry = Object.entries(byCategory).sort((a, b) => b[1] - a[1])[0]
+  const topCategoryName = topCategoryEntry ? topCategoryEntry[0] : null
+  const accuracyPct = total > 0 ? Math.round((correct / total) * 100) : 100
+
   const baseLayout = {
     dragmode: false as const,
     autosize: true,
@@ -152,26 +156,69 @@ export default function UserStatsPlotly({
     paper_bgcolor: t.bg,
     plot_bgcolor: t.bg,
     font: { color: t.text, size: 11 },
-    margin: { t: 40, b: 40, l: 60, r: 60 }, // Extra padding to prevent label clipping
+    margin: { t: 40, b: 40, l: 60, r: 60 },
     hoverlabel: {
-      bgcolor: isDarkMode ? "#111827" : "#ffffff",
-      font: { color: t.text },
+      bgcolor: "#0c0704",
+      bordercolor: "#d8a856",
+      font: { color: "#ffd282" },
     },
   }
 
   return (
     <div className="space-y-6">
+      {/* Guardian Tactical Insight Banner with Rama Avatar & Celestial Assets */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#d8a856]/30 bg-gradient-to-r from-[#1b0f07] via-[#0f0804] to-[#080402] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.85)]">
+        <div
+          className="absolute -right-8 -bottom-8 w-48 h-48 pointer-events-none opacity-[0.06] bg-contain bg-no-repeat bg-center select-none"
+          style={{ backgroundImage: `url('/assets/wheel-emblem-Ck8lZNVB.webp')` }}
+        />
+        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#ffd282]/50 to-transparent pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col sm:flex-row items-center gap-5">
+          <div className="relative shrink-0 w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#ffd282]/50 shadow-[0_0_20px_rgba(255,210,130,0.25)] bg-[#140b05] ring-2 ring-[#d8a856]/20">
+            <img
+              src="/assets/dialogchar/rama_impressed.webp"
+              alt="Sri Rama Guardian"
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div className="flex-1 text-center sm:text-left space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ffd282]/10 border border-[#d8a856]/30 text-[10px] font-cinzel font-bold text-[#ffd282] uppercase tracking-wider">
+              <span>🏹</span> Analisis Taktis Busur Pinaka
+            </div>
+            <h3 className="text-base sm:text-lg font-cinzel font-bold text-white tracking-wide">
+              {accuracyPct >= 80 ? 'Bidikan Presisi Ksatria Utama' : 'Keteguhan Hati Sang Penantang'}
+            </h3>
+            <p className="text-xs text-[#cfc2ad] italic leading-relaxed">
+              &quot;{accuracyPct >= 80
+                ? `Bidikan panahmu sangat tajam menembus sasaran. Penguasaan kategori ${topCategoryName || 'arena'} memperlihatkan ketangkasan ksatria yang disegani.`
+                : 'Setiap anak panah yang meleset adalah tempaan bagi insting tempurmu. Bangkit dan taklukkan bendera berikutnya!'} &quot;
+            </p>
+          </div>
+          <div className="flex sm:flex-col gap-4 sm:gap-2 shrink-0 text-center sm:text-right border-t sm:border-t-0 sm:border-l border-[#d8a856]/20 pt-3 sm:pt-0 sm:pl-5">
+            <div>
+              <div className="text-[10px] uppercase font-cinzel tracking-wider text-[#a9927d]">Akurasi Bidikan</div>
+              <div className="text-xl sm:text-2xl font-bold font-mono text-[#ffd282] drop-shadow-[0_0_8px_rgba(255,210,130,0.3)]">{accuracyPct}%</div>
+            </div>
+            <div>
+              <div className="text-[10px] uppercase font-cinzel tracking-wider text-[#a9927d]">Kategori Terkuat</div>
+              <div className="text-xs sm:text-sm font-bold font-cinzel text-white truncate max-w-[120px]">{topCategoryName || '-'}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* CATEGORY (2/3 width) */}
         <div className="lg:col-span-2">
           <UserSection
-            title="Solves by Category"
-            description={`${categoriesCount} categories represented in your solves.`}
+            title="Distribusi Penaklukan per Kategori"
+            description={`${categoriesCount} kategori tantangan telah kau taklukkan.`}
             icon={LayoutGrid}
           >
             {catKeys.length >= 3 ? (
-              /* Radar chart — only when 3+ categories so the polygon looks proper */
+              /* Radar chart with celestial gold colors */
               <Plot
                 key={`cat-${isDarkMode}`}
                 data={[
@@ -180,16 +227,16 @@ export default function UserStatsPlotly({
                     r: radarR,
                     theta: radarTheta,
                     fill: "toself",
-                    fillcolor: isDarkMode ? "rgba(59, 130, 246, 0.25)" : "rgba(37, 99, 235, 0.15)",
+                    fillcolor: "rgba(216, 168, 86, 0.25)",
                     line: {
-                      color: isDarkMode ? "#60a5fa" : "#2563eb",
+                      color: "#ffd282",
                       width: 2,
                     },
                     marker: {
-                      color: isDarkMode ? "#60a5fa" : "#2563eb",
+                      color: "#ffd282",
                       size: 6,
                     },
-                    hovertemplate: "%{theta}: %{r} solves<extra></extra>",
+                    hovertemplate: "%{theta}: %{r} penaklukan<extra></extra>",
                   },
                 ]}
                 layout={{
@@ -201,13 +248,13 @@ export default function UserStatsPlotly({
                       visible: true,
                       showticklabels: false,
                       ticks: "",
-                      gridcolor: isDarkMode ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)",
+                      gridcolor: "rgba(216, 168, 86, 0.12)",
                       linecolor: "transparent",
                     },
                     angularaxis: {
                       color: t.text,
-                      gridcolor: isDarkMode ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)",
-                      linecolor: isDarkMode ? "rgba(255, 255, 255, 0.15)" : "rgba(0, 0, 0, 0.15)",
+                      gridcolor: "rgba(216, 168, 86, 0.12)",
+                      linecolor: "rgba(216, 168, 86, 0.25)",
                     },
                     bgcolor: "transparent",
                   },
@@ -217,29 +264,29 @@ export default function UserStatsPlotly({
                 config={{ displayModeBar: false }}
               />
             ) : (
-              /* Horizontal stacked bar fallback — for 1-2 categories where radar looks broken */
+              /* Horizontal stacked bar fallback */
               <Plot
                 key={`cat-bar-${isDarkMode}`}
                 data={[
                   {
-                    name: "Solved",
+                    name: "Selesai",
                     type: "bar",
                     y: catKeys,
                     x: catValues,
                     orientation: "h" as const,
                     marker: {
-                      color: isDarkMode ? "#60a5fa" : "#2563eb",
+                      color: "#ffd282",
                     },
                     text: catKeys.map(k => {
                       const total = categoryTotalMap[k] || catValues[catKeys.indexOf(k)]
                       return `${byCategory[k]}/${total}`
                     }),
                     textposition: "inside" as const,
-                    textfont: { color: "#ffffff", size: 12 },
-                    hovertemplate: "%{y}: %{x} solved<extra></extra>",
+                    textfont: { color: "#000000", size: 12, family: "monospace" },
+                    hovertemplate: "%{y}: %{x} ditaklukkan<extra></extra>",
                   },
                   {
-                    name: "Remaining",
+                    name: "Tersisa",
                     type: "bar",
                     y: catKeys,
                     x: catKeys.map(k => {
@@ -249,9 +296,9 @@ export default function UserStatsPlotly({
                     }),
                     orientation: "h" as const,
                     marker: {
-                      color: isDarkMode ? "rgba(107, 114, 128, 0.3)" : "rgba(156, 163, 175, 0.3)",
+                      color: "rgba(216, 168, 86, 0.15)",
                     },
-                    hovertemplate: "%{y}: %{x} remaining<extra></extra>",
+                    hovertemplate: "%{y}: %{x} tersisa<extra></extra>",
                   },
                 ]}
                 layout={{
@@ -260,7 +307,7 @@ export default function UserStatsPlotly({
                   barmode: "stack",
                   showlegend: false,
                   xaxis: {
-                    title: { text: "Challenges" },
+                    title: { text: "Tantangan" },
                     gridcolor: t.grid,
                     dtick: 1,
                   },
@@ -280,8 +327,8 @@ export default function UserStatsPlotly({
         {/* DIFFICULTY (1/3 width) */}
         <div className="lg:col-span-1">
           <UserSection
-            title="Solves by Difficulty"
-            description={`${difficultiesCount} difficulty level${difficultiesCount !== 1 ? 's' : ''} mastered.`}
+            title="Tingkat Kesulitan"
+            description={`${difficultiesCount} tingkat tantangan telah dikuasai.`}
             icon={Zap}
           >
             <Plot
@@ -298,7 +345,7 @@ export default function UserStatsPlotly({
                   },
                   textinfo: "label+percent",
                   hovertemplate:
-                    "%{label}<br>%{value} solves<extra></extra>",
+                    "%{label}<br>%{value} penaklukan<extra></extra>",
                 },
               ]}
               layout={{ ...baseLayout, height: 260, showlegend: false }}
@@ -312,8 +359,8 @@ export default function UserStatsPlotly({
         {/* SOLVES OVER TIME (2/3 width) */}
         <div className="lg:col-span-2">
           <UserSection
-            title="Solves Over Time"
-            description={`${firstBloodCount} first blood${firstBloodCount !== 1 ? 's' : ''} recorded in this event scope.`}
+            title="Aktivitas Penaklukan dari Waktu ke Waktu"
+            description={`${firstBloodCount} First Blood tercatat dalam lingkup ini.`}
             icon={TrendingUp}
           >
             <Plot
@@ -324,14 +371,14 @@ export default function UserStatsPlotly({
                   mode: "lines+markers",
                   x: timeSeries.map(d => d.date),
                   y: timeSeries.map(d => d.count),
-                  line: { width: 3, color: "#60a5fa" },
+                  line: { width: 3, color: "#ffd282" },
                   marker: {
-                    size: 6,
-                    color: "#93c5fd",
-                    line: { color: t.bg, width: 1 },
+                    size: 7,
+                    color: "#e7a83e",
+                    line: { color: "#ffffff", width: 1.5 },
                   },
                   hovertemplate:
-                    "%{x}<br>%{y} solves<extra></extra>",
+                    "%{x}<br>%{y} penaklukan<extra></extra>",
                 },
               ]}
               layout={{
@@ -339,7 +386,7 @@ export default function UserStatsPlotly({
                 height: 260,
                 xaxis: { gridcolor: t.grid },
                 yaxis: {
-                  title: { text: "Solves" },
+                  title: { text: "Penaklukan" },
                   gridcolor: t.grid,
                 },
                 showlegend: false,
@@ -354,8 +401,8 @@ export default function UserStatsPlotly({
         {/* SUBMISSION ACCURACY (1/3 width) */}
         <div className="lg:col-span-1">
           <UserSection
-            title="Submission Accuracy"
-            description={`${total} flag submission${total !== 1 ? 's' : ''} recorded.`}
+            title="Akurasi Pengiriman Bendera"
+            description={`${total} percobaan bendera tercatat.`}
             icon={Target}
           >
             <Plot
@@ -363,7 +410,7 @@ export default function UserStatsPlotly({
               data={[
                 {
                   type: "pie",
-                  labels: ["Correct", "Incorrect"],
+                  labels: ["Tepat", "Meleset"],
                   values: [correct, incorrect],
                   hole: 0.5,
                   marker: {
@@ -372,7 +419,7 @@ export default function UserStatsPlotly({
                   },
                   textinfo: "label+percent",
                   hovertemplate:
-                    "%{label}<br>%{value} submissions<extra></extra>",
+                    "%{label}<br>%{value} percobaan<extra></extra>",
                 },
               ]}
               layout={{ ...baseLayout, height: 260, showlegend: false }}

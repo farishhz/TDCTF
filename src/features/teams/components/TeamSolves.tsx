@@ -36,7 +36,7 @@ export default function TeamSolves({
             size="sm"
             variant="ghost"
             onClick={() => setShowAllSolves(true)}
-            className="text-blue-500 hover:text-blue-600 font-bold text-xs uppercase tracking-wider"
+            className="text-[#ffd282] hover:text-[#ffe0a3] font-bold text-xs uppercase tracking-wider hover:bg-[#ffd282]/10"
           >
             Show All <ListChecks size={14} className="ml-1" />
           </Button>
@@ -107,7 +107,7 @@ function TeamSolveRow({ challenge }: { challenge: TeamChallenge }) {
               const parent = parts[0]
               const sub = parts.slice(1).join('/')
               return (
-                <span className="font-bold text-blue-500/80">
+                <span className="font-bold text-[#ffd282]">
                   {parent}
                   {sub && <span className="text-xs font-semibold text-gray-500 dark:text-gray-400"> / {sub}</span>}
                 </span>

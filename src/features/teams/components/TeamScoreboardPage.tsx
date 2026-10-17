@@ -184,7 +184,7 @@ export default function TeamScoreboardPage() {
   }, [exportEventLabel, exportType, selectedEvent, showTotalScore, selectedTag])
 
   if (authLoading) {
-    return <Loader fullscreen color="text-blue-500" />
+    return <Loader fullscreen color="text-[#ffd282]" />
   }
 
   if (!user || !APP.teams.enabled) return null
@@ -282,15 +282,15 @@ export default function TeamScoreboardPage() {
         {loading && entries.length === 0 ? (
           <PageLoader />
         ) : entries.length === 0 ? (
-          <Card className={SURFACE_GLASS_CARD_INTERACTIVE_BLUE_CLASS}>
+          <Card className="rounded-2xl border border-[#d8a856]/30 bg-[#0c0704]/90 shadow-[0_10px_35px_rgba(0,0,0,0.8)]">
             <CardContent>
               <EmptyState
-                icon={<Trophy className="w-full h-full text-blue-500" />}
-                title="No teams on the board yet."
+                icon={<Trophy className="w-full h-full text-[#ffd282]" />}
+                title="Belum ada armada pada papan skor."
                 description={
                   <>
-                    No team submissions yet for this event. Start solving challenges with your team!
-                    <Rocket size={14} className="inline-block ml-1 text-blue-400/70" />
+                    Belum ada penaklukan tantangan dari tim untuk event ini. Mulai taklukkan tantangan bersama aliansimu!
+                    <Rocket size={14} className="inline-block ml-1 text-[#ffd282]/80" />
                   </>
                 }
                 containerHeight="py-12"

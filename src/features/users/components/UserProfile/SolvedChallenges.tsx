@@ -29,20 +29,20 @@ export default function SolvedChallenges({
         size="sm"
         variant="outline"
         onClick={onShowUnsolved}
-        className="rounded-full border-blue-500/30 bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 dark:text-blue-400"
+        className="rounded-full border border-[#d8a856]/30 bg-[#ffd282]/10 text-[#ffd282] hover:bg-[#ffd282]/20 font-cinzel text-xs font-bold"
       >
         <Target className="h-3.5 w-3.5" />
-        Show Unsolved
+        Tantangan Belum Terpecahkan
       </Button>
       {solvedChallenges.length > 10 && (
         <Button
           size="sm"
           variant="outline"
           onClick={() => setShowAllModal(true)}
-          className="rounded-full border-blue-500/30 bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 dark:text-blue-400"
+          className="rounded-full border border-[#d8a856]/30 bg-[#ffd282]/10 text-[#ffd282] hover:bg-[#ffd282]/20 font-cinzel text-xs font-bold"
         >
           <ListChecks className="h-3.5 w-3.5" />
-          Show All
+          Lihat Semua
         </Button>
       )}
     </div>
@@ -117,7 +117,7 @@ function ChallengeRow({
             ) : (
               <span aria-hidden="true" />
             )}
-            <span className="inline-flex w-14 items-center justify-center rounded-full bg-blue-500/10 px-2 py-1 text-sm font-bold text-blue-600 dark:text-blue-400">
+            <span className="inline-flex w-14 items-center justify-center rounded-full border border-[#d8a856]/30 bg-[#ffd282]/10 px-2 py-1 text-sm font-mono font-bold text-[#ffd282] shadow-sm">
               +{challenge.points}
             </span>
           </div>

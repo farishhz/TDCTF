@@ -65,16 +65,16 @@ export default function LogsList({
   if (notifications.length === 0) {
     return (
       <EmptyState
-        icon={<Clock size={24} className="text-gray-400" />}
-        title="Silence in the Wire"
-        description="No activities recorded for this period. Stay tuned for incoming signals."
-        className={SURFACE_GLASS_CARD_COMPACT_CLASS}
+        icon={<Clock size={28} className="text-[#ffd282]" />}
+        title="Keheningan di Medan Tempur"
+        description="Belum ada aktivitas penaklukan yang tercatat dalam periode ini. Bersiaplah untuk sinyal selanjutnya."
+        className="rounded-2xl border border-[#d8a856]/30 bg-[#080402]/90 backdrop-blur-xl p-12 text-center"
       />
     );
   }
 
   return (
-    <div className="grid gap-1.5">
+    <div className="grid gap-2">
       {notifications.map((notif, index) => (
         <LogItem key={`${notif.log_challenge_id}-${notif.log_created_at}-${index}`} notif={notif} />
       ))}
@@ -90,62 +90,95 @@ function LogItem({ notif }: { notif: LogEntry }) {
   const dbCat = dbCategories.find(c => c.name.toLowerCase() === parentCategory.toLowerCase());
 
   const CategoryIcon = dbCat ? ((LucideIcons as any)[dbCat.icon] || Shield) : getCategoryIcon(notif.log_category) as ElementType
-  const catColor = dbCat ? `text-${dbCat.color}-500` : getCategoryDetails(notif.log_category).color
+  const catColor = dbCat ? `text-${dbCat.color}-400` : getCategoryDetails(notif.log_category).color
+
+  const isFirstBlood = notif.log_type === 'first_blood'
+  const isNewChallenge = notif.log_type === 'new_challenge'
 
   return (
     <div
-      className={`group flex items-center gap-2.5 p-2.5 ${SURFACE_GLASS_CARD_COMPACT_CLASS} ${SURFACE_INTERACTIVE_HOVER_CLASS}`}
+      className={`group relative flex items-center gap-3.5 px-4 py-3 rounded-xl border transition-all duration-200 overflow-hidden ${
+        isFirstBlood
+          ? 'border-red-500/40 bg-gradient-to-r from-red-950/35 via-[#0d0704]/90 to-[#080402]/95 shadow-[0_4px_20px_rgba(239,68,68,0.12)] hover:border-red-400/60'
+          : isNewChallenge
+          ? 'border-[#e7a83e]/30 bg-gradient-to-r from-[#211306]/60 via-[#0d0704]/90 to-[#080402]/95 hover:border-[#ffd282]/50'
+          : 'border-[#d8a856]/20 bg-[#0a0503]/85 hover:border-[#ffd282]/40 hover:bg-[#120a05]'
+      }`}
     >
-      <CategoryIcon size={14} className={`shrink-0 ${catColor}`} />
+      {/* Side Accent Line */}
+      <div
+        className={`absolute left-0 top-0 bottom-0 w-1 ${
+          isFirstBlood
+            ? 'bg-gradient-to-b from-red-500 to-amber-600 shadow-[0_0_8px_rgba(239,68,68,0.8)]'
+            : isNewChallenge
+            ? 'bg-gradient-to-b from-[#ffd282] to-[#e7a83e]'
+            : 'bg-gradient-to-b from-[#d8a856]/60 to-transparent'
+        }`}
+      />
 
-      <p className="flex-1 min-w-0 text-sm text-gray-900 dark:text-gray-100 truncate">
-        {notif.log_type === 'new_challenge' ? (
-          <span className="text-gray-500 dark:text-gray-400">
-            <span className={`${catColor} font-medium`}>{notif.log_category}</span> challenge
-            &nbsp;<span className="font-semibold text-gray-900 dark:text-gray-100">&quot;{notif.log_challenge_title}&quot;</span>
-            &nbsp;has been deployed.
-          </span>
-        ) : notif.log_type === 'first_blood' ? (
-          <span>
+      {/* Category Icon Badge */}
+      <div
+        className={`p-2 rounded-lg shrink-0 border ${
+          isFirstBlood
+            ? 'bg-red-500/15 border-red-500/30 text-red-400 shadow-[0_0_10px_rgba(239,68,68,0.2)]'
+            : isNewChallenge
+            ? 'bg-[#ffd282]/10 border-[#d8a856]/30 text-[#ffd282]'
+            : 'bg-[#180e07] border-[#d8a856]/20 text-[#d8a856]'
+        }`}
+      >
+        <CategoryIcon size={15} />
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 min-w-0 text-sm">
+        {isNewChallenge ? (
+          <p className="text-[#cfc2ad] truncate">
+            Tantangan baru kategori <span className="font-cinzel font-bold text-[#ffd282]">{notif.log_category}</span>:{' '}
+            <span className="font-semibold text-white tracking-wide">&quot;{notif.log_challenge_title}&quot;</span> telah dirilis.
+          </p>
+        ) : isFirstBlood ? (
+          <p className="text-[#f3e7cb] truncate">
             <Link
               href={`/user/${encodeURIComponent(notif.log_username || '')}`}
-              className="font-semibold hover:underline"
+              className="font-bold text-[#ffd282] hover:text-white hover:underline transition-colors font-cinzel tracking-wider"
             >
               {notif.log_username}
             </Link>
-            <span className="text-gray-500 dark:text-gray-400">
-              &nbsp;solved&nbsp;
+            <span className="text-red-400 font-bold ml-1.5 uppercase text-[10px] tracking-widest px-2 py-0.5 rounded bg-red-500/15 border border-red-500/30">
+              First Blood
             </span>
-            <span className="font-semibold">&quot;{notif.log_challenge_title}&quot;</span>
-            <Flame size={12} className="inline-block ml-1 -mt-0.5 text-red-500 fill-red-500" />
-          </span>
+            <span className="text-[#a9927d] ml-1.5">menaklukkan</span>{' '}
+            <span className="font-semibold text-white">&quot;{notif.log_challenge_title}&quot;</span>
+            <Flame size={13} className="inline-block ml-1.5 -mt-0.5 text-red-400 fill-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.8)]" />
+          </p>
         ) : (
-          <span>
+          <p className="text-[#cfc2ad] truncate">
             <Link
               href={`/user/${encodeURIComponent(notif.log_username || '')}`}
-              className="font-semibold hover:underline"
+              className="font-bold text-[#ffd282] hover:text-white hover:underline transition-colors font-cinzel tracking-wide"
             >
               {notif.log_username}
             </Link>
-            <span className="text-gray-500 dark:text-gray-400">
-              &nbsp;solved&nbsp;
-            </span>
-            <span className="font-semibold">&quot;{notif.log_challenge_title}&quot;</span>
-            <Flag size={12} className="inline-block ml-1 -mt-0.5 text-emerald-500" />
-          </span>
+            <span className="text-[#a9927d] ml-1.5">berhasil menyelesaikan</span>{' '}
+            <span className="font-semibold text-white">&quot;{notif.log_challenge_title}&quot;</span>
+            <Flag size={13} className="inline-block ml-1.5 -mt-0.5 text-emerald-400" />
+          </p>
         )}
-      </p>
+      </div>
 
-      <span className="shrink-0 text-xs text-gray-400 dark:text-gray-500">
+      {/* Timestamp */}
+      <span className="shrink-0 text-xs font-mono text-[#a9927d]/80">
         {formatRelativeDate(notif.log_created_at)}
       </span>
 
+      {/* Action Button */}
       <Link
         href="/challenges"
         onClick={() => persistSelectedChallenge(notif.log_challenge_id)}
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d8a856]/20 bg-[#120a05] text-[#cfc2ad] hover:text-[#ffd282] hover:bg-[#ffd282]/15 hover:border-[#ffd282]/50 transition-all shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+        title="Lihat Tantangan"
       >
-        <ExternalLink size={12} />
+        <ExternalLink size={13} />
       </Link>
     </div>
   );

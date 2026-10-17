@@ -94,12 +94,12 @@ export default function InfoPage() {
     }
   }, [])
 
-  if (loading) return <Loader fullscreen />;
+  if (loading) return <Loader fullscreen color="text-[#ffd282]" />;
 
   return (
     <PageBackground
       className="flex flex-col overflow-hidden"
-      selectionClassName={THEME_PRIMARY_SELECTION_CLASS}
+      selectionClassName="selection:bg-[#ffd282]/30 text-white"
     >
       <main className="flex-1 flex flex-col items-center relative z-10 w-full px-4 py-6 sm:px-6 lg:py-8">
         {/* HERO SECTION */}
@@ -129,15 +129,15 @@ export default function InfoPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="max-w-5xl text-sm leading-6 text-gray-600 dark:text-gray-400 sm:text-base pb-5"
+            className="max-w-5xl text-sm leading-6 text-[#cfc2ad] sm:text-base pb-3"
           >
-            A modern Capture The Flag (CTF) platform built for security competitions, workshops, and training.
+            Platform Capture The Flag (CTF) tematik ksatria nusantara yang dirancang untuk kompetisi keamanan siber, lokakarya, dan pelatihan taktis.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="mb-4 font-mono text-[10px] text-gray-500 dark:text-gray-500 sm:text-xs"
+            className="mb-4 font-mono text-[11px] text-[#ffd282]/80 sm:text-xs"
           >
             &gt; {APP.description || "Ngehack untuk senang-senang, bukan buat nyari profit"}
           </motion.p>
@@ -148,66 +148,71 @@ export default function InfoPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className={`mb-6 flex w-full max-w-3xl flex-col p-3 sm:p-4 ${SURFACE_GLASS_CARD_INTERACTIVE_BLUE_CLASS}`}
+          className="mb-6 flex w-full max-w-3xl flex-col p-4 sm:p-5 rounded-2xl border border-[#d8a856]/30 bg-gradient-to-b from-[#140b05]/95 via-[#0e0704]/98 to-[#080402]/98 shadow-[0_12px_40px_rgba(0,0,0,0.85)] relative overflow-hidden"
         >
+          <div
+            className="absolute -right-10 -bottom-10 w-48 h-48 pointer-events-none opacity-[0.05] bg-contain bg-no-repeat bg-center select-none"
+            style={{ backgroundImage: `url('/assets/wheel-emblem-Ck8lZNVB.webp')` }}
+          />
+
           {/* Top: GitHub Stats */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pb-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pb-4 relative z-10">
             {repoStats && (
               <>
                 <div className="flex items-center gap-3">
-                  <div className={`p-2 rounded-xl ${THEME_PRIMARY_PILL_CLASS}`}>
+                  <div className="p-2 rounded-xl bg-[#ffd282]/10 border border-[#d8a856]/30 text-[#ffd282] shadow-[0_0_10px_rgba(255,210,130,0.15)]">
                     <Star className="w-4 h-4" />
                   </div>
                   <div className="text-left">
-                    <div className="text-lg font-bold text-gray-900 dark:text-white leading-tight">{repoStats.stars}</div>
-                    <div className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Stars</div>
+                    <div className="text-lg font-bold font-mono text-[#ffd282] leading-tight">{repoStats.stars}</div>
+                    <div className="text-[10px] text-[#a9927d] uppercase tracking-wider font-cinzel font-semibold">Stars</div>
                   </div>
                 </div>
-                <div className="h-8 w-px bg-gray-200 dark:bg-gray-800 hidden sm:block"></div>
+                <div className="h-8 w-px bg-[#d8a856]/20 hidden sm:block"></div>
                 <div className="flex items-center gap-3">
-                  <div className={`p-2 rounded-xl ${THEME_PRIMARY_PILL_CLASS}`}>
+                  <div className="p-2 rounded-xl bg-[#ffd282]/10 border border-[#d8a856]/30 text-[#ffd282] shadow-[0_0_10px_rgba(255,210,130,0.15)]">
                     <GitBranch className="w-4 h-4" />
                   </div>
                   <div className="text-left">
-                    <div className="text-lg font-bold text-gray-900 dark:text-white leading-tight">{repoStats.forks}</div>
-                    <div className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Forks</div>
+                    <div className="text-lg font-bold font-mono text-[#ffd282] leading-tight">{repoStats.forks}</div>
+                    <div className="text-[10px] text-[#a9927d] uppercase tracking-wider font-cinzel font-semibold">Forks</div>
                   </div>
                 </div>
-                <div className="h-8 w-px bg-gray-200 dark:bg-gray-800 hidden sm:block"></div>
+                <div className="h-8 w-px bg-[#d8a856]/20 hidden sm:block"></div>
               </>
             )}
             <div className="flex items-center gap-3">
-              <div className={`p-2 rounded-xl ${THEME_PRIMARY_PILL_CLASS}`}>
+              <div className="p-2 rounded-xl bg-[#ffd282]/10 border border-[#d8a856]/30 text-[#ffd282] shadow-[0_0_10px_rgba(255,210,130,0.15)]">
                 <Users className="w-4 h-4" />
               </div>
               <div className="text-left">
-                <div className="text-lg font-bold text-gray-900 dark:text-white leading-tight">{CONTRIBUTORS.length}</div>
-                <div className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Contributors</div>
+                <div className="text-lg font-bold font-mono text-[#ffd282] leading-tight">{CONTRIBUTORS.length}</div>
+                <div className="text-[10px] text-[#a9927d] uppercase tracking-wider font-cinzel font-semibold">Kontributor</div>
               </div>
             </div>
           </div>
 
           {/* Divider */}
-          <div className="w-full h-px bg-gray-200 dark:bg-gray-800"></div>
+          <div className="w-full h-px bg-[#d8a856]/20"></div>
 
           {/* Bottom: Technical Details */}
-          <div className="flex flex-wrap items-center justify-center gap-y-2 gap-x-4 sm:gap-x-6 pt-3 text-[11px] font-mono text-gray-500 dark:text-gray-400">
+          <div className="flex flex-wrap items-center justify-center gap-y-2 gap-x-4 sm:gap-x-6 pt-3 text-[11px] font-mono text-[#a9927d] relative z-10">
             <div className="flex items-center gap-1.5">
-              <Info size={14} className="text-blue-500" />
-              <span className="font-medium text-gray-700 dark:text-gray-300">v{VERSION}</span>
+              <Info size={14} className="text-[#ffd282]" />
+              <span className="font-medium text-[#f3e7cb]">v{VERSION}</span>
             </div>
 
             <div className="flex items-center gap-1.5">
-              <Clock size={14} className="text-blue-500" />
+              <Clock size={14} className="text-[#ffd282]" />
               <span>{BUILD_TIME}</span>
             </div>
 
-            <a href={`${TDCTF.tdctf_github}/blob/main/LICENSE` || "https://www.apache.org/licenses/LICENSE-2.0"} target="_blank" rel="noopener" className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group">
-              <ScrollText size={14} className="group-hover:text-blue-500 transition-colors" /> Apache 2.0
+            <a href={`${TDCTF.tdctf_github}/blob/main/LICENSE` || "https://www.apache.org/licenses/LICENSE-2.0"} target="_blank" rel="noopener" className="flex items-center gap-1 hover:text-[#ffd282] transition-colors group">
+              <ScrollText size={14} className="group-hover:text-[#ffd282] transition-colors" /> Apache 2.0
             </a>
 
-            <a href={`${TDCTF.tdctf_github}/blob/main/CHANGELOG.md` || '#'} target="_blank" rel="noopener" className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group">
-              <ListOrdered size={14} className="group-hover:text-blue-500 transition-colors" /> Changelog
+            <a href={`${TDCTF.tdctf_github}/blob/main/CHANGELOG.md` || '#'} target="_blank" rel="noopener" className="flex items-center gap-1 hover:text-[#ffd282] transition-colors group">
+              <ListOrdered size={14} className="group-hover:text-[#ffd282] transition-colors" /> Changelog
             </a>
           </div>
         </motion.div>
@@ -228,16 +233,16 @@ export default function InfoPage() {
                 href={link.href}
                 target="_blank"
                 rel="noopener"
-                className={`group flex flex-row items-center gap-4 p-3.5 ${SURFACE_GLASS_CARD_INTERACTIVE_BLUE_CLASS}`}
+                className="group flex flex-row items-center gap-3.5 p-3.5 rounded-xl border border-[#d8a856]/20 bg-[#0c0704]/85 hover:border-[#ffd282]/50 hover:bg-[#150c06] shadow-[0_4px_16px_rgba(0,0,0,0.6)] transition-all duration-300"
               >
-                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 group-hover:text-blue-500 group-hover:bg-blue-50 dark:group-hover:bg-blue-500/10 group-hover:scale-110 transition-all duration-300">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#ffd282]/10 border border-[#d8a856]/25 text-[#ffd282] group-hover:bg-[#ffd282]/20 group-hover:scale-110 transition-all duration-300">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors">
+                  <span className="text-sm font-bold font-cinzel text-white group-hover:text-[#ffd282] transition-colors">
                     {link.name}
                   </span>
-                  <span className="text-[10px] text-gray-500 font-medium">{link.description}</span>
+                  <span className="text-[10px] text-[#a9927d] font-medium">{link.description}</span>
                 </div>
               </a>
             );

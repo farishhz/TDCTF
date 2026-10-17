@@ -8,16 +8,16 @@ export const SURFACE_GLASS_CARD_COMPACT_CLASS =
   `${SURFACE_GLASS_BASE_CLASS} rounded-xl shadow-sm`
 
 export const SURFACE_GLASS_CARD_INTERACTIVE_CLASS =
-  `${SURFACE_GLASS_CARD_CLASS} transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:shadow-[0_12px_36px_rgba(59,130,246,0.15),inset_0_1px_1px_rgba(255,255,255,0.5)] dark:hover:shadow-[0_12px_36px_rgba(59,130,246,0.12),inset_0_1px_1px_rgba(255,255,255,0.2)]`
+  `${SURFACE_GLASS_CARD_CLASS} transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ffd282]/40 hover:shadow-[0_12px_36px_rgba(216,168,86,0.15),inset_0_1px_1px_rgba(255,210,130,0.3)]`
 
 export const SURFACE_GLASS_CARD_INTERACTIVE_BLUE_CLASS =
   `${SURFACE_GLASS_CARD_INTERACTIVE_CLASS}`
 
 export const SURFACE_INTERACTIVE_HOVER_CLASS =
-  "transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:shadow-[0_12px_36px_rgba(59,130,246,0.15),inset_0_1px_1px_rgba(255,255,255,0.5)] dark:hover:shadow-[0_12px_36px_rgba(59,130,246,0.12),inset_0_1px_1px_rgba(255,255,255,0.2)]"
+  "transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ffd282]/40 hover:shadow-[0_12px_36px_rgba(216,168,86,0.15),inset_0_1px_1px_rgba(255,210,130,0.2)]"
 
 export const SURFACE_INTERACTIVE_FLAT_CLASS =
-  "transition-all duration-200 hover:border-blue-500/40 hover:bg-white/85 dark:hover:bg-[#151b2a]"
+  "transition-all duration-200 hover:border-[#d8a856]/40 hover:bg-[#1a1106]"
 
 export const SURFACE_NAVBAR_CLASS =
   "fixed top-0 left-0 z-50 w-full border-b border-[#d8a856]/30 bg-[#060402]/95 shadow-[0_12px_36px_rgba(0,0,0,0.8)] backdrop-blur-2xl"

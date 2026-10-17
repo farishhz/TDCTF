@@ -24,9 +24,9 @@ export default function RulesPage() {
     return (
       <PageBackground
         className="flex justify-center items-center overflow-hidden"
-        selectionClassName={THEME_PRIMARY_SELECTION_CLASS}
+        selectionClassName="selection:bg-[#ffd282]/30 text-white"
       >
-        <Loader color="text-blue-500" />
+        <Loader color="text-[#ffd282]" />
       </PageBackground>
     )
   }
@@ -34,44 +34,54 @@ export default function RulesPage() {
   return (
     <PageBackground
       className="flex flex-col overflow-hidden"
-      selectionClassName={THEME_PRIMARY_SELECTION_CLASS}
+      selectionClassName="selection:bg-[#ffd282]/30 text-white"
     >
 
-      <main className={cn(PAGE_MAIN_CONTAINER_5XL, "flex-1 flex flex-col space-y-4")}>
+      <main className={cn(PAGE_MAIN_CONTAINER_5XL, "flex-1 flex flex-col space-y-6 pt-4 pb-12")}>
         {/* TACTICAL HEADER */}
-        <header className="flex items-center justify-between border-b border-gray-200/50 pb-4 dark:border-gray-800/60">
-          <div className="flex flex-col">
-            <h1 className={TYPO_PAGE_TITLE_CLASS}>
-              Platform Rules
-            </h1>
-            <div className={cn("flex items-center gap-1.5", TYPO_METADATA_CLASS)}>
-              <div className="h-1 w-1 rounded-full bg-blue-500" />
-              Play fair, hack hard
-            </div>
-          </div>
-
-          <BackButton
-            href="/"
-            label="Dashboard"
+        <header className="relative overflow-hidden rounded-2xl border border-[#d8a856]/30 bg-gradient-to-b from-[#180e07]/90 via-[#0e0704]/95 to-[#080402]/98 p-6 md:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.85)]">
+          <div
+            className="absolute -right-10 -bottom-10 w-64 h-64 pointer-events-none opacity-[0.06] bg-contain bg-no-repeat bg-center select-none"
+            style={{ backgroundImage: `url('/assets/wheel-emblem-Ck8lZNVB.webp')` }}
           />
+          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#ffd282]/50 to-transparent pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#ffd282]/10 border border-[#d8a856]/30 text-[10px] font-cinzel font-bold text-[#ffd282] uppercase tracking-widest">
+                <span>⚖</span> Dharma Sang Ksatria
+              </div>
+              <h1 className="text-2xl md:text-3xl font-cinzel font-bold tracking-wider text-[#ffd282] drop-shadow-[0_2px_12px_rgba(255,210,130,0.3)]">
+                Kodrat & Aturan Medan Tempur
+              </h1>
+              <p className="text-xs md:text-sm text-[#cfc2ad] max-w-xl">
+                Setiap penantang terikat oleh sumpah ksatria. Bertandinglah secara jujur, pantang berbuat curang, dan raih kemenangan dengan kehormatan.
+              </p>
+            </div>
+
+            <BackButton
+              href="/"
+              label="Dashboard"
+            />
+          </div>
         </header>
 
-        {/* RULES LIST - Lightweight Grid */}
+        {/* RULES LIST - Pinaka Celestial Cards */}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {rulesConfig.rules.map((rule, idx) => (
             <div
               key={idx}
-              className={cn("group flex flex-col gap-2 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40", SURFACE_GLASS_CARD_COMPACT_CLASS)}
+              className="group relative flex flex-col gap-2 p-5 rounded-xl border border-[#d8a856]/20 bg-[#0c0704]/85 hover:border-[#ffd282]/50 hover:bg-[#150c06] shadow-[0_4px_16px_rgba(0,0,0,0.6)] transition-all duration-300"
             >
-              <div className="flex items-start gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-[11px] font-mono font-black text-blue-600 ring-1 ring-blue-500/20 transition-transform group-hover:scale-105 dark:text-blue-400">
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ffd282]/10 text-xs font-mono font-bold text-[#ffd282] border border-[#d8a856]/30 shadow-[0_0_10px_rgba(255,210,130,0.15)] group-hover:scale-105 transition-transform">
                   {String(idx + 1).padStart(2, '0')}
                 </div>
-                <div className="mt-1.5 flex-1 space-y-1.5 min-w-0">
-                  <h3 className={cn(TYPO_CARD_TITLE_CLASS, "leading-tight")}>
+                <div className="flex-1 space-y-1.5 min-w-0">
+                  <h3 className="font-cinzel font-bold text-base text-white tracking-wide leading-tight group-hover:text-[#ffd282] transition-colors">
                     {rule.title}
                   </h3>
-                  <div className="text-xs text-gray-500 dark:text-gray-400/90 leading-relaxed font-medium">
+                  <div className="text-xs text-[#cfc2ad] leading-relaxed font-medium">
                     <RulesMarkdownRenderer content={rule.description} />
                   </div>
                 </div>

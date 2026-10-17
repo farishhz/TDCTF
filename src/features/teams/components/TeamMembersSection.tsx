@@ -32,7 +32,7 @@ export default function TeamMembersSection({
     <Card className={SURFACE_GLASS_CARD_INTERACTIVE_CLASS}>
       <CardHeader className="flex flex-row items-center justify-between !px-4 !pb-0 !sm:px-5">
         <CardTitle className="text-base font-black uppercase tracking-widest text-gray-900 dark:text-white flex items-center gap-2">
-          <Users size={17} className="text-blue-500" />
+          <Users size={17} className="text-[#ffd282]" />
           Members
         </CardTitle>
       </CardHeader>
@@ -59,13 +59,13 @@ export default function TeamMembersSection({
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/user/${encodeURIComponent(m.username)}`}
-                        className="text-sm font-bold text-gray-900 dark:text-white hover:text-blue-600 transition-colors truncate"
+                        className="text-sm font-bold text-gray-900 dark:text-white hover:text-[#ffd282] transition-colors truncate"
                       >
                         {m.username}
                       </Link>
                       <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-black uppercase tracking-tighter ${m.role === 'captain'
                         ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300'
-                        : 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
+                        : 'bg-[#ffd282]/10 text-[#ffd282] border border-[#d8a856]/25'
                         }`}>
                         {m.role}
                       </span>
@@ -74,7 +74,7 @@ export default function TeamMembersSection({
                           {m.tags.map((tag: string) => (
                             <span
                               key={tag}
-                              className="inline-flex items-center text-[8px] font-bold px-1.5 py-0.2 rounded bg-blue-100/80 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300 font-mono border border-blue-500/10"
+                              className="inline-flex items-center text-[8px] font-bold px-1.5 py-0.2 rounded bg-[#ffd282]/10 text-[#ffd282] font-mono border border-[#d8a856]/20"
                             >
                               {tag}
                             </span>

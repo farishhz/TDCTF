@@ -85,7 +85,7 @@ export default function ProfileChallengesModal({
             size="sm"
             variant="outline"
             onClick={onSwitchMode}
-            className="rounded-full border-blue-500/30 bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 dark:text-blue-400"
+            className="rounded-full border border-[#d8a856]/30 bg-[#ffd282]/10 text-[#ffd282] hover:bg-[#ffd282]/20 font-cinzel text-xs font-bold"
           >
             <SwitchIcon className="h-3.5 w-3.5" />
             {switchLabel}
@@ -96,7 +96,7 @@ export default function ProfileChallengesModal({
       <ModalBody>
         {loading ? (
           <div className="flex min-h-[200px] items-center justify-center">
-            <Loader color="text-blue-500" />
+            <Loader color="text-[#ffd282]" />
           </div>
         ) : challenges.length === 0 ? (
           <UserEmptyState
@@ -122,7 +122,7 @@ export default function ProfileChallengesModal({
               return (
                 <section key={category} className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-bold text-blue-600 dark:text-blue-400">
+                    <span className="rounded-full border border-[#d8a856]/30 bg-[#ffd282]/10 px-3 py-1 text-xs font-bold text-[#ffd282] font-cinzel">
                       {category.replace(/\//g, ' / ')}
                     </span>
                     <span className="text-xs text-gray-500 dark:text-gray-400">
@@ -136,7 +136,7 @@ export default function ProfileChallengesModal({
                         key={challenge.id}
                         title={challenge.title}
                         titleBadge={(
-                          <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+                          <span className="rounded-full border border-[#d8a856]/25 bg-[#ffd282]/10 px-2 py-0.5 text-[11px] font-semibold text-[#ffd282]">
                             {challenge.difficulty}
                           </span>
                         )}
@@ -161,9 +161,9 @@ export default function ProfileChallengesModal({
           type="button"
           variant="outline"
           onClick={() => onOpenChange(false)}
-          className="border-blue-500/30 bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 dark:text-blue-400"
+          className="border border-[#d8a856]/30 bg-[#ffd282]/10 text-[#ffd282] hover:bg-[#ffd282]/20 font-cinzel text-xs font-bold"
         >
-          Close
+          Tutup
         </Button>
       </ModalFooter>
     </BaseModal>
@@ -195,7 +195,7 @@ function SolvedChallengeModalRow({
           ) : (
             <span aria-hidden="true" />
           )}
-          <span className="inline-flex w-14 items-center justify-center rounded-full bg-blue-500/10 px-2 py-1 text-sm font-bold text-blue-600 dark:text-blue-400">
+          <span className="inline-flex w-14 items-center justify-center rounded-full border border-[#d8a856]/30 bg-[#ffd282]/10 px-2 py-1 text-sm font-mono font-bold text-[#ffd282]">
             +{challenge.points}
           </span>
         </div>

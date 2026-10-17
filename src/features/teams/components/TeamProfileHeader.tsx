@@ -71,7 +71,7 @@ export default function TeamProfileHeader({
               {team.name}
             </h1>
             <div className={cn("flex items-center gap-1.5", TYPO_METADATA_CLASS)}>
-              <Calendar size={13} className="text-blue-500" />
+              <Calendar size={13} className="text-[#ffd282]" />
               <span>Created {new Date(team.created_at).toLocaleDateString()}</span>
               <span className="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-700" />
               <Users size={13} className="text-emerald-500" />
@@ -118,7 +118,7 @@ export default function TeamProfileHeader({
           value={summary?.total_score ?? summary?.unique_score ?? 0}
         />
         <StatItem
-          icon={<Flag size={14} className="text-blue-500" />}
+          icon={<Flag size={14} className="text-[#ffd282]" />}
           label="Solves"
           value={summary?.unique_challenges ?? 0}
         />

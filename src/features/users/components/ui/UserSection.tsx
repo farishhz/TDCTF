@@ -34,13 +34,13 @@ export function UserSection({
         <div className="flex flex-col gap-3 border-b border-gray-200/80 px-4 py-3 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             {Icon && (
-              <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500 ring-1 ring-blue-500/20">
+              <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ffd282]/10 text-[#ffd282] border border-[#d8a856]/30 shadow-[0_0_10px_rgba(255,210,130,0.15)]">
                 <Icon className="h-4 w-4" />
               </div>
             )}
             <div>
               {title && (
-                <h2 className={TYPO_CARD_TITLE_CLASS}>
+                <h2 className={cn(TYPO_CARD_TITLE_CLASS, "font-cinzel tracking-wider text-[#ffd282]")}>
                   {title}
                 </h2>
               )}

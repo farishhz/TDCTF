@@ -223,32 +223,40 @@ export default function NotificationPanel({
         exit={{ x: '100%' }}
         transition={{ duration: 0.25, ease: "easeOut" }}
         style={{ willChange: 'transform' }}
-        className={`fixed right-0 top-0 h-full w-full sm:w-[420px] shadow-2xl border-l flex flex-col z-[51]
-          ${theme === 'dark' ? 'bg-[#0d1117] border-gray-800 text-gray-100' : 'bg-white border-gray-200 text-gray-900'}
+        className={`fixed right-0 top-0 h-full w-full sm:w-[420px] shadow-[-12px_0_45px_rgba(0,0,0,0.85)] border-l flex flex-col z-[51] relative overflow-hidden
+          ${theme === 'dark' ? 'bg-[#080503]/98 border-[#d8a856]/25 text-[#f3e7cb]' : 'bg-[#120a05]/98 border-[#d8a856]/30 text-[#f3e7cb]'}
         `}
       >
+        {/* Subtle Watermark Wheel Emblem in background */}
+        <div
+          className="absolute -bottom-16 -right-16 w-80 h-80 pointer-events-none opacity-[0.04] bg-contain bg-no-repeat bg-center select-none"
+          style={{ backgroundImage: `url('/assets/wheel-emblem-Ck8lZNVB.webp')` }}
+        />
+        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#ffd282]/50 to-transparent pointer-events-none z-10" />
+
         {/* Header Section */}
-        <div className="pt-6 px-5 pb-3 border-b border-gray-200 dark:border-gray-800">
+        <div className="pt-6 px-5 pb-3 border-b border-[#d8a856]/20 bg-[#080503]/60 relative z-10">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
+              <div className="p-2 rounded-lg bg-[#ffd282]/10 border border-[#d8a856]/30 text-[#ffd282] shadow-[0_0_12px_rgba(255,210,130,0.15)]">
                 <Bell size={18} />
               </div>
               <div>
-                <h2 className="text-base font-bold tracking-tight">Notifications</h2>
+                <h2 className="text-base font-cinzel font-bold tracking-wider text-[#ffd282]">Notifikasi</h2>
+                <p className="text-[10px] text-[#a9927d] tracking-widest uppercase">Warta Khayalan & Pengumuman</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={markAllNotificationsRead}
-                className="text-[10px] font-bold uppercase tracking-wider text-blue-500 hover:bg-blue-500/10 px-2.5 py-1.5 rounded-md transition-all"
-                title="Mark all as read"
+                className="text-[10px] font-bold uppercase tracking-wider text-[#ffd282] bg-[#ffd282]/10 hover:bg-[#ffd282]/20 border border-[#d8a856]/30 px-2.5 py-1.5 rounded transition-all shadow-[0_0_8px_rgba(255,210,130,0.1)]"
+                title="Tandai semua telah dibaca"
               >
-                Mark all read
+                Tandai dibaca
               </button>
               <button
                 onClick={() => setNotifOpen(false)}
-                className="p-1.5 rounded-md text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all"
+                className="p-1.5 rounded text-[#a9927d] hover:text-[#ffd282] hover:bg-[#ffd282]/10 transition-all border border-transparent hover:border-[#d8a856]/20"
               >
                 <X size={18} />
               </button>
@@ -257,31 +265,31 @@ export default function NotificationPanel({
 
           {/* Admin Tabs */}
           {globalAdminStatus && (
-            <div className="flex items-center gap-6 px-1 border-b border-transparent">
+            <div className="flex items-center gap-6 px-1 border-b border-[#d8a856]/15">
               <button
                 onClick={() => setActiveTab('notifications')}
-                className={`pb-2 text-xs font-semibold transition-all relative
+                className={`pb-2 text-xs font-semibold tracking-wider uppercase transition-all relative font-cinzel
                   ${activeTab === 'notifications'
-                    ? 'text-blue-500'
-                    : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}
+                    ? 'text-[#ffd282]'
+                    : 'text-[#a9927d] hover:text-[#ffd282]/80'}
                 `}
               >
-                Penonton
+                Pemberitahuan
                 {activeTab === 'notifications' && (
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full" />
+                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#ffd282] to-transparent rounded-full shadow-[0_0_8px_rgba(255,210,130,0.8)]" />
                 )}
               </button>
               <button
                 onClick={() => setActiveTab('admin')}
-                className={`pb-2 text-xs font-semibold transition-all relative
+                className={`pb-2 text-xs font-semibold tracking-wider uppercase transition-all relative font-cinzel
                   ${activeTab === 'admin'
-                    ? 'text-blue-500'
-                    : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}
+                    ? 'text-[#ffd282]'
+                    : 'text-[#a9927d] hover:text-[#ffd282]/80'}
                 `}
               >
                 Admin Panel
                 {activeTab === 'admin' && (
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full" />
+                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#ffd282] to-transparent rounded-full shadow-[0_0_8px_rgba(255,210,130,0.8)]" />
                 )}
               </button>
             </div>
@@ -289,16 +297,16 @@ export default function NotificationPanel({
 
           {!globalAdminStatus && (
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Recent Activity</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#a9927d]">Aktivitas Terkini</span>
             </div>
           )}
         </div>
 
         {/* Global Settings */}
-        <div className="px-5 py-2.5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between bg-gray-50/30 dark:bg-gray-800/10">
+        <div className="px-5 py-2.5 border-b border-[#d8a856]/15 flex items-center justify-between bg-[#140c06]/60 relative z-10">
           <div className="flex items-center gap-2">
-            <Megaphone size={13} className="text-orange-500" />
-            <span className="text-xs font-medium text-gray-600 dark:text-gray-300">Solve Sounds</span>
+            <Megaphone size={13} className="text-[#ffd282]" />
+            <span className="text-xs font-medium text-[#e4d4ba]">Suara Penyelesaian</span>
           </div>
           <Switch
             checked={solveSoundEnabled}
@@ -312,23 +320,24 @@ export default function NotificationPanel({
           {activeTab === 'notifications' ? (
             <div key="notifs" className="p-3 flex flex-col gap-1">
               {notifLoading ? (
-                <div className="flex flex-col items-center justify-center py-20 gap-3 text-gray-500">
-                  <Loader2 size={24} className="animate-spin text-blue-500" />
-                  <span className="text-xs font-medium opacity-70">Loading...</span>
+                <div className="flex flex-col items-center justify-center py-20 gap-3 text-[#a9927d]">
+                  <Loader2 size={24} className="animate-spin text-[#ffd282]" />
+                  <span className="text-xs font-medium font-cinzel tracking-wider text-[#ffd282]/80">Memuat warta...</span>
                 </div>
               ) : notifItems.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-24 gap-4 opacity-30">
-                  <Bell size={40} strokeWidth={1} />
-                  <p className="text-xs font-medium">No notifications yet</p>
+                <div className="flex flex-col items-center justify-center py-24 gap-4 opacity-40 text-[#a9927d]">
+                  <Bell size={40} strokeWidth={1} className="text-[#ffd282]" />
+                  <p className="text-xs font-medium font-cinzel tracking-wider">Belum ada warta baru</p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {(['Today', 'Yesterday', 'Earlier'] as const).map(group => {
                     if (groupedNotifs[group].length === 0) return null
+                    const groupLabel = group === 'Today' ? 'Hari Ini' : group === 'Yesterday' ? 'Kemarin' : 'Sebelumnya'
                     return (
                       <div key={group} className="flex flex-col gap-1.5">
-                        <h3 className="px-3 text-[10px] font-bold uppercase tracking-widest text-gray-500/70">
-                          {group}
+                        <h3 className="px-3 text-[10px] font-bold font-cinzel tracking-widest text-[#d8a856]/80 uppercase">
+                          {groupLabel}
                         </h3>
                         {groupedNotifs[group].map((n) => {
                           const isRead = isNotifRead(n.id)
@@ -356,21 +365,21 @@ export default function NotificationPanel({
               {/* Broadcast Form */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <Plus size={14} className="text-blue-500" />
-                  <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-500">New Broadcast</h3>
+                  <Plus size={14} className="text-[#ffd282]" />
+                  <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#ffd282] font-cinzel">Siarkan Warta Baru</h3>
                 </div>
                 <div className="space-y-2">
                   <Input
                     value={notifTitle}
                     onChange={(e) => setNotifTitle(e.target.value)}
-                    placeholder="Title"
-                    className="h-10 text-sm"
+                    placeholder="Judul Pengumuman"
+                    className="h-10 text-sm bg-[#120a05] border-[#d8a856]/30 text-[#f3e7cb] placeholder:text-[#a9927d]/60 focus:border-[#ffd282]"
                   />
                   <Textarea
                     value={notifMessage}
                     onChange={(e) => setNotifMessage(e.target.value)}
-                    placeholder="Message..."
-                    className="min-h-[80px] resize-y text-sm"
+                    placeholder="Isi pesan warta..."
+                    className="min-h-[80px] resize-y text-sm bg-[#120a05] border-[#d8a856]/30 text-[#f3e7cb] placeholder:text-[#a9927d]/60 focus:border-[#ffd282]"
                     rows={2}
                   />
                   <div className="flex items-center justify-between gap-3 pt-1">
@@ -378,30 +387,30 @@ export default function NotificationPanel({
                       value={notifLevel}
                       onValueChange={(value) => setNotifLevel(value as any)}
                     >
-                      <SelectTrigger className="h-9 w-36 text-xs px-3">
+                      <SelectTrigger className="h-9 w-36 text-xs px-3 bg-[#120a05] border-[#d8a856]/30 text-[#ffd282]">
                         <SelectValue placeholder="Broadcast Type" />
                       </SelectTrigger>
-                      <SelectContent className="!z-[999]">
-                        <SelectItem value="info">Broadcast</SelectItem>
-                        <SelectItem value="info_platform">System</SelectItem>
-                        <SelectItem value="info_challenges">Challenges</SelectItem>
+                      <SelectContent className="!z-[999] bg-[#0c0704] border-[#d8a856]/40 text-[#f3e7cb]">
+                        <SelectItem value="info">Siaran Umum</SelectItem>
+                        <SelectItem value="info_platform">Sistem</SelectItem>
+                        <SelectItem value="info_challenges">Tantangan</SelectItem>
                       </SelectContent>
                     </Select>
                     <Button
                       onClick={scheduleMode ? handleScheduleNotif : handleSendNotif}
                       size="sm"
-                      className="px-5 font-bold uppercase tracking-wider text-[10px]"
+                      className="px-5 font-bold uppercase tracking-wider text-[10px] bg-gradient-to-r from-[#ffd282] to-[#e7a83e] text-black hover:brightness-110 shadow-[0_0_12px_rgba(255,210,130,0.3)] border-none"
                       disabled={sending || (!notifTitle.trim() || !notifMessage.trim())}
                     >
-                      {sending ? 'Scheduling...' : scheduleMode ? 'Schedule' : 'Send'}
+                      {sending ? 'Menjadwalkan...' : scheduleMode ? 'Jadwalkan' : 'Kirim'}
                     </Button>
                   </div>
 
                   {/* Schedule Toggle */}
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-xs text-gray-500 flex items-center gap-1.5">
-                      <Clock className="size-3" />
-                      Send later
+                    <span className="text-xs text-[#a9927d] flex items-center gap-1.5">
+                      <Clock className="size-3 text-[#ffd282]" />
+                      Kirim terjadwal
                     </span>
                     <Switch
                       checked={scheduleMode}
@@ -413,14 +422,14 @@ export default function NotificationPanel({
                   {scheduleMode && (
                     <div className="space-y-1.5 pt-1">
                       <div className="flex items-center gap-2">
-                        <Calendar className="size-3 text-gray-400" />
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Schedule At</span>
+                        <Calendar className="size-3 text-[#ffd282]" />
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#a9927d]">Waktu Siar</span>
                       </div>
                       <Input
                         type="datetime-local"
                         value={scheduledAt}
                         onChange={(e) => setScheduledAt(e.target.value)}
-                        className="h-9 text-sm"
+                        className="h-9 text-sm bg-[#120a05] border-[#d8a856]/30 text-[#f3e7cb]"
                       />
                     </div>
                   )}
@@ -432,11 +441,11 @@ export default function NotificationPanel({
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <CalendarClock size={14} className="text-amber-500" />
-                      <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Scheduled</h3>
+                      <CalendarClock size={14} className="text-[#ffd282]" />
+                      <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#ffd282] font-cinzel">Terjadwal</h3>
                     </div>
-                    <span className="text-[9px] font-bold text-amber-500 opacity-60 uppercase">
-                      {scheduledItems.length} Pending
+                    <span className="text-[9px] font-bold text-[#ffd282] bg-[#ffd282]/10 border border-[#d8a856]/30 px-2 py-0.5 rounded uppercase">
+                      {scheduledItems.length} Menunggu
                     </span>
                   </div>
 
@@ -444,15 +453,13 @@ export default function NotificationPanel({
                     {scheduledItems.map((s) => (
                       <div
                         key={s.id}
-                        className={`p-3 rounded-lg border text-xs space-y-1
-                          ${theme === 'dark' ? 'bg-gray-800/30 border-gray-700/50' : 'bg-gray-50 border-gray-200'}
-                        `}
+                        className="p-3 rounded border text-xs space-y-1 bg-[#120a05]/80 border-[#d8a856]/25 text-[#f3e7cb]"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0 flex-1">
-                            <p className="font-semibold truncate">{s.title}</p>
-                            <p className="text-gray-400 line-clamp-1">{s.message}</p>
-                            <p className="text-[10px] text-amber-500 mt-1 flex items-center gap-1">
+                            <p className="font-semibold truncate text-[#ffd282]">{s.title}</p>
+                            <p className="text-[#a9927d] line-clamp-1">{s.message}</p>
+                            <p className="text-[10px] text-[#e7a83e] mt-1 flex items-center gap-1 font-mono">
                               <Calendar className="size-3" />
                               {formatJakartaDate(s.scheduled_at)}
                             </p>
@@ -460,7 +467,7 @@ export default function NotificationPanel({
                           <button
                             onClick={() => handleDeleteScheduled(s.id)}
                             disabled={scheduleLoading}
-                            className="p-1 rounded-md text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-all shrink-0"
+                            className="p-1 rounded text-[#a9927d] hover:text-red-400 hover:bg-red-500/10 transition-all shrink-0"
                           >
                             <Trash2 size={13} />
                           </button>
@@ -475,11 +482,11 @@ export default function NotificationPanel({
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Calendar size={14} className="text-gray-400" />
-                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-500">History</h3>
+                    <Calendar size={14} className="text-[#d8a856]" />
+                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#a9927d] font-cinzel">Riwayat Siaran</h3>
                   </div>
-                  <span className="text-[9px] font-bold text-blue-500 opacity-60 uppercase">
-                    {notifItems.length} Sent
+                  <span className="text-[9px] font-bold text-[#ffd282] bg-[#ffd282]/10 border border-[#d8a856]/30 px-2 py-0.5 rounded uppercase">
+                    {notifItems.length} Terkirim
                   </span>
                 </div>
 

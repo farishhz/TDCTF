@@ -63,12 +63,12 @@ const COLOR_MAP: Record<StatColorScheme, {
     valueAccent: 'group-hover:text-purple-500 dark:group-hover:text-purple-400',
   },
   blue: {
-    iconBg: 'bg-blue-500/10 dark:bg-blue-500/15',
-    iconText: 'text-blue-600 dark:text-blue-400',
-    ring: 'ring-blue-500/25',
-    hoverBorder: 'hover:border-blue-500/40',
-    hoverShadow: 'hover:shadow-[0_0_20px_rgba(59,130,246,0.12)]',
-    valueAccent: 'group-hover:text-blue-500 dark:group-hover:text-blue-400',
+    iconBg: 'bg-[#ffd282]/10',
+    iconText: 'text-[#ffd282]',
+    ring: 'ring-[#d8a856]/30',
+    hoverBorder: 'hover:border-[#ffd282]/50',
+    hoverShadow: 'hover:shadow-[0_0_20px_rgba(255,210,130,0.2)]',
+    valueAccent: 'group-hover:text-[#ffd282]',
   },
 }
 
@@ -79,10 +79,10 @@ export function UserStat({
   detail,
   onClick,
   className,
-  colorScheme = 'blue',
+  colorScheme = 'amber',
 }: UserStatProps) {
   const Component = onClick ? 'button' : 'div'
-  const colors = COLOR_MAP[colorScheme] || COLOR_MAP.blue
+  const colors = COLOR_MAP[colorScheme] || COLOR_MAP.amber
 
   return (
     <Component
@@ -90,11 +90,11 @@ export function UserStat({
       onClick={onClick}
       className={cn(
         'group relative flex min-h-[76px] w-full items-center gap-3.5 p-3.5 text-left sm:min-h-[88px]',
-        'rounded-xl border border-gray-200/80 bg-white/50 backdrop-blur-md dark:border-gray-800/80 dark:bg-gray-900/40',
-        'transition-all duration-300',
+        'rounded-xl border border-[#d8a856]/20 bg-[#0c0704]/85 backdrop-blur-md text-[#f3e7cb]',
+        'shadow-[0_4px_16px_rgba(0,0,0,0.6)] transition-all duration-300',
         colors.hoverBorder,
         colors.hoverShadow,
-        onClick && 'cursor-pointer hover:-translate-y-0.5',
+        onClick && 'cursor-pointer hover:-translate-y-0.5 hover:bg-[#140c06]',
         className
       )}
     >
@@ -109,16 +109,16 @@ export function UserStat({
 
       <div className="min-w-0 flex-1">
         <div className={cn(
-          'text-xl sm:text-2xl font-black font-mono tracking-tight text-gray-900 dark:text-white leading-none transition-colors duration-200',
+          'text-xl sm:text-2xl font-black font-mono tracking-tight text-[#ffd282] leading-none transition-colors duration-200',
           colors.valueAccent
         )}>
           {value}
         </div>
-        <div className="mt-1 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+        <div className="mt-1 text-[11px] font-bold uppercase tracking-wider text-[#a9927d] font-cinzel">
           {label}
         </div>
         {detail && (
-          <div className="mt-0.5 truncate text-xs font-semibold text-gray-400 dark:text-gray-500">
+          <div className="mt-0.5 truncate text-xs font-semibold text-[#8c7865]">
             {detail}
           </div>
         )}

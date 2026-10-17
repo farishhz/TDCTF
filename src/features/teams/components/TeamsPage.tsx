@@ -203,63 +203,67 @@ export default function TeamsPage() {
 
             {!team ? (
               <div className="grid grid-cols-1 items-start gap-6 pt-2 md:grid-cols-[minmax(0,0.9fr)_minmax(320px,0.75fr)]">
-                <div className={cn("space-y-4 p-4 sm:p-6", SURFACE_GLASS_CARD_INTERACTIVE_BLUE_CLASS)}>
-                  <div className="space-y-2">
-                    <h2 className={TYPO_PAGE_TITLE_CLASS}>
-                      Squad up for the <span className="text-blue-600 dark:text-blue-400">Next Conquest.</span>
+                <div className="space-y-4 p-5 sm:p-6 rounded-2xl border border-[#d8a856]/30 bg-gradient-to-b from-[#180e07]/90 via-[#0e0704]/95 to-[#080402]/98 shadow-[0_12px_40px_rgba(0,0,0,0.85)] relative overflow-hidden">
+                  <div
+                    className="absolute -right-8 -bottom-8 w-44 h-44 pointer-events-none opacity-[0.05] bg-contain bg-no-repeat bg-center select-none"
+                    style={{ backgroundImage: `url('/assets/wheel-emblem-Ck8lZNVB.webp')` }}
+                  />
+                  <div className="space-y-2 relative z-10">
+                    <h2 className={cn(TYPO_PAGE_TITLE_CLASS, "font-cinzel text-white leading-tight")}>
+                      Bentuk Aliansi untuk <span className="text-[#ffd282]">Penaklukan Akbar.</span>
                     </h2>
-                    <p className={cn(TYPO_MUTED_CLASS, "text-sm leading-6")}>
-                      Join an existing crew or build your own elite team of hackers. Solve together, win together.
+                    <p className="text-sm leading-6 text-[#cfc2ad]">
+                      Bergabunglah dengan armada ksatria yang ada atau bangun legiun elitmu sendiri. Bersatu menembus benteng, berjaya bersama.
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-4 pt-1">
-                    <div className={cn("flex items-center gap-3 p-4", SURFACE_GLASS_CARD_COMPACT_CLASS)}>
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500 ring-1 ring-blue-500/20">
+                  <div className="flex flex-wrap gap-4 pt-1 relative z-10">
+                    <div className="flex items-center gap-3 p-3.5 rounded-xl border border-[#d8a856]/25 bg-[#120a05]/80">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ffd282]/10 text-[#ffd282] border border-[#d8a856]/30">
                         <Users size={18} />
                       </div>
                       <div>
-                        <p className={TYPO_SECTION_TITLE_CLASS}>Collaboration</p>
-                        <p className="text-sm font-bold">Shared Solves</p>
+                        <p className="text-[10px] uppercase font-cinzel tracking-wider text-[#a9927d]">Kolaborasi</p>
+                        <p className="text-sm font-bold text-white font-cinzel">Sinergi Bendera</p>
                       </div>
                     </div>
-                    <div className={cn("flex items-center gap-3 p-4", SURFACE_GLASS_CARD_COMPACT_CLASS)}>
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-500/10 text-purple-500 ring-1 ring-purple-500/20">
+                    <div className="flex items-center gap-3 p-3.5 rounded-xl border border-[#d8a856]/25 bg-[#120a05]/80">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e7a83e]/10 text-[#e7a83e] border border-[#e7a83e]/30">
                         <ShieldCheck size={18} />
                       </div>
                       <div>
-                        <p className={TYPO_SECTION_TITLE_CLASS}>Competition</p>
-                        <p className="text-sm font-bold">Team Rank</p>
+                        <p className="text-[10px] uppercase font-cinzel tracking-wider text-[#a9927d]">Kompetisi</p>
+                        <p className="text-sm font-bold text-white font-cinzel">Peringkat Armada</p>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-6">
-                  <Card className={SURFACE_GLASS_CARD_INTERACTIVE_BLUE_CLASS}>
+                  <Card className="rounded-2xl border border-[#d8a856]/30 bg-[#0c0704]/90 shadow-[0_10px_35px_rgba(0,0,0,0.8)]">
                     <CardHeader>
-                      <CardTitle className={cn(TYPO_SECTION_TITLE_CLASS, "flex items-center gap-2 !text-gray-900 dark:!text-white")}>
-                        <Sparkles size={16} className="text-blue-500" /> Start Your Team
+                      <CardTitle className="flex items-center gap-2 font-cinzel font-bold text-white tracking-wide">
+                        <Sparkles size={16} className="text-[#ffd282]" /> Dirikan Tim Baru
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <form onSubmit={(e) => { e.preventDefault(); onCreateTeam() }}>
                         <div className="space-y-2">
-                          <label className={cn(TYPO_SECTION_TITLE_CLASS, "ml-1 !text-[10px]")}>Team Name</label>
+                          <label className="ml-1 text-[10px] font-cinzel uppercase tracking-widest text-[#a9927d]">Nama Tim</label>
                           <Input
                             value={teamName}
                             onChange={(e) => setTeamName(e.target.value)}
-                            placeholder="CyberKnights, VoidWalkers, etc."
+                            placeholder="Contoh: KsatriaAyodhya, GarudaSiber..."
                             disabled={busy}
-                            className={SURFACE_GLASS_INPUT_CLASS}
+                            className="bg-[#120a05] border-[#d8a856]/30 text-[#f3e7cb] placeholder:text-[#a9927d]/50 focus:border-[#ffd282]"
                           />
                         </div>
                         <Button
                           type="submit"
                           disabled={busy || !teamName.trim()}
-                          className="mt-4 h-10 w-full font-bold uppercase tracking-widest shadow-lg shadow-blue-500/20"
+                          className="mt-4 h-10 w-full font-cinzel font-bold uppercase tracking-widest bg-gradient-to-r from-[#ffd282] to-[#e7a83e] text-black hover:brightness-110 shadow-lg shadow-[#d8a856]/20 border-none"
                         >
-                          Create Team
+                          Bentuk Tim
                         </Button>
                       </form>
                     </CardContent>
@@ -267,17 +271,17 @@ export default function TeamsPage() {
 
                   <div className="relative py-2">
                     <div className="absolute inset-0 flex items-center">
-                      <span className="w-full border-t border-gray-200 dark:border-gray-800/60" />
+                      <span className="w-full border-t border-[#d8a856]/20" />
                     </div>
                     <div className="relative flex justify-center text-[10px] uppercase">
-                      <span className="bg-[#fafafa]/60 dark:bg-gray-900/50 backdrop-blur-sm px-3 py-0.5 rounded-full border border-gray-200/20 dark:border-gray-800/30 text-gray-400 font-black tracking-[0.2em]">Or Join One</span>
+                      <span className="bg-[#0c0704] px-3 py-0.5 rounded-full border border-[#d8a856]/30 text-[#a9927d] font-cinzel font-bold tracking-[0.2em]">Atau Masuk Melalui Undangan</span>
                     </div>
                   </div>
 
-                  <Card className={SURFACE_GLASS_CARD_INTERACTIVE_BLUE_CLASS}>
+                  <Card className="rounded-2xl border border-[#d8a856]/30 bg-[#0c0704]/90 shadow-[0_10px_35px_rgba(0,0,0,0.8)]">
                     <CardHeader>
-                      <CardTitle className={cn(TYPO_SECTION_TITLE_CLASS, "flex items-center gap-2 !text-gray-900 dark:!text-white")}>
-                        <UserPlus size={16} className="text-emerald-500" /> Enter Invite Code
+                      <CardTitle className="flex items-center gap-2 font-cinzel font-bold text-white tracking-wide">
+                        <UserPlus size={16} className="text-[#ffd282]" /> Masukkan Kode Undangan
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
@@ -285,17 +289,17 @@ export default function TeamsPage() {
                         <Input
                           value={inviteCode}
                           onChange={(e) => setInviteCode(e.target.value)}
-                          placeholder="Paste code here..."
+                          placeholder="Tempel kode di sini..."
                           disabled={busy}
-                          className={`${SURFACE_GLASS_INPUT_CLASS} font-mono text-center tracking-widest`}
+                          className="bg-[#120a05] border-[#d8a856]/30 text-[#ffd282] font-mono text-center tracking-widest placeholder:text-[#a9927d]/40 focus:border-[#ffd282]"
                         />
                         <Button
                           type="submit"
                           disabled={busy || !inviteCode.trim()}
                           variant="secondary"
-                          className="mt-4 h-10 w-full font-bold uppercase tracking-widest"
+                          className="mt-4 h-10 w-full font-cinzel font-bold uppercase tracking-widest border border-[#d8a856]/30 bg-[#140b05] text-[#ffd282] hover:bg-[#ffd282]/15 hover:border-[#ffd282]/50 transition-all"
                         >
-                          Join Team
+                          Bergabung ke Tim
                         </Button>
                       </form>
                     </CardContent>

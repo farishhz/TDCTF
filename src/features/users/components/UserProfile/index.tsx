@@ -79,9 +79,9 @@ export default function UserProfile({
     return (
       <PageBackground
         className="flex justify-center items-center overflow-hidden"
-        selectionClassName="selection:bg-blue-500/30"
+        selectionClassName="selection:bg-[#ffd282]/30 text-white"
       >
-        <Loader color="text-blue-500" />
+        <Loader color="text-[#ffd282]" />
       </PageBackground>
     )
   }
@@ -90,20 +90,20 @@ export default function UserProfile({
     return (
       <PageBackground
         className="relative overflow-hidden"
-        selectionClassName="selection:bg-blue-500/30"
+        selectionClassName="selection:bg-[#ffd282]/30 text-white"
       >
         <main className="relative z-10 mx-auto flex min-h-[calc(100vh-3.5rem)] w-full max-w-5xl items-center justify-center px-4 py-10 sm:px-6">
           <UserEmptyState
             icon={AlertTriangle}
-            title={error || 'User not found'}
-            description={isCurrentUser ? 'Failed to load your profile.' : 'User not found.'}
+            title={error || 'Ksatria tidak ditemukan'}
+            description={isCurrentUser ? 'Gagal memuat profilmu.' : 'Pengguna tidak ditemukan.'}
             action={onBack ? (
               <button
                 type="button"
                 onClick={onBack}
-                className="rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-600 transition hover:bg-blue-500/20 dark:text-blue-400"
+                className="rounded-full border border-[#d8a856]/30 bg-[#ffd282]/10 px-5 py-2 text-sm font-semibold font-cinzel text-[#ffd282] transition hover:bg-[#ffd282]/20"
               >
-                Go Back
+                Kembali
               </button>
             ) : null}
             className="w-full max-w-md"
@@ -116,7 +116,7 @@ export default function UserProfile({
   return (
     <PageBackground
       className="relative overflow-hidden"
-      selectionClassName="selection:bg-blue-500/30"
+      selectionClassName="selection:bg-[#ffd282]/30 text-white"
     >
       <main className="relative z-10 mx-auto w-full max-w-5xl space-y-4 px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
         {loading || loadingDetail ? <PageLoader /> : null}

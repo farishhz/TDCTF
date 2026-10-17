@@ -142,7 +142,7 @@ export default function EditTeamModal({
                 !name.trim() ||
                 (name.trim() === currentName && (pictureUrl.trim() || null) === (currentPictureUrl || null))
               }
-              className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-5 font-bold text-xs uppercase tracking-widest shadow-lg shadow-blue-500/20 transition-all"
+              className="bg-gradient-to-r from-[#ffd282] to-[#e7a83e] text-black hover:brightness-110 rounded-xl px-5 font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#d8a856]/20 transition-all border-none"
             >
               {loading ? 'Saving...' : 'Save'}
             </Button>

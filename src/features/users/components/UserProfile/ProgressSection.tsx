@@ -134,10 +134,10 @@ export default function ProgressSection({
                   {solvedCount}/{total_challenges}
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-gray-200/50 dark:bg-gray-800/50">
+              <div className="h-2 overflow-hidden rounded-full bg-[#180e07] border border-[#d8a856]/20">
                 <div
                   style={{ width: `${progress}%` }}
-                  className="h-full rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.2)]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#e7a83e] to-[#ffd282] shadow-[0_0_10px_rgba(255,210,130,0.5)]"
                 />
               </div>
             </div>
