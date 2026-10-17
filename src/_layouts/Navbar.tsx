@@ -24,6 +24,7 @@ import {
   SURFACE_NAV_LINK_IDLE_CLASS,
 } from '@/shared/styles'
 import PinakaNavbar from '@/features/pinaka-home/PinakaNavbar'
+import { useArenaTransition } from '@/shared/components/ArenaTransition'
 
 // Internal Imports
 const NavbarLogsButton = dynamic(() => import('./components/NavbarLogsButton'), {
@@ -61,6 +62,7 @@ export default function Navbar() {
   const { user, setUser, loading } = useAuth()
   const { onlineCount } = usePresence()
   const pathname = usePathname()
+  const { transitionTo } = useArenaTransition()
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [adminStatus, setAdminStatus] = useState(false)
@@ -265,6 +267,12 @@ export default function Navbar() {
             <div className={`flex items-center ${isCapsuled ? 'space-x-4' : 'space-x-8'}`}>
               <Link
                 href="/"
+                onClick={(e) => {
+                  if (pathname !== '/') {
+                    e.preventDefault()
+                    transitionTo('/')
+                  }
+                }}
                 className="group flex items-center gap-2 caret-transparent rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-0"
                 data-tour="navbar-logo"
               >
@@ -282,6 +290,12 @@ export default function Navbar() {
                 {authReady && user && (
                   <Link
                     href="/challenges"
+                    onClick={(e) => {
+                      if (pathname !== '/challenges') {
+                        e.preventDefault()
+                        transitionTo('/challenges')
+                      }
+                    }}
                     className={navLinkClass(routeActive('/challenges'))}
                     data-tour="navbar-challenges"
                   >
@@ -577,12 +591,33 @@ export default function Navbar() {
               </Link>
             )}
 
+            {/* Mobile Home link */}
+            <Link
+              href="/"
+              className={`px-3 py-2 rounded-lg flex items-center gap-1 text-[15px] font-medium transition-all duration-150 ${theme === 'dark' ? 'text-gray-200 hover:text-blue-400 hover:bg-gray-800 focus:ring-2 focus:ring-blue-700' : 'text-gray-700 hover:text-blue-600 hover:bg-blue-50 focus:ring-2 focus:ring-blue-400'}`}
+              onClick={(e) => {
+                setMobileMenuOpen(false)
+                if (pathname !== '/') {
+                  e.preventDefault()
+                  transitionTo('/')
+                }
+              }}
+            >
+              <Compass size={18} className="mr-1" /> Home
+            </Link>
+
             {authReady && user && (
               <>
                 <Link
                   href="/challenges"
                   className={`px-3 py-2 rounded-lg flex items-center gap-1 text-[15px] font-medium transition-all duration-150 ${theme === 'dark' ? 'text-gray-200 hover:text-blue-400 hover:bg-gray-800 focus:ring-2 focus:ring-blue-700' : 'text-gray-700 hover:text-blue-600 hover:bg-blue-50 focus:ring-2 focus:ring-blue-400'}`}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => {
+                    setMobileMenuOpen(false)
+                    if (pathname !== '/challenges') {
+                      e.preventDefault()
+                      transitionTo('/challenges')
+                    }
+                  }}
                 >
                   <Flag size={18} className="mr-1" /> Challenges
                 </Link>

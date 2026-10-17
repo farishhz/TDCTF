@@ -8,13 +8,20 @@ import { playHeadshotSound, triggerAudioDuck } from "@/shared/lib/sound"
 
 type TransitionPhase = "idle" | "closing" | "closed" | "opening"
 
+export interface TransitionOptions {
+  title?: string
+  subtitle?: string
+}
+
 interface ArenaTransitionContextType {
-  enterArena: (targetPath?: string) => void
+  enterArena: (targetPath?: string, options?: TransitionOptions) => void
+  transitionTo: (targetPath: string, options?: TransitionOptions) => void
   isTransitioning: boolean
 }
 
 const ArenaTransitionContext = createContext<ArenaTransitionContextType>({
   enterArena: () => {},
+  transitionTo: () => {},
   isTransitioning: false,
 })
 
@@ -32,6 +39,10 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
   const [phase, setPhase] = useState<TransitionPhase>("idle")
   const targetPathRef = useRef<string>("/challenges")
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const [meta, setMeta] = useState<{ title: string; subtitle: string }>({
+    title: "ENTERING ARENA",
+    subtitle: "Cyber Defense Arena Active",
+  })
 
   const clearTimer = () => {
     if (timeoutRef.current) {
@@ -40,13 +51,21 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
     }
   }
 
-  // Trigger the Arena Gate Transition
-  const enterArena = useCallback(
-    (targetPath = "/challenges") => {
+  // Generic transition trigger (handles both entering arena & returning to home)
+  const transitionTo = useCallback(
+    (targetPath = "/challenges", options?: TransitionOptions) => {
       if (phase !== "idle") return
       clearTimer()
 
       targetPathRef.current = targetPath
+
+      const isHome = targetPath === "/"
+      setMeta({
+        title: options?.title || (isHome ? "ENTERING CITADEL" : "ENTERING ARENA"),
+        subtitle:
+          options?.subtitle ||
+          (isHome ? "Returning to TDCTF Realm" : "Cyber Defense Arena Active"),
+      })
 
       // Audio feedback: duck background music & play sharp headshot/slam sound
       try {
@@ -84,6 +103,13 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
     [phase, router]
   )
 
+  const enterArena = useCallback(
+    (targetPath = "/challenges", options?: TransitionOptions) => {
+      transitionTo(targetPath, options)
+    },
+    [transitionTo]
+  )
+
   // Listen for route changes: when destination page loads, open the gates!
   useEffect(() => {
     if (phase === "closed" && pathname === targetPathRef.current) {
@@ -116,7 +142,7 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
   const isTransitioning = phase !== "idle"
 
   return (
-    <ArenaTransitionContext.Provider value={{ enterArena, isTransitioning }}>
+    <ArenaTransitionContext.Provider value={{ enterArena, transitionTo, isTransitioning }}>
       {children}
 
       {/* =================================================================== */}
@@ -187,36 +213,42 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
                   <div className="absolute inset-y-0 w-[2px] bg-gradient-to-b from-transparent via-[#f2c879] to-transparent shadow-[0_0_30px_#f2c879]" />
 
                   {/* Radial Amber Aura */}
-                  <div className="absolute w-80 h-80 rounded-full bg-amber-500/25 blur-3xl animate-pulse" />
+                  <div className="absolute w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-amber-500/25 blur-3xl animate-pulse" />
 
                   {/* Center Emblem Lockup */}
                   <div className="relative z-10 flex flex-col items-center">
-                    {/* Golden Shield Ring Frame */}
-                    <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-gradient-to-tr from-[#8a6829] via-[#f2c879] to-[#d8a856] shadow-[0_0_35px_rgba(216,168,86,0.65)] flex items-center justify-center">
-                      <div className="w-full h-full rounded-full bg-[#0a0704] flex items-center justify-center p-3.5 border border-[#f2c879]/40">
+                    {/* Golden Shield Ring Frame with TDCTFIntro.webp */}
+                    <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 flex items-center justify-center">
+                      {/* Pulsing Golden Aura */}
+                      <div className="absolute inset-0 rounded-full bg-amber-500/30 blur-2xl animate-pulse pointer-events-none" />
+
+                      {/* Spinning golden dashed rune ring */}
+                      <div className="absolute -inset-2.5 sm:-inset-3.5 rounded-full border border-dashed border-[#d8a856]/50 animate-spin [animation-duration:18s] pointer-events-none" />
+                      <div className="absolute -inset-5 sm:-inset-7 rounded-full border border-[#d8a856]/20 pointer-events-none" />
+
+                      {/* Medallion Image */}
+                      <div className="relative w-full h-full select-none">
                         <Image
-                          src="/assets/smkn8logo.png"
-                          alt="TDCTF Crest"
-                          width={80}
-                          height={80}
-                          className="w-full h-full object-contain filter drop-shadow-[0_0_14px_rgba(216,168,86,0.8)] select-none"
+                          src="/assets/TDCTFIntro.webp"
+                          alt="TDCTF Medallion"
+                          fill
                           priority
+                          sizes="(max-width: 640px) 112px, (max-width: 768px) 144px, 176px"
+                          className="object-contain filter drop-shadow-[0_0_25px_rgba(216,168,86,0.85)] drop-shadow-[0_0_50px_rgba(255,140,60,0.4)] select-none"
                         />
                       </div>
-                      {/* Spinning golden dashed rune ring */}
-                      <div className="absolute -inset-2.5 rounded-full border border-dashed border-[#d8a856]/40 animate-spin [animation-duration:14s]" />
                     </div>
 
-                    {/* Entering Arena Callout */}
+                    {/* Transition Title & Callout */}
                     <div className="mt-5 flex flex-col items-center text-center">
                       <span
                         className="text-base sm:text-lg font-black tracking-[0.45em] text-[#f2c879] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
                         style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                       >
-                        Entering Arena
+                        {meta.title}
                       </span>
                       <span className="font-mono text-[10px] sm:text-[11px] text-[#b8ac97] tracking-[0.25em] uppercase mt-1">
-                        Cyber Defense Arena Active
+                        {meta.subtitle}
                       </span>
 
                       {/* Energy Bar */}
