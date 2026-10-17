@@ -148,7 +148,7 @@ export default function ChallengesPage() {
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/intro-duel-1200-DheBpw2R.webp"
+          src="/assets/intro-duel-2400-D_vHSDF8.webp"
           alt=""
           className="w-full h-full object-contain md:object-cover object-bottom opacity-45 lg:opacity-55 transition-opacity duration-300"
           style={{

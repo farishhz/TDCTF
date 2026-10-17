@@ -6,6 +6,8 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { playHeadshotSound } from "@/shared/lib/sound"
 
+import AboutShimmer from "./AboutShimmer"
+
 export default function PinakaAbout() {
   return (
     <section
@@ -13,7 +15,7 @@ export default function PinakaAbout() {
       className="relative scroll-mt-24 overflow-hidden"
       style={{
         background:
-          "linear-gradient(180deg,rgba(10,7,3,0) 0,rgba(10,7,3,0.78) clamp(80px,14vh,200px),rgba(10,7,3,0.86) calc(100% - clamp(120px,20vh,280px)),#060402 100%)",
+          "linear-gradient(180deg,rgba(10,7,3,0) 0,rgba(10,7,3,0.65) clamp(80px,14vh,200px),rgba(10,7,3,0.78) calc(100% - clamp(120px,20vh,280px)),#060402 100%)",
         padding: "clamp(64px,9vw,148px) clamp(20px,6vw,120px)",
       }}
     >
@@ -60,7 +62,8 @@ export default function PinakaAbout() {
         </motion.div>
         <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }}>
           <div style={{ position:"relative", width:"100%", aspectRatio:"756/742", borderRadius:14, overflow:"hidden", WebkitMaskImage:"linear-gradient(to right,transparent,black 7%,black 93%,transparent),linear-gradient(to bottom,transparent,black 7%,black 93%,transparent)", WebkitMaskComposite:"source-in", maskImage:"linear-gradient(to right,transparent,black 7%,black 93%,transparent),linear-gradient(to bottom,transparent,black 7%,black 93%,transparent)", maskComposite:"intersect" }}>
-            <Image src="/assets/about-scroll-art-DRIlhe4a.webp" alt="Ancient Glowing Scripture Scroll" fill style={{ objectFit:"cover", objectPosition:"top" }} />
+            <Image src="/assets/about-scroll-art-DRIlhe4a.webp" alt="Ancient Glowing Scripture Scroll" fill style={{ objectFit:"cover", objectPosition:"top" }} priority />
+            <AboutShimmer />
           </div>
         </motion.div>
       </div>

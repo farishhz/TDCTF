@@ -83,13 +83,13 @@ export default function PinakaDuel() {
       >
         <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] max-h-[58vh]">
           <Image
-            src="/assets/intro-duel-1200-DheBpw2R.webp"
+            src="/assets/intro-duel-2400-D_vHSDF8.webp"
             alt="Rama draws the Pinaka bow, facing the ten-headed Ravana"
             fill
             priority
             quality={95}
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-contain object-bottom drop-shadow-[0_0_50px_rgba(255,100,40,0.35)]"
+            sizes="100vw"
+            className="object-contain object-bottom"
           />
         </div>
       </motion.div>

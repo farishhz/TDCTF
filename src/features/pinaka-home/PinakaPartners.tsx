@@ -1,18 +1,80 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useMemo } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import { motion } from "framer-motion"
 import { Shield, Sparkles, Mail, ExternalLink, Handshake } from "lucide-react"
 import {
   SponsorService,
   type Sponsor,
-  SPONSOR_TIERS,
 } from "@/features/sponsors/services/sponsor.service"
 
+interface PartnerItem {
+  id?: string
+  name: string
+  url?: string
+  logo: string
+  tier?: string
+}
+
+// =========================================================================
+// DEFAULT / DEMO PARTNER ASSETS
+// (Disimpan di codebase sesuai permintaan, tetapi DI-DISABLE agar sistem
+// hanya menggunakan data sponsor resmi milik Anda sendiri dari Supabase)
+// =========================================================================
+const USE_DEFAULT_FALLBACK = false // <-- Set to true jika ingin mengaktifkan kembali
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const DEMO_FALLBACK_PARTNERS: PartnerItem[] = [
+  {
+    name: "Altered Security",
+    url: "https://alteredsecurity.com",
+    logo: "/assets/sponsor-altered-security-RK_LYZ_M.webp",
+  },
+  {
+    name: "CWL / CyberWarFare Labs",
+    url: "https://cyberwarfare.live",
+    logo: "/assets/sponsor-cwl-cyberwarfare-labs-DtEGndhY.webp",
+  },
+  {
+    name: "KnightSquad",
+    url: "https://knightsquad.academy",
+    logo: "/assets/sponsor-knightsquad-BfXVAxjG.webp",
+  },
+  {
+    name: "XSS Rat",
+    url: "https://thexssrat.gumroad.com",
+    logo: "/assets/sponsor-xss-rat-DnMfe2m3.webp",
+  },
+  {
+    name: "MetaCTF / Skillbit",
+    url: "https://skillbit.com",
+    logo: "/assets/sponsor-metactf-skillbit-BIXc30t1.webp",
+  },
+  {
+    name: "BlackPerl DFIR",
+    url: "https://blackperldfir.com",
+    logo: "/assets/sponsor-blackperl-dfir-Nd77VOFw.webp",
+  },
+  {
+    name: "Cyberinfoga",
+    url: "https://cyberinfoga.com",
+    logo: "/assets/sponsor-cyberinfoga-BdusX7RB.webp",
+  },
+  {
+    name: "ThunderCipher",
+    url: "https://thundercipher.in",
+    logo: "/assets/sponsor-thundercipher-CMlHBLp3.webp",
+  },
+  {
+    name: "CyberHx",
+    url: "https://www.cyberhx.com",
+    logo: "/assets/sponsor-cyberhx-CbtQvptY.webp",
+  },
+]
+
 export default function PinakaPartners() {
-  const [sponsors, setSponsors] = useState<Sponsor[]>([])
+  const [cmsSponsors, setCmsSponsors] = useState<Sponsor[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -20,9 +82,9 @@ export default function PinakaPartners() {
     const fetchSponsors = async () => {
       try {
         const data = await SponsorService.getActiveSponsors()
-        if (isMounted) setSponsors(data)
+        if (isMounted) setCmsSponsors(data)
       } catch (err) {
-        console.error("Failed to load sponsors:", err)
+        console.error("Failed to load sponsors from Supabase:", err)
       } finally {
         if (isMounted) setLoading(false)
       }
@@ -33,198 +95,577 @@ export default function PinakaPartners() {
     }
   }, [])
 
-  // Group sponsors by tier
-  const tierOrder = SPONSOR_TIERS
-  const groupedSponsors: Record<string, Sponsor[]> = {}
-  for (const s of sponsors) {
-    const tier = s.tier || "Official Partner"
-    if (!groupedSponsors[tier]) groupedSponsors[tier] = []
-    groupedSponsors[tier].push(s)
-  }
+  // Menggunakan HANYA data sponsor sendiri dari Supabase
+  const activePartners: PartnerItem[] = useMemo(() => {
+    const fromCms: PartnerItem[] = cmsSponsors.map((s) => ({
+      id: s.id,
+      name: s.name,
+      url: s.website_url || undefined,
+      logo: s.logo_url,
+      tier: s.tier,
+    }))
+
+    if (fromCms.length > 0) return fromCms
+    if (USE_DEFAULT_FALLBACK) return DEMO_FALLBACK_PARTNERS
+    return []
+  }, [cmsSponsors])
+
+  // Identifikasi sponsor berstatus Top/Title untuk ditampilkan di kartu khusus jika ada di Supabase
+  const featuredSponsors = useMemo(() => {
+    return activePartners.filter(
+      (p) =>
+        p.tier?.toLowerCase().includes("title") ||
+        p.tier?.toLowerCase().includes("institutional") ||
+        p.tier?.toLowerCase().includes("platinum") ||
+        p.tier?.toLowerCase().includes("gold")
+    )
+  }, [activePartners])
+
+  // Track marquee
+  const track1 = activePartners
+  const track2 = [...activePartners].reverse()
 
   return (
     <section
       id="partners"
-      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-12 scroll-mt-24 overflow-hidden"
+      className="relative w-full overflow-hidden"
+      style={{
+        scrollMarginTop: "110px",
+        paddingTop: "clamp(96px, 12vh, 150px)",
+        paddingBottom: "clamp(64px, 8vw, 120px)",
+        paddingLeft: "clamp(20px, 5vw, 64px)",
+        paddingRight: "clamp(20px, 5vw, 64px)",
+      }}
+      aria-label="Official Partners & Sponsors"
     >
-      {/* Background Ambience */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[radial-gradient(circle,rgba(216,168,86,0.08)_0%,transparent_70%)] blur-3xl" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Section Heading */}
-        <div className="text-center mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/60 border border-[#d8a856]/35 mb-3">
-            <Handshake className="w-3.5 h-3.5 text-[#ffd282]" />
-            <span className="font-cinzel text-xs tracking-[0.28em] text-[#ffe6ad] font-bold uppercase">
-              ALLIES OF THE ARENA
-            </span>
+      <div
+        className="mx-auto"
+        style={{
+          width: "min(100%, 1280px)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {/* ——— SECTION HEADING ——— */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          style={{
+            textAlign: "center",
+            marginBottom: "clamp(36px, 5vw, 56px)",
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 14,
+              fontFamily: "'Cinzel', serif",
+              fontSize: "clamp(12px, 1.1vw, 15px)",
+              letterSpacing: "0.32em",
+              textTransform: "uppercase",
+              color: "#d8a856",
+              marginBottom: 12,
+            }}
+          >
+            <span
+              style={{
+                width: 36,
+                height: 1,
+                background: "linear-gradient(90deg, transparent, #d8a856)",
+              }}
+            />
+            ALLIES OF THE ARENA
+            <span
+              style={{
+                width: 36,
+                height: 1,
+                background: "linear-gradient(90deg, #d8a856, transparent)",
+              }}
+            />
           </div>
 
-          <h2 className="font-cinzel text-3xl sm:text-5xl font-bold tracking-wide text-[#ffe6ad] uppercase leading-tight drop-shadow-md mb-3">
+          <h2
+            style={{
+              fontFamily: "'Cinzel', serif",
+              fontWeight: 700,
+              fontSize: "clamp(26px, 4.2vw, 48px)",
+              lineHeight: 1.15,
+              color: "#efe6d8",
+              textTransform: "uppercase",
+              letterSpacing: "0.08em",
+              margin: "0 0 14px",
+            }}
+          >
             OFFICIAL PARTNERS &amp; SPONSORS
           </h2>
 
-          <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-[#d8a856] to-transparent mx-auto mb-4" />
-
-          <p className="font-garamond italic text-base sm:text-xl text-[#cfc2ad] max-w-2xl mx-auto">
-            Institusi, korporasi keamanan siber, dan komunitas strategis yang bersekutu memperkuat ekosistem talenta pertahanan digital.
+          <p
+            style={{
+              fontFamily: "'EB Garamond', serif",
+              fontStyle: "italic",
+              fontSize: "clamp(16px, 1.3vw, 20px)",
+              color: "#a89880",
+              maxWidth: 680,
+              margin: 0,
+              lineHeight: 1.6,
+              textAlign: "center",
+            }}
+          >
+            Institusi, korporasi teknologi, dan mitra strategis penopang ekosistem kompetisi keamanan siber TDCTF.
           </p>
-        </div>
+        </motion.div>
 
-        {/* PRIMARY HOST / INSTITUTION CARD (SMKN 8 JAKARTA) */}
+        {/* ——— LEAD CARD: HOST & ORGANISER (SMKN 8 JAKARTA) ——— */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative max-w-3xl mx-auto mb-16"
+          transition={{ duration: 0.6 }}
+          className="w-full flex justify-center"
+          style={{ marginBottom: "clamp(32px, 4.5vw, 52px)" }}
         >
-          <div className="relative p-6 sm:p-8 rounded-2xl bg-[#0f0a06]/95 border border-[#d8a856]/40 shadow-[0_15px_35px_rgba(0,0,0,0.8)] flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-            {/* Inner Border Frame */}
-            <div className="absolute inset-[3px] rounded-[13px] border border-[#d8a856]/20 pointer-events-none" />
+          <div
+            className="group relative"
+            style={{
+              width: "min(100%, 640px)",
+              padding: "clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px)",
+              borderRadius: "20px",
+              background:
+                "linear-gradient(180deg, rgba(20, 14, 8, 0.94) 0%, rgba(10, 7, 4, 0.98) 100%)",
+              border: "1px solid rgba(216, 168, 86, 0.35)",
+              boxShadow:
+                "0 18px 45px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(216, 168, 86, 0.25)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              gap: 16,
+              transition: "transform 0.25s ease, border-color 0.25s ease",
+            }}
+          >
+            {/* Tag Badge */}
+            <span
+              style={{
+                fontFamily: "'Cinzel', serif",
+                fontSize: "12px",
+                letterSpacing: "0.26em",
+                textTransform: "uppercase",
+                color: "#ffd282",
+                border: "1px solid rgba(216, 168, 86, 0.4)",
+                borderRadius: "8px",
+                padding: "4px 14px",
+                background: "rgba(216, 168, 86, 0.12)",
+                boxShadow: "0 2px 10px rgba(0,0,0,0.4)",
+              }}
+            >
+              HOST &amp; ORGANISER
+            </span>
 
-            {/* SMKN 8 Emblem */}
-            <div className="relative flex-shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-black/80 border-2 border-[#d8a856]/60 p-2 shadow-[0_0_25px_rgba(216,168,86,0.3)] flex items-center justify-center">
+            {/* Emblem SMKN 8 Jakarta */}
+            <div
+              className="relative flex items-center justify-center my-2"
+              style={{
+                width: 104,
+                height: 104,
+                borderRadius: "50%",
+                background: "rgba(6, 4, 2, 0.85)",
+                border: "1px solid rgba(216, 168, 86, 0.4)",
+                padding: 12,
+                boxShadow: "0 0 28px rgba(216, 168, 86, 0.25)",
+              }}
+            >
               <Image
                 src="/assets/smkn8logo.png"
-                alt="SMKN 8 Jakarta Logo"
+                alt="SMKN 8 Jakarta"
                 width={80}
                 height={80}
+                priority
                 className="object-contain"
+                style={{
+                  filter: "drop-shadow(0 0 14px rgba(216, 168, 86, 0.4))",
+                }}
               />
             </div>
 
-            {/* Info */}
-            <div className="flex-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#d8a856]/15 border border-[#d8a856]/30 mb-2">
-                <Sparkles className="w-3 h-3 text-[#ffd282]" />
-                <span className="font-cinzel text-[9.5px] font-bold tracking-widest text-[#ffd282] uppercase">
-                  HOST &amp; ORGANISER
-                </span>
-              </div>
-              <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-[#ffe6ad] uppercase mb-1">
-                VOCATIONAL HIGH SCHOOL 8, JAKARTA
-              </h3>
-              <p className="text-xs sm:text-sm text-[#cfc2ad]/80 font-garamond leading-relaxed">
-                SMK Negeri 8 Jakarta — Pelopor pendidikan vokasi terkemuka di Jakarta Selatan yang menaungi penyelenggaraan TDCTF.
-              </p>
-            </div>
+            {/* Title & Description */}
+            <h3
+              style={{
+                fontFamily: "'Cinzel', serif",
+                fontSize: "clamp(20px, 2.4vw, 26px)",
+                fontWeight: 700,
+                color: "#ffe6ad",
+                letterSpacing: "0.06em",
+                margin: 0,
+                textTransform: "uppercase",
+              }}
+            >
+              SMK NEGERI 8 JAKARTA
+            </h3>
+
+            <p
+              style={{
+                fontFamily: "'EB Garamond', serif",
+                fontSize: "clamp(15px, 1.1vw, 17px)",
+                color: "#a89880",
+                margin: 0,
+                maxWidth: 480,
+                lineHeight: 1.5,
+              }}
+            >
+              Vocational High School 8, Jakarta — Lembaga pendidikan vokasi terkemuka di Jakarta Selatan, penyelenggara resmi TDCTF 2026.
+            </p>
           </div>
         </motion.div>
 
-        {/* DYNAMIC SPONSORS OR ELEGANT EMPTY STATE */}
-        {sponsors.length === 0 ? (
-          /* ========================================================= */
-          /* EMPTY STATE (Allies of the Arena is currently open)       */
-          /* ========================================================= */
+        {/* ——— FEATURED SPONSORS FROM SUPABASE (Jika ada di CMS) ——— */}
+        {featuredSponsors.length > 0 && (
+          <div
+            className="w-full flex flex-wrap items-stretch justify-center"
+            style={{
+              gap: "clamp(16px, 2.4vw, 28px)",
+              marginBottom: "clamp(36px, 4.5vw, 56px)",
+              paddingBottom: "clamp(28px, 3.5vw, 44px)",
+              borderBottom: "1px solid rgba(216, 168, 86, 0.14)",
+            }}
+          >
+            {featuredSponsors.map((sponsor, idx) => (
+              <motion.a
+                key={sponsor.id || `feat-${idx}`}
+                href={sponsor.url || "#"}
+                target={sponsor.url ? "_blank" : undefined}
+                rel="noreferrer noopener"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                style={{
+                  flex: "1 1 280px",
+                  maxWidth: "480px",
+                  padding: "clamp(20px, 3vw, 28px)",
+                  borderRadius: "16px",
+                  background:
+                    "linear-gradient(180deg, rgba(20, 14, 8, 0.85) 0%, rgba(10, 7, 4, 0.92) 100%)",
+                  border: "1px solid rgba(216, 168, 86, 0.25)",
+                  boxShadow: "0 12px 30px rgba(0, 0, 0, 0.6)",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 16,
+                  textDecoration: "none",
+                  transition:
+                    "transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
+                }}
+                className="hover:-translate-y-1 hover:border-[#d8a856]/60"
+              >
+                <span
+                  style={{
+                    fontFamily: "'Cinzel', serif",
+                    fontSize: "11px",
+                    letterSpacing: "0.22em",
+                    textTransform: "uppercase",
+                    color: "#d8a856",
+                    border: "1px solid rgba(216, 168, 86, 0.3)",
+                    borderRadius: "6px",
+                    padding: "3px 10px",
+                    background: "rgba(10, 7, 3, 0.4)",
+                  }}
+                >
+                  {sponsor.tier || "OFFICIAL ALLY"}
+                </span>
+
+                <div
+                  style={{
+                    width: "100%",
+                    height: 80,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "8px 16px",
+                    borderRadius: "12px",
+                    background: "rgba(255, 255, 255, 0.03)",
+                    border: "1px solid rgba(216, 168, 86, 0.15)",
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={sponsor.logo}
+                    alt={sponsor.name}
+                    style={{
+                      maxHeight: "100%",
+                      maxWidth: "100%",
+                      objectFit: "contain",
+                    }}
+                  />
+                </div>
+
+                <span
+                  style={{
+                    fontFamily: "'Cinzel', serif",
+                    fontSize: "15px",
+                    color: "#efe6d8",
+                    fontWeight: 600,
+                    letterSpacing: "0.06em",
+                  }}
+                >
+                  {sponsor.name}
+                </span>
+              </motion.a>
+            ))}
+          </div>
+        )}
+
+        {/* ——— MARQUEE ROLLING (Jika ada sponsor di Supabase) ——— */}
+        {activePartners.length > 0 ? (
+          <div
+            className="tdctf-marquee-viewport"
+            style={{
+              ["--marquee-duration" as any]: `${Math.max(20, activePartners.length * 4)}s`,
+              marginBottom: "clamp(36px, 5vw, 56px)",
+            }}
+          >
+            {/* TRACK 1: Forward */}
+            <div className="tdctf-marquee-track">
+              {[...track1, ...track1, ...track1, ...track1].map((partner, idx) => (
+                <a
+                  key={`t1-${partner.name}-${idx}`}
+                  href={partner.url || "#"}
+                  target={partner.url ? "_blank" : undefined}
+                  rel="noreferrer noopener"
+                  className="tdctf-logo-tile"
+                  aria-label={partner.name}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    className="tdctf-logo-img"
+                    loading="lazy"
+                  />
+                </a>
+              ))}
+            </div>
+
+            {/* TRACK 2: Reverse */}
+            <div className="tdctf-marquee-track" data-dir="reverse">
+              {[...track2, ...track2, ...track2, ...track2].map((partner, idx) => (
+                <a
+                  key={`t2-${partner.name}-${idx}`}
+                  href={partner.url || "#"}
+                  target={partner.url ? "_blank" : undefined}
+                  rel="noreferrer noopener"
+                  className="tdctf-logo-tile"
+                  aria-label={partner.name}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    className="tdctf-logo-img"
+                    loading="lazy"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          /* ——— EMPTY STATE (Jika Supabase belum diisi sponsor, tampil rapi & elegan) ——— */
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative max-w-4xl mx-auto"
+            style={{
+              width: "min(100%, 720px)",
+              padding: "clamp(24px, 3.5vw, 36px) clamp(20px, 4vw, 40px)",
+              borderRadius: "16px",
+              background: "rgba(20, 14, 8, 0.65)",
+              border: "1px dashed rgba(216, 168, 86, 0.3)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              gap: 12,
+              marginBottom: "clamp(36px, 5vw, 56px)",
+            }}
           >
-            <div className="relative p-10 sm:p-14 rounded-3xl bg-gradient-to-b from-[#140e08]/90 via-[#0a0704]/95 to-[#060402] border border-[#d8a856]/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] text-center flex flex-col items-center">
-              {/* Corner Jewels */}
-              <div className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-[#ffd282] rounded-sm rotate-45 border border-[#d8a856]" />
-              <div className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-[#ffd282] rounded-sm rotate-45 border border-[#d8a856]" />
-              <div className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-[#ffd282] rounded-sm rotate-45 border border-[#d8a856]" />
-              <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-[#ffd282] rounded-sm rotate-45 border border-[#d8a856]" />
-
-              {/* Seal Icon */}
-              <div className="w-16 h-16 rounded-full bg-[#d8a856]/10 border border-[#d8a856]/40 flex items-center justify-center text-[#ffd282] mb-6 shadow-[0_0_25px_rgba(216,168,86,0.25)]">
-                <Shield className="w-8 h-8" />
-              </div>
-
-              {/* Title */}
-              <h3 className="font-cinzel text-xl sm:text-2xl font-bold tracking-wider text-[#ffe6ad] uppercase mb-3">
-                THE ROSTER OF ALLIANCE IS OPEN
-              </h3>
-
-              {/* Description */}
-              <p className="font-garamond italic text-base sm:text-lg text-[#cfc2ad] max-w-xl mb-6 leading-relaxed">
-                Gerbang kemitraan dan sponsorship resmi TDCTF 2026 terbuka bagi korporasi teknologi, firma keamanan informasi, institusi pendidikan, dan media partner. Logo dan nama mitra yang didaftarkan melalui CMS akan ditampilkan secara terhormat di sini.
-              </p>
-
-              {/* CTA Action */}
-              <div className="flex flex-wrap items-center justify-center gap-4">
-                <a
-                  href="mailto:contact@alfarisiazmir.my.id?subject=TDCTF%202026%20Sponsorship%20Proposal"
-                  className="inline-flex items-center gap-2 font-cinzel text-xs font-bold tracking-wider text-black bg-gradient-to-r from-[#ffd282] to-[#d8a856] px-6 py-3 rounded-full hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(216,168,86,0.4)]"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>PROPOSE AN ALLIANCE / SPONSOR</span>
-                </a>
-
-                <Link
-                  href="/admin/sponsors"
-                  className="font-cinzel text-[11px] tracking-wider text-[#d8a856] hover:text-[#ffd282] px-4 py-2.5 rounded-full border border-[#d8a856]/30 bg-black/40 hover:bg-[#d8a856]/10 transition-colors"
-                >
-                  OPEN SPONSOR CMS
-                </Link>
-              </div>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: "50%",
+                background: "rgba(216, 168, 86, 0.12)",
+                border: "1px solid rgba(216, 168, 86, 0.35)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#ffd282",
+              }}
+            >
+              <Handshake className="w-5 h-5" />
             </div>
+            <h4
+              style={{
+                fontFamily: "'Cinzel', serif",
+                fontSize: "18px",
+                fontWeight: 600,
+                color: "#ffe6ad",
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                margin: 0,
+              }}
+            >
+              THE ROSTER OF ALLIANCE IS OPEN
+            </h4>
+            <p
+              style={{
+                fontFamily: "'EB Garamond', serif",
+                fontSize: "15px",
+                color: "#a89880",
+                margin: 0,
+                maxWidth: 520,
+                lineHeight: 1.6,
+              }}
+            >
+              Slot kemitraan dan sponsorship resmi TDCTF 2026 terbuka untuk institusi, industri pertahanan siber, dan korporasi teknologi. Mitra yang ditambahkan melalui CMS admin akan otomatis tampil terhormat di sini.
+            </p>
           </motion.div>
-        ) : (
-          /* ========================================================= */
-          /* POPULATED SPONSORS (Grouped by Tier)                      */
-          /* ========================================================= */
-          <div className="space-y-12">
-            {tierOrder.map((tierName) => {
-              const list = groupedSponsors[tierName]
-              if (!list || list.length === 0) return null
-
-              return (
-                <div key={tierName} className="flex flex-col items-center">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#d8a856]/60" />
-                    <span className="font-cinzel text-xs font-bold tracking-[0.25em] text-[#d8a856] uppercase">
-                      {tierName}
-                    </span>
-                    <div className="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#d8a856]/60" />
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 max-w-5xl">
-                    {list.map((sp) => (
-                      <div
-                        key={sp.id}
-                        className="group relative p-4 sm:p-6 rounded-2xl bg-[#0f0a06]/90 border border-[#d8a856]/25 hover:border-[#d8a856]/70 transition-all duration-300 hover:scale-105 shadow-[0_10px_25px_rgba(0,0,0,0.6)] flex flex-col items-center justify-center min-w-[160px] sm:min-w-[200px]"
-                      >
-                        <div className="relative w-32 h-16 sm:w-40 sm:h-20 flex items-center justify-center">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={sp.logo_url}
-                            alt={sp.name}
-                            className="max-h-full max-w-full object-contain filter drop-shadow group-hover:brightness-110 transition-all"
-                          />
-                        </div>
-
-                        <span className="font-cinzel text-xs font-semibold text-[#ffe6ad] mt-2 group-hover:text-white transition-colors">
-                          {sp.name}
-                        </span>
-
-                        {sp.website_url && (
-                          <a
-                            href={sp.website_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[10px] text-[#d8a856] hover:text-[#ffd282] mt-1"
-                          >
-                            <span>VISIT</span>
-                            <ExternalLink className="w-2.5 h-2.5" />
-                          </a>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
         )}
+
+        {/* ——— CTA BLOCK: CENTERED & NEAT ——— */}
+        <div
+          style={{
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            paddingTop: "clamp(28px, 3.5vw, 42px)",
+            borderTop: "1px solid rgba(216, 168, 86, 0.18)",
+            gap: 10,
+          }}
+        >
+          <p
+            style={{
+              fontFamily: "'Cinzel', serif",
+              letterSpacing: "0.28em",
+              textTransform: "uppercase",
+              fontSize: "clamp(17px, 1.8vw, 22px)",
+              color: "#ffd282",
+              margin: 0,
+              textAlign: "center",
+            }}
+          >
+            LOOKING FOR SPONSORS
+          </p>
+
+          <p
+            style={{
+              fontFamily: "'EB Garamond', serif",
+              fontSize: "clamp(15px, 1.2vw, 18px)",
+              color: "#a89880",
+              margin: 0,
+              textAlign: "center",
+            }}
+          >
+            Support the arena. Fuel the next generation of cyber defenders.
+          </p>
+
+          <a
+            href="mailto:contact@smkn8jakarta.sch.id?subject=TDCTF%20Partnership%20Inquiry"
+            style={{
+              marginTop: 10,
+              padding: "13px 30px",
+              fontFamily: "'Cinzel', serif",
+              fontSize: "14px",
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              color: "#1a1206",
+              background: "linear-gradient(180deg, #e7c078, #c99a54)",
+              borderRadius: "8px",
+              textDecoration: "none",
+              fontWeight: 700,
+              boxShadow: "0 6px 20px rgba(201, 154, 84, 0.25)",
+              display: "inline-block",
+              transition: "transform 0.2s ease, box-shadow 0.2s ease",
+            }}
+            className="hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(201,154,84,0.4)]"
+          >
+            PARTNER WITH TDCTF
+          </a>
+        </div>
       </div>
+
+      {/* ——— MARQUEE & TILE STYLES ——— */}
+      <style jsx>{`
+        /* Marquee Viewport */
+        .tdctf-marquee-viewport {
+          overflow: hidden;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          row-gap: clamp(14px, 2vw, 22px);
+          -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+        }
+        .tdctf-marquee-track {
+          display: flex;
+          align-items: center;
+          width: max-content;
+          gap: clamp(18px, 3vw, 42px);
+          animation: tdctfMarqueeScroll var(--marquee-duration, 28s) linear infinite;
+        }
+        .tdctf-marquee-track[data-dir="reverse"] {
+          animation-direction: reverse;
+        }
+        .tdctf-marquee-viewport:hover .tdctf-marquee-track {
+          animation-play-state: paused;
+        }
+        @keyframes tdctfMarqueeScroll {
+          0% {
+            transform: translate(0);
+          }
+          100% {
+            transform: translate(-50%);
+          }
+        }
+
+        /* Logo Tiles */
+        .tdctf-logo-tile {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          width: clamp(84px, 7.5vw, 108px);
+          height: clamp(84px, 7.5vw, 108px);
+          padding: 12px;
+          border-radius: 18px;
+          background: rgba(239, 230, 216, 0.04);
+          border: 1px solid rgba(216, 168, 86, 0.16);
+          transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+        .tdctf-logo-tile:hover {
+          transform: translateY(-3px);
+          border-color: rgba(216, 168, 86, 0.45);
+          background: rgba(239, 230, 216, 0.08);
+        }
+        .tdctf-logo-img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          border-radius: 8px;
+        }
+      `}</style>
     </section>
   )
 }

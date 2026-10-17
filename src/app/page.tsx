@@ -49,7 +49,7 @@ export default function Home() {
           {/* Top gradient fade from stage background */}
           <div
             className="pointer-events-none absolute top-0 left-0 right-0 z-[1]"
-            style={{ height: "clamp(160px,28vh,360px)", background: "linear-gradient(180deg,#060402,transparent)" }}
+            style={{ height: "clamp(100px,16vh,200px)", background: "linear-gradient(180deg,rgba(6,4,2,0.65),transparent)" }}
           />
           <div className="relative z-[2]">
             <PinakaAbout />
@@ -69,16 +69,16 @@ export default function Home() {
               alt="Battlefield Citadel"
               className="w-full h-full object-cover object-center"
               style={{
-                opacity: 0.9,
-                filter: "brightness(1.05) contrast(1.15) saturate(1.1)",
+                opacity: 0.95,
+                filter: "brightness(1.08) contrast(1.12) saturate(1.12)",
               }}
             />
-            {/* Scrim matching pinakactf radial scrim */}
+            {/* Scrim matching pinakactf exact radial scrim (css.css line 910) */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(ellipse at 30% 50%, rgba(6,4,2,0.28), rgba(6,4,2,0.45) 55%, rgba(6,4,2,0.85))",
+                  "radial-gradient(ellipse at 30% 50%, rgba(6,4,2,0.28), rgba(6,4,2,0.44) 55%, rgba(6,4,2,0.68))",
               }}
             />
           </div>

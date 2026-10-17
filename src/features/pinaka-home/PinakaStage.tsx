@@ -47,6 +47,17 @@ export default function PinakaStage() {
     if (!wrapper || !hero || !ram || !sceneBox || !copy || !duel) return
 
     let ticking = false
+    let wrapperTop = 0
+    let vh = 0
+    let maxScroll = 0
+
+    const measure = () => {
+      wrapperTop = wrapper.offsetTop || 0
+      vh = window.innerHeight
+      // Pinned duration matches pinakactf.com (3.6 * innerHeight)
+      maxScroll = Math.max(1, vh * 3.6)
+    }
+    measure()
 
     const progressBetween = (val: number, start: number, end: number) => {
       if (val <= start) return 0
@@ -60,11 +71,8 @@ export default function PinakaStage() {
 
     const update = () => {
       ticking = false
-      const rect = wrapper.getBoundingClientRect()
-      const vh = window.innerHeight
-      // Pinned duration matches pinakactf.com (3.6 * innerHeight)
-      const maxScroll = vh * 3.6
-      const scrolled = -rect.top
+      // Zero reflow: use window.scrollY directly without calling getBoundingClientRect()
+      const scrolled = window.scrollY - wrapperTop
       const p = Math.max(0, Math.min(1, scrolled / maxScroll))
 
       // 1. CUE ("DESCEND"): pinakactf [0.3, 1.2] in 10 units -> [0.03, 0.12]
@@ -78,7 +86,6 @@ export default function PinakaStage() {
       }
 
       // 2. RAM ARCHER: pinakactf ramOut [0.8, 3.4] -> [0.08, 0.34], ramFade [2.2, 3.4] -> [0.22, 0.34]
-      // xPercent moves 0% -> 130% to the right with power2.in, fades out
       const tRamMove = progressBetween(p, 0.08, 0.34)
       const tRamFade = progressBetween(p, 0.22, 0.34)
       const ramXPercent = easeQuadIn(tRamMove) * 130
@@ -88,7 +95,6 @@ export default function PinakaStage() {
       ram.style.visibility = ramOpacity <= 0 ? "hidden" : "visible"
 
       // 3. BRAND (Emblem + CTA Buttons): pinakactf brand [1.2, 3.6] -> [0.12, 0.36]
-      // y moves 0 -> -vh * 0.35 with power1.in, autoAlpha: 1 -> 0
       if (brand) {
         const tBrand = progressBetween(p, 0.12, 0.36)
         const brandY = -easeQuadIn(tBrand) * (vh * 0.35)
@@ -103,9 +109,6 @@ export default function PinakaStage() {
       hero.style.pointerEvents = p > 0.36 ? "none" : "auto"
 
       // 4. DUEL: pinakactf duel [3.4, 7.4] -> [0.34, 0.74], duelFadeIn [3.4, 5.4] -> [0.34, 0.54], duelOut [8.8, 10.0] -> [0.88, 1.0]
-      // yPercent: 100% -> 0% (rises from bottom), scale: 1.08 -> 1.0 with power2.out
-      // duel stays FULLY VISIBLE at 100% opacity between p=0.54 and p=0.88!
-      // duelOut dims gently to 0.75 (does NOT vanish!)
       const tDuelRise = progressBetween(p, 0.34, 0.74)
       const tDuelFadeIn = progressBetween(p, 0.34, 0.54)
       const tDuelOut = progressBetween(p, 0.88, 1.0)
@@ -133,8 +136,8 @@ export default function PinakaStage() {
       }
 
       // 5. COPY ("TEN HEADS · ONE ARROW"): pinakactf copy [6.8, 8.6] -> [0.68, 0.86], copyOut [9.2, 10.0] -> [0.92, 1.0]
-      const isMobile = window.innerWidth < vh
-      const startY = isMobile ? 24 : 40
+      const isMobile = window.innerWidth < 768
+      const startY = isMobile ? 18 : 36
       const tCopyIn = progressBetween(p, 0.68, 0.86)
       const tCopyOut = progressBetween(p, 0.92, 1.0)
 
@@ -149,24 +152,24 @@ export default function PinakaStage() {
         copyY = (1 - easeQuadOut(tCopyIn)) * startY
       } else {
         copyOpacity = Math.max(0, 1 - easeQuadIn(tCopyOut))
-        copyY = -easeQuadIn(tCopyOut) * 24
+        copyY = -easeQuadIn(tCopyOut) * 20
       }
 
       copy.style.opacity = String(copyOpacity)
       copy.style.transform = `translate(-50%, ${copyY}px)`
       copy.style.visibility = copyOpacity <= 0 ? "hidden" : "visible"
 
-      // 6. SCRIM: pinakactf scrimIn [3.4, 6.0] -> 0.10 to 0.40, scrimOut [8.8, 10.0] -> 0.40 to 0.90
+      // 6. SCRIM: luminous transition matching pinakactf
       if (scrim) {
-        let scrimOp = 0.10
+        let scrimOp = 0.05
         if (p >= 0.34 && p <= 0.60) {
           const tScrimIn = progressBetween(p, 0.34, 0.60)
-          scrimOp = 0.10 + tScrimIn * 0.30
+          scrimOp = 0.05 + tScrimIn * 0.23
         } else if (p > 0.60 && p < 0.88) {
-          scrimOp = 0.40
+          scrimOp = 0.28
         } else if (p >= 0.88) {
           const tScrimOut = progressBetween(p, 0.88, 1.0)
-          scrimOp = 0.40 + tScrimOut * 0.50
+          scrimOp = 0.28 + tScrimOut * 0.42
         }
         scrim.style.opacity = String(scrimOp)
       }
@@ -179,12 +182,17 @@ export default function PinakaStage() {
       }
     }
 
+    const handleResize = () => {
+      measure()
+      requestTick()
+    }
+
     window.addEventListener("scroll", requestTick, { passive: true })
-    window.addEventListener("resize", requestTick, { passive: true })
+    window.addEventListener("resize", handleResize, { passive: true })
     update()
     return () => {
       window.removeEventListener("scroll", requestTick)
-      window.removeEventListener("resize", requestTick)
+      window.removeEventListener("resize", handleResize)
     }
   }, [])
 
@@ -207,7 +215,7 @@ export default function PinakaStage() {
             overflow: "hidden",
           }}
         >
-          {/* ——— FIXED BACKGROUND ——— */}
+          {/* ——— FIXED BACKGROUND (Ultra-sharp 2560px from pinakactf) ——— */}
           <div
             style={{
               position: "absolute",
@@ -217,13 +225,17 @@ export default function PinakaStage() {
               pointerEvents: "none",
             }}
           >
-            <Image
-              src="/assets/baclgroundchen.png"
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/site-bg-2560-CwZLhr4a.webp"
               alt="TDCTF Realm"
-              fill
-              priority
-              quality={95}
-              style={{ objectFit: "cover", objectPosition: "62% 70%" }}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "62% 70%",
+                display: "block",
+              }}
             />
             {/* subtle luminosity scrim */}
             <div
@@ -233,7 +245,7 @@ export default function PinakaStage() {
                 inset: 0,
                 background:
                   "linear-gradient(180deg,#060402e0,#060402cc 60%,#060402e6)",
-                opacity: 0.1,
+                opacity: 0.08,
                 willChange: "opacity",
               }}
             />
@@ -252,37 +264,26 @@ export default function PinakaStage() {
               willChange: "transform, opacity",
             }}
           >
-            {/* SCENE BOX: duel illustration spans 100% full screen width */}
+            {/* SCENE BOX: duel illustration spans 100% width, height=48.2vw with object-fit: contain (exact pinakactf) */}
             <div
               ref={sceneBoxRef}
+              className="tdctf-duel-scenebox"
               style={{
-                position: "absolute",
-                left: 0,
-                right: 0,
-                bottom: 0,
-                width: "100%",
-                height: "100%",
-                transformOrigin: "50% 100%",
                 transform: "scale(1.08)",
-                willChange: "transform",
-                display: "flex",
-                alignItems: "flex-end",
-                justifyContent: "center",
-                pointerEvents: "none",
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/intro-duel-1200-DheBpw2R.webp"
+                src="/assets/intro-duel-2400-D_vHSDF8.webp"
+                srcSet="/assets/intro-duel-1200-DheBpw2R.webp 1200w, /assets/intro-duel-2400-D_vHSDF8.webp 2400w"
+                sizes="100vw"
                 alt="Rama draws the Pinaka bow against Ravana"
                 style={{
                   width: "100%",
-                  minWidth: "100vw",
-                  height: "clamp(420px, 49vw, 92vh)",
-                  objectFit: "cover",
+                  height: "100%",
+                  objectFit: "contain",
                   objectPosition: "50% 100%",
                   display: "block",
-                  filter: "drop-shadow(0 0 50px rgba(255,100,40,0.4)) brightness(1.05)",
                   WebkitMaskImage:
                     "linear-gradient(180deg,#000 0%,#000 94%,transparent 100%)",
                   maskImage:
@@ -294,17 +295,7 @@ export default function PinakaStage() {
             {/* COPY: text reveals mid-scroll */}
             <div
               ref={copyRef}
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: "max(124px, 14svh)",
-                zIndex: 3,
-                width: "min(30vw, 460px)",
-                textAlign: "center",
-                visibility: "hidden",
-                opacity: 0,
-                transform: "translate(-50%, 30px)",
-              }}
+              className="tdctf-duel-copy"
             >
               {/* backdrop */}
               <div
@@ -391,22 +382,16 @@ export default function PinakaStage() {
                 }}
               />
 
-              {/* Vignette overlays */}
+              {/* Subtle top ambient vignette for navbar legibility */}
               <div
                 style={{
                   position: "absolute",
-                  inset: 0,
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: "180px",
                   background:
-                    "linear-gradient(180deg, rgba(6,4,2,0.5) 0%, transparent 30%, transparent 60%, rgba(6,4,2,0.88) 100%)",
-                  pointerEvents: "none",
-                }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "radial-gradient(ellipse at center, transparent 28%, rgba(6,4,2,0.45) 75%, #060402 100%)",
+                    "linear-gradient(180deg, rgba(6,4,2,0.4) 0%, transparent 100%)",
                   pointerEvents: "none",
                 }}
               />
@@ -577,23 +562,15 @@ export default function PinakaStage() {
                 </div>
               </div>
 
-              {/* RAM ARCHER (._ram_1uai7_45) */}
+              {/* RAM ARCHER (._ram_1uai7_45) using high-res 1069px asset */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 ref={ramRef}
-                src="/assets/intro-ram-640-_D78Fetc.webp"
+                src="/assets/intro-ram-1069-C5MATOfV.webp"
+                srcSet="/assets/intro-ram-640-_D78Fetc.webp 640w, /assets/intro-ram-1069-C5MATOfV.webp 1069w"
+                sizes="(max-width: 900px) 48vw, 25vw"
                 alt="Archer"
-                style={{
-                  position: "absolute",
-                  right: "-1.5vw",
-                  bottom: "-1.5vh",
-                  width: "clamp(200px,25vw,460px)",
-                  height: "auto",
-                  zIndex: 2,
-                  willChange: "transform, opacity",
-                  filter: "drop-shadow(0 0 28px rgba(255,150,60,0.2))",
-                  pointerEvents: "none",
-                }}
+                className="tdctf-ram-archer"
               />
 
               {/* SCROLL CUE (._cueWrap + ._scrollCue) */}
@@ -648,6 +625,77 @@ export default function PinakaStage() {
           </div>
         </div>
       </div>
+
+      <style jsx global>{`
+        /* Responsive Duel Scene Box */
+        .tdctf-duel-scenebox {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100%;
+          height: 48.2vw;
+          transform-origin: 50% 100%;
+          will-change: transform;
+          pointer-events: none;
+        }
+        @media (max-width: 768px) {
+          .tdctf-duel-scenebox {
+            height: 48.2vw;
+            bottom: clamp(10px, 3vh, 32px);
+          }
+        }
+
+        /* Responsive Duel Copy */
+        .tdctf-duel-copy {
+          position: absolute;
+          left: 50%;
+          z-index: 3;
+          text-align: center;
+          visibility: hidden;
+          opacity: 0;
+          transform: translate(-50%, 30px);
+          top: clamp(84px, 12vh, 140px);
+          width: min(90vw, 480px);
+        }
+        @media (min-width: 900px) {
+          .tdctf-duel-copy {
+            top: max(124px, 14svh);
+            width: min(32vw, 460px);
+          }
+        }
+
+        /* Responsive Hero Ram Archer */
+        .tdctf-ram-archer {
+          position: absolute;
+          right: -1.5vw;
+          bottom: -1.5vh;
+          width: clamp(200px, 25vw, 460px);
+          height: auto;
+          z-index: 2;
+          will-change: transform, opacity;
+          filter: drop-shadow(0 0 28px rgba(255, 150, 60, 0.2));
+          pointer-events: none;
+        }
+        @media (max-width: 900px) {
+          .tdctf-ram-archer {
+            width: 48vw !important;
+            right: -3vw !important;
+            bottom: -1vh !important;
+          }
+        }
+
+        @keyframes tdctfDriftDown {
+          0%, 100% {
+            transform: translateY(0);
+            opacity: 0.85;
+          }
+          50% {
+            transform: translateY(8px);
+            opacity: 1;
+          }
+        }
+      `}</style>
     </>
   )
 }
