@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Shield, Sparkles, Mail, ExternalLink, Handshake } from "lucide-react"
+import { Shield, Mail, ExternalLink, Handshake } from "lucide-react"
 import {
   SponsorService,
   type Sponsor,
