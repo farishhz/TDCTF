@@ -6,9 +6,11 @@ import Image from "next/image"
 import { motion } from "framer-motion"
 import { ChevronDown, Sparkles } from "lucide-react"
 import { useAuth } from "@/shared/contexts/AuthContext"
+import { useArenaTransition } from "@/shared/components/ArenaTransition"
 
 export default function PinakaHero() {
   const { user } = useAuth()
+  const { enterArena } = useArenaTransition()
 
   return (
     <section
@@ -107,9 +109,15 @@ export default function PinakaHero() {
         >
           {user ? (
             /* Logged in: Big ENTER ARENA Button */
-            <Link
+            <a
               href="/challenges"
-              className="group transition-all duration-300 hover:scale-105 active:scale-95 inline-block"
+              onClick={(e) => {
+                e.preventDefault()
+                enterArena("/challenges")
+              }}
+              role="button"
+              tabIndex={0}
+              className="group transition-all duration-300 hover:scale-105 active:scale-95 inline-block cursor-pointer"
             >
               <Image
                 src="/assets/enterarenaCTA.webp"
@@ -119,7 +127,7 @@ export default function PinakaHero() {
                 priority
                 className="h-14 sm:h-16 md:h-18 w-auto object-contain drop-shadow-[0_0_25px_rgba(216,168,86,0.7)] group-hover:drop-shadow-[0_0_40px_rgba(216,168,86,1)] transition-all"
               />
-            </Link>
+            </a>
           ) : (
             /* Guest: Big REGISTER NOW & LOGIN Buttons */
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">

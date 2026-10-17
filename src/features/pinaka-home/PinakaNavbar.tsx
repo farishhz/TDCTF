@@ -7,9 +7,11 @@ import { Menu, X, Shield, Terminal, Trophy } from "lucide-react"
 import { useAuth } from "@/shared/contexts/AuthContext"
 import DevConfig from "@/widgets/dev-config"
 import { playHeadshotSound } from "@/shared/lib/sound"
+import { useArenaTransition } from "@/shared/components/ArenaTransition"
 
 export default function PinakaNavbar() {
   const { user } = useAuth()
+  const { enterArena } = useArenaTransition()
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeHash, setActiveHash] = useState("#home")
@@ -159,10 +161,15 @@ export default function PinakaNavbar() {
             {/* Dynamic CTA: Enter Arena if logged in, Login if guest - Enlarged & Clarified */}
             <div className="flex-shrink-0">
               {user ? (
-                <Link
+                <a
                   href="/challenges"
-                  onClick={() => playHeadshotSound()}
-                  className="group relative inline-flex items-center transition-transform duration-200 hover:scale-105 active:scale-95"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    enterArena("/challenges")
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  className="group relative inline-flex items-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <Image
                     src="/assets/enterarenaCTA.webp"
@@ -172,7 +179,7 @@ export default function PinakaNavbar() {
                     priority
                     className="h-9 sm:h-10 md:h-11 lg:h-11.5 w-auto object-contain drop-shadow-[0_0_14px_rgba(216,168,86,0.55)] group-hover:drop-shadow-[0_0_24px_rgba(255,210,130,0.85)] filter brightness-105 group-hover:brightness-115 transition-all"
                   />
-                </Link>
+                </a>
               ) : (
                 <Link
                   href="/login"
@@ -244,17 +251,20 @@ export default function PinakaNavbar() {
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
                 <span>SCOREBOARD</span>
               </Link>
-              <Link
+              <a
                 href="/challenges"
-                onClick={() => {
-                  playHeadshotSound()
+                onClick={(e) => {
+                  e.preventDefault()
                   setMobileMenuOpen(false)
+                  enterArena("/challenges")
                 }}
-                className="flex items-center gap-1.5 text-[#ffd282] text-xs"
+                role="button"
+                tabIndex={0}
+                className="flex items-center gap-1.5 text-[#ffd282] text-xs cursor-pointer"
               >
                 <Terminal className="w-3.5 h-3.5 text-amber-400" />
                 <span>ARENA</span>
-              </Link>
+              </a>
             </div>
           </div>
         )}

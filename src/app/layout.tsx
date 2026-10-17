@@ -10,6 +10,7 @@ import Navbar from '@/_layouts/Navbar'
 import ScrollToggle from '@/_layouts/components/ScrollToggle'
 import AppUpdateNotifier from '@/shared/components/AppUpdateNotifier'
 import { AnnouncementEngineHost } from '@/features/announcements'
+import { ArenaTransitionProvider } from '@/shared/components/ArenaTransition'
 import { AuthProvider } from '@/shared/contexts/AuthContext'
 import { ThemeProvider } from '@/shared/contexts/ThemeContext'
 import { CategoriesProvider } from '@/shared/contexts/CategoriesContext'
@@ -180,12 +181,14 @@ export default async function RootLayout({
                 <AuthProvider>
                   <PresenceProvider>
                     <CategoriesProvider>
-                      <Navbar />
-                      <div className="pt-14">{children}</div>
-                      <Toaster position="top-right" reverseOrder={false} />
-                      <ScrollToggle />
-                      <AppUpdateNotifier />
-                      <AnnouncementEngineHost />
+                      <ArenaTransitionProvider>
+                        <Navbar />
+                        <div className="pt-14">{children}</div>
+                        <Toaster position="top-right" reverseOrder={false} />
+                        <ScrollToggle />
+                        <AppUpdateNotifier />
+                        <AnnouncementEngineHost />
+                      </ArenaTransitionProvider>
                     </CategoriesProvider>
                   </PresenceProvider>
                 </AuthProvider>

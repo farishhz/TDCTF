@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useAuth } from "@/shared/contexts/AuthContext"
 import { playHeadshotSound } from "@/shared/lib/sound"
+import { useArenaTransition } from "@/shared/components/ArenaTransition"
 
 /**
  * PinakaStage — exact 1:1 clone of pinakactf.com hero+duel stage.
@@ -22,6 +23,7 @@ import { playHeadshotSound } from "@/shared/lib/sound"
  */
 export default function PinakaStage() {
   const { user } = useAuth()
+  const { enterArena } = useArenaTransition()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const brandRef = useRef<HTMLDivElement>(null)
@@ -461,12 +463,18 @@ export default function PinakaStage() {
                   }}
                 >
                   {user ? (
-                    <Link
+                    <a
                       href="/challenges"
-                      onClick={() => playHeadshotSound()}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        enterArena("/challenges")
+                      }}
+                      role="button"
+                      tabIndex={0}
                       style={{
                         display: "block",
                         width: "clamp(190px,24vw,380px)",
+                        cursor: "pointer",
                         transition: "transform 0.2s ease, filter 0.2s ease",
                         filter: "drop-shadow(0 6px 18px rgba(0,0,0,0.5))",
                       }}
@@ -489,7 +497,7 @@ export default function PinakaStage() {
                         height={100}
                         style={{ width: "100%", height: "auto", display: "block" }}
                       />
-                    </Link>
+                    </a>
                   ) : (
                     <>
                       <Link
