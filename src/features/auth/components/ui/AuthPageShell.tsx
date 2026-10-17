@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import APP from '@/config'
 import { cn } from '@/shared/lib/utils'
 import { Shield, Zap, Trophy, Flag, ArrowLeft } from 'lucide-react'
+import { useArenaTransition } from '@/shared/components/ArenaTransition'
 
 interface AuthPageShellProps {
   children: React.ReactNode
@@ -21,6 +22,7 @@ const FEATURE_ITEMS = [
 ]
 
 export function AuthPageShell({ children, className, contentClassName }: AuthPageShellProps) {
+  const { transitionTo } = useArenaTransition()
   return (
     <div
       className={cn(
@@ -62,13 +64,19 @@ export function AuthPageShell({ children, className, contentClassName }: AuthPag
 
       {/* ─── Top Return Bar ─── */}
       <header className="relative z-20 flex items-center justify-between px-4 py-4 sm:px-8 max-w-7xl w-full mx-auto">
-        <Link
+        <a
           href="/"
-          className="group inline-flex items-center gap-2 rounded-full border border-[#d8a856]/40 bg-black/60 px-3.5 py-1.5 text-xs font-cinzel font-semibold tracking-widest text-[#d8a856] backdrop-blur-md transition-all duration-300 hover:border-[#ffd282] hover:bg-[#d8a856]/20 hover:text-white hover:scale-105 active:scale-95 shadow-[0_2px_12px_rgba(0,0,0,0.6)]"
+          onClick={(e) => {
+            e.preventDefault()
+            transitionTo('/')
+          }}
+          role="button"
+          tabIndex={0}
+          className="group inline-flex items-center gap-2 rounded-full border border-[#d8a856]/40 bg-black/60 px-3.5 py-1.5 text-xs font-cinzel font-semibold tracking-widest text-[#d8a856] backdrop-blur-md transition-all duration-300 hover:border-[#ffd282] hover:bg-[#d8a856]/20 hover:text-white hover:scale-105 active:scale-95 shadow-[0_2px_12px_rgba(0,0,0,0.6)] cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
           <span>RETURN TO CITADEL</span>
-        </Link>
+        </a>
 
         {/* Top Right: SMKN 8 Crest + TDCTF Brand Logo */}
         <div className="flex items-center gap-3">
@@ -88,9 +96,15 @@ export function AuthPageShell({ children, className, contentClassName }: AuthPag
           <div className="h-4 w-[1px] bg-gradient-to-b from-transparent via-[#d8a856]/50 to-transparent" />
 
           {/* TDCTF Logo */}
-          <Link
+          <a
             href="/"
-            className="group flex items-center transition-transform hover:scale-105 active:scale-95"
+            onClick={(e) => {
+              e.preventDefault()
+              transitionTo('/')
+            }}
+            role="button"
+            tabIndex={0}
+            className="group flex items-center transition-transform hover:scale-105 active:scale-95 cursor-pointer"
             title="TDCTF - Capture The Flag"
           >
             <img
@@ -98,7 +112,7 @@ export function AuthPageShell({ children, className, contentClassName }: AuthPag
               alt="TDCTF Logo"
               className="h-7 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] group-hover:drop-shadow-[0_0_18px_rgba(255,210,130,0.9)] transition-all select-none"
             />
-          </Link>
+          </a>
         </div>
       </header>
 

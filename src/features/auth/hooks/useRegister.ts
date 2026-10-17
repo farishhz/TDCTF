@@ -6,10 +6,12 @@ import { isValidUsername } from '../lib/auth-utils'
 import { CAPTCHA_ENABLED, CAPTCHA_SITE_KEY } from '@/_vars/const'
 import { supabase } from '@/lib/supabase/client'
 import { getSafeRedirectPath } from '@/lib/redirect-utils'
+import { useArenaTransition } from '@/shared/components/ArenaTransition'
 
 export function useRegister() {
   const router = useRouter()
   const { setUser } = useAuth()
+  const { transitionTo } = useArenaTransition()
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [turnstileKey, setTurnstileKey] = useState(0)
   const [signupDisabled, setSignupDisabled] = useState<boolean>(false)
@@ -105,12 +107,10 @@ export function useRegister() {
         setUser(user)
         const params = new URLSearchParams(window.location.search)
         const redirectTo = getSafeRedirectPath(params.get('redirectTo'), '/challenges')
-        router.replace(redirectTo)
-        setTimeout(() => {
-          if (typeof window !== 'undefined' && (window.location.pathname.startsWith('/register') || window.location.pathname.startsWith('/login'))) {
-            window.location.href = redirectTo
-          }
-        }, 300)
+        transitionTo(redirectTo, {
+          title: 'ENROLLMENT COMPLETE',
+          subtitle: 'Citadel Clearance Granted • Entering Arena',
+        })
       }
     } catch {
       setError('Registration failed')

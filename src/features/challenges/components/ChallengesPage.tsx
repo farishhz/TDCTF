@@ -15,6 +15,7 @@ import ChallengesTabPanel from './challenges-page/ChallengesTabPanel'
 import EventsTabPanel from './challenges-page/EventsTabPanel'
 import ChallengeDialogs from './challenges-page/ChallengeDialogs'
 import ChallengeSoundtrack from './ChallengeSoundtrack'
+import { useArenaTransition } from '@/shared/components/ArenaTransition'
 
 const ChallengeWatermark = dynamic(() => import('./challenges-page/ChallengeWatermark'), {
   ssr: false,
@@ -48,9 +49,16 @@ function useIdleMount(delay = 1200) {
 
 export default function ChallengesPage() {
   const data = useChallengesPageData()
+  const { notifyPageReady } = useArenaTransition()
   const renderDeferredDecorations = useIdleMount()
   const [renderJoyride, setRenderJoyride] = useState(false)
   const renderDialogs = data.isJoinDialogOpen || !!data.selectedChallenge
+
+  useEffect(() => {
+    if (!data.loading) {
+      notifyPageReady()
+    }
+  }, [data.loading, notifyPageReady])
 
   useEffect(() => {
     if (!data.user || data.currentTab !== 'challenges') return

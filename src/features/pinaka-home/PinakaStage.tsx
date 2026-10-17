@@ -23,7 +23,7 @@ import { useArenaTransition } from "@/shared/components/ArenaTransition"
  */
 export default function PinakaStage() {
   const { user } = useAuth()
-  const { enterArena } = useArenaTransition()
+  const { enterArena, transitionTo } = useArenaTransition()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
   const brandRef = useRef<HTMLDivElement>(null)
@@ -500,12 +500,18 @@ export default function PinakaStage() {
                     </a>
                   ) : (
                     <>
-                      <Link
+                      <a
                         href="/register"
-                        onClick={() => playHeadshotSound()}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          transitionTo("/register")
+                        }}
+                        role="button"
+                        tabIndex={0}
                         style={{
                           display: "block",
                           width: "clamp(190px,24vw,380px)",
+                          cursor: "pointer",
                           transition: "transform 0.2s ease, filter 0.2s ease",
                           filter: "drop-shadow(0 6px 18px rgba(0,0,0,0.5))",
                         }}
@@ -529,13 +535,19 @@ export default function PinakaStage() {
                           priority
                           style={{ width: "100%", height: "auto", display: "block" }}
                         />
-                      </Link>
-                      <Link
+                      </a>
+                      <a
                         href="/login"
-                        onClick={() => playHeadshotSound()}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          transitionTo("/login")
+                        }}
+                        role="button"
+                        tabIndex={0}
                         style={{
                           display: "block",
                           width: "clamp(150px,18vw,290px)",
+                          cursor: "pointer",
                           transition: "transform 0.2s ease, filter 0.2s ease",
                           filter: "drop-shadow(0 6px 18px rgba(0,0,0,0.5))",
                         }}
@@ -559,7 +571,7 @@ export default function PinakaStage() {
                           priority
                           style={{ width: "100%", height: "auto", display: "block" }}
                         />
-                      </Link>
+                      </a>
                     </>
                   )}
                 </div>

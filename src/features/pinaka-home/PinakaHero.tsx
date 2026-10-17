@@ -10,7 +10,7 @@ import { useArenaTransition } from "@/shared/components/ArenaTransition"
 
 export default function PinakaHero() {
   const { user } = useAuth()
-  const { enterArena } = useArenaTransition()
+  const { enterArena, transitionTo } = useArenaTransition()
 
   return (
     <section
@@ -129,11 +129,17 @@ export default function PinakaHero() {
               />
             </a>
           ) : (
-            /* Guest: Big REGISTER NOW & LOGIN Buttons */
+            /* Guest: Big REGISTER NOW & LOGIN Buttons with Gate Transition */
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-              <Link
+              <a
                 href="/register"
-                className="group transition-all duration-300 hover:scale-105 active:scale-95 inline-block"
+                onClick={(e) => {
+                  e.preventDefault()
+                  transitionTo("/register")
+                }}
+                role="button"
+                tabIndex={0}
+                className="group transition-all duration-300 hover:scale-105 active:scale-95 inline-block cursor-pointer"
               >
                 <Image
                   src="/assets/register-cta-CIipNSlN.webp"
@@ -143,11 +149,17 @@ export default function PinakaHero() {
                   priority
                   className="h-13 sm:h-15 md:h-16 w-auto object-contain drop-shadow-[0_0_22px_rgba(216,168,86,0.6)] group-hover:drop-shadow-[0_0_36px_rgba(216,168,86,0.9)] transition-all"
                 />
-              </Link>
+              </a>
 
-              <Link
+              <a
                 href="/login"
-                className="group transition-all duration-300 hover:scale-105 active:scale-95 inline-block"
+                onClick={(e) => {
+                  e.preventDefault()
+                  transitionTo("/login")
+                }}
+                role="button"
+                tabIndex={0}
+                className="group transition-all duration-300 hover:scale-105 active:scale-95 inline-block cursor-pointer"
               >
                 <Image
                   src="/assets/loginCTA.webp"
@@ -157,7 +169,7 @@ export default function PinakaHero() {
                   priority
                   className="h-11 sm:h-13 md:h-14 w-auto object-contain drop-shadow-[0_0_18px_rgba(216,168,86,0.5)] group-hover:drop-shadow-[0_0_30px_rgba(216,168,86,0.8)] transition-all"
                 />
-              </Link>
+              </a>
             </div>
           )}
 

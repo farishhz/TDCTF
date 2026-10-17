@@ -11,7 +11,7 @@ import { useArenaTransition } from "@/shared/components/ArenaTransition"
 
 export default function PinakaNavbar() {
   const { user } = useAuth()
-  const { enterArena } = useArenaTransition()
+  const { enterArena, transitionTo } = useArenaTransition()
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeHash, setActiveHash] = useState("#home")
@@ -181,10 +181,15 @@ export default function PinakaNavbar() {
                   />
                 </a>
               ) : (
-                <Link
+                <a
                   href="/login"
-                  onClick={() => playHeadshotSound()}
-                  className="group relative inline-flex items-center transition-transform duration-200 hover:scale-105 active:scale-95"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    transitionTo("/login")
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  className="group relative inline-flex items-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <Image
                     src="/assets/loginCTA.webp"
@@ -194,7 +199,7 @@ export default function PinakaNavbar() {
                     priority
                     className="h-8 sm:h-9 md:h-10 lg:h-10.5 w-auto object-contain drop-shadow-[0_0_12px_rgba(216,168,86,0.5)] group-hover:drop-shadow-[0_0_22px_rgba(255,210,130,0.8)] filter brightness-105 group-hover:brightness-115 transition-all"
                   />
-                </Link>
+                </a>
               )}
             </div>
 

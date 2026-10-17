@@ -16,12 +16,14 @@ export interface TransitionOptions {
 interface ArenaTransitionContextType {
   enterArena: (targetPath?: string, options?: TransitionOptions) => void
   transitionTo: (targetPath: string, options?: TransitionOptions) => void
+  notifyPageReady: () => void
   isTransitioning: boolean
 }
 
 const ArenaTransitionContext = createContext<ArenaTransitionContextType>({
   enterArena: () => {},
   transitionTo: () => {},
+  notifyPageReady: () => {},
   isTransitioning: false,
 })
 
@@ -33,12 +35,20 @@ interface ArenaTransitionProviderProps {
   children: React.ReactNode
 }
 
+const cleanPath = (p: string) => {
+  if (!p) return "/"
+  const noQuery = p.split("?")[0].split("#")[0]
+  const trimmed = noQuery.replace(/\/+$/, "")
+  return trimmed === "" ? "/" : trimmed
+}
+
 export function ArenaTransitionProvider({ children }: ArenaTransitionProviderProps) {
   const router = useRouter()
   const pathname = usePathname()
   const [phase, setPhase] = useState<TransitionPhase>("idle")
   const targetPathRef = useRef<string>("/challenges")
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const [isPageReady, setIsPageReady] = useState(false)
   const [meta, setMeta] = useState<{ title: string; subtitle: string }>({
     title: "ENTERING ARENA",
     subtitle: "Cyber Defense Arena Active",
@@ -51,20 +61,51 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
     }
   }
 
-  // Generic transition trigger (handles both entering arena & returning to home)
+  const notifyPageReady = useCallback(() => {
+    setIsPageReady(true)
+  }, [])
+
+  // Generic transition trigger (handles entering arena, auth pages & returning to home)
   const transitionTo = useCallback(
     (targetPath = "/challenges", options?: TransitionOptions) => {
+      const currentClean = cleanPath(pathname)
+      const targetClean = cleanPath(targetPath)
+
+      // If already on the requested page, avoid unnecessary gate lock
+      if (currentClean === targetClean && phase === "idle") {
+        return
+      }
+
       if (phase !== "idle") return
       clearTimer()
 
       targetPathRef.current = targetPath
 
-      const isHome = targetPath === "/"
+      const isHome = targetClean === "/"
+      const isLogin = targetClean === "/login"
+      const isRegister = targetClean === "/register"
+      const isChallenges = targetClean === "/challenges"
+
+      // Non-challenges pages don't need async challenge data wait
+      setIsPageReady(!isChallenges)
+
+      let defaultTitle = "ENTERING ARENA"
+      let defaultSubtitle = "Cyber Defense Arena Active"
+
+      if (isHome) {
+        defaultTitle = "ENTERING CITADEL"
+        defaultSubtitle = "Returning to TDCTF Realm"
+      } else if (isLogin) {
+        defaultTitle = "IDENTITY ACCESS"
+        defaultSubtitle = "Accessing TDCTF Citadel"
+      } else if (isRegister) {
+        defaultTitle = "CITADEL ENROLLMENT"
+        defaultSubtitle = "Initiating Recruit Registration"
+      }
+
       setMeta({
-        title: options?.title || (isHome ? "ENTERING CITADEL" : "ENTERING ARENA"),
-        subtitle:
-          options?.subtitle ||
-          (isHome ? "Returning to TDCTF Realm" : "Cyber Defense Arena Active"),
+        title: options?.title || defaultTitle,
+        subtitle: options?.subtitle || defaultSubtitle,
       })
 
       // Audio feedback: duck background music & play sharp headshot/slam sound
@@ -88,19 +129,26 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
         // Initiate route navigation while gates are locked
         router.push(targetPath)
 
-        // Safety fallback: if navigation takes longer than 600ms, start opening gates anyway
+        // Emergency safety fallback: if route completely stalls after 8s, force navigation
         timeoutRef.current = setTimeout(() => {
-          setPhase("opening")
-          timeoutRef.current = setTimeout(() => {
-            setPhase("idle")
-            if (typeof document !== "undefined") {
-              document.body.style.overflow = ""
-            }
-          }, 450)
-        }, 600)
+          if (
+            typeof window !== "undefined" &&
+            cleanPath(window.location.pathname) !== cleanPath(targetPath)
+          ) {
+            window.location.href = targetPath
+          } else {
+            setPhase("opening")
+            timeoutRef.current = setTimeout(() => {
+              setPhase("idle")
+              if (typeof document !== "undefined") {
+                document.body.style.overflow = ""
+              }
+            }, 450)
+          }
+        }, 8000)
       }, 380)
     },
-    [phase, router]
+    [phase, router, pathname]
   )
 
   const enterArena = useCallback(
@@ -110,24 +158,38 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
     [transitionTo]
   )
 
-  // Listen for route changes: when destination page loads, open the gates!
+  // Listen for route changes & page readiness: only open the gates when target page is actually mounted!
   useEffect(() => {
-    if (phase === "closed" && pathname === targetPathRef.current) {
-      clearTimer()
+    if (phase === "closed") {
+      const currentClean = cleanPath(pathname)
+      const targetClean = cleanPath(targetPathRef.current)
 
-      // Small 120ms pause for the DOM of new page to paint cleanly before reveal
-      timeoutRef.current = setTimeout(() => {
-        setPhase("opening")
+      // The gate STAYS CLOSED until the pathname matches the destination!
+      if (currentClean === targetClean) {
+        // If destination requires data loading (e.g. /challenges) and not yet ready:
+        if (!isPageReady) {
+          // Set a fallback timer for data fetch (max 1.8s) so gate doesn't hang
+          const readyFallback = setTimeout(() => {
+            setIsPageReady(true)
+          }, 1800)
+          return () => clearTimeout(readyFallback)
+        }
 
+        // Target page is mounted and data is ready! Open the gates!
+        clearTimer()
         timeoutRef.current = setTimeout(() => {
-          setPhase("idle")
-          if (typeof document !== "undefined") {
-            document.body.style.overflow = ""
-          }
-        }, 450)
-      }, 120)
+          setPhase("opening")
+
+          timeoutRef.current = setTimeout(() => {
+            setPhase("idle")
+            if (typeof document !== "undefined") {
+              document.body.style.overflow = ""
+            }
+          }, 450)
+        }, 180)
+      }
     }
-  }, [pathname, phase])
+  }, [pathname, phase, isPageReady])
 
   // Cleanup on unmount
   useEffect(() => {
@@ -142,7 +204,9 @@ export function ArenaTransitionProvider({ children }: ArenaTransitionProviderPro
   const isTransitioning = phase !== "idle"
 
   return (
-    <ArenaTransitionContext.Provider value={{ enterArena, transitionTo, isTransitioning }}>
+    <ArenaTransitionContext.Provider
+      value={{ enterArena, transitionTo, notifyPageReady, isTransitioning }}
+    >
       {children}
 
       {/* =================================================================== */}
