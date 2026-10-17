@@ -212,7 +212,7 @@ export default function NotificationPanel({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
         onClick={() => setNotifOpen(false)}
-        className="fixed inset-0 bg-black/30 backdrop-blur-[1px] z-[50]"
+        className="fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[999]"
       />
 
       {/* Drawer */}
@@ -223,7 +223,7 @@ export default function NotificationPanel({
         exit={{ x: '100%' }}
         transition={{ duration: 0.25, ease: "easeOut" }}
         style={{ willChange: 'transform' }}
-        className={`fixed right-0 top-0 h-full w-full sm:w-[420px] shadow-[-12px_0_45px_rgba(0,0,0,0.85)] border-l flex flex-col z-[51] relative overflow-hidden
+        className={`fixed right-0 top-0 h-full w-full sm:w-[420px] shadow-[-12px_0_45px_rgba(0,0,0,0.85)] border-l flex flex-col z-[1000] overflow-hidden
           ${theme === 'dark' ? 'bg-[#080503]/98 border-[#d8a856]/25 text-[#f3e7cb]' : 'bg-[#120a05]/98 border-[#d8a856]/30 text-[#f3e7cb]'}
         `}
       >

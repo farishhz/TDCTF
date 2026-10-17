@@ -8,12 +8,8 @@ import { createPortal } from 'react-dom'
 
 import NotificationBell from './components/NotificationBell'
 import NotificationToast from './components/NotificationToast'
+import NotificationPanel from './components/NotificationPanel'
 import { useNotifications } from './hooks'
-
-const NotificationPanel = dynamic(
-  () => import('./components/NotificationPanel'),
-  { ssr: false }
-)
 
 type NavbarNotificationsProps = {
   theme: string
