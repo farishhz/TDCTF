@@ -196,7 +196,7 @@ export default function EventFilterPills({
           type="button"
           onClick={() => navigateEvent('left')}
           disabled={!canNavigateLeft}
-          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition disabled:opacity-35 ${SURFACE_FILTER_ITEM_CLASS}`}
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d8a856]/20 bg-[#17100a]/80 text-neutral-300 hover:text-amber-200 hover:border-[#e7a83e]/40 transition disabled:opacity-35"
           aria-label="Previous event"
           title="Previous event"
         >
@@ -214,7 +214,10 @@ export default function EventFilterPills({
             type="button"
             ref={setOptionButtonRef('all')}
             onClick={() => onEventChange('all')}
-            className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide transition ${selectedEventId === 'all' ? SURFACE_FILTER_ITEM_ACTIVE_CLASS : SURFACE_FILTER_ITEM_CLASS} ${!isEventDirty && anyFilterDirty ? 'opacity-90' : ''}`}
+            className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide transition ${selectedEventId === 'all'
+              ? 'border-[#e7a83e]/70 bg-gradient-to-r from-amber-600/40 via-amber-700/35 to-amber-800/30 text-amber-100 shadow-[0_0_12px_rgba(231,168,62,0.25)] font-bold'
+              : 'bg-[#17100a]/80 text-neutral-300 border border-[#d8a856]/20 hover:border-[#e7a83e]/50 hover:bg-[#22170e]/95 hover:text-amber-200'
+            } ${!isEventDirty && anyFilterDirty ? 'opacity-90' : ''}`}
           >
             All
           </button>
@@ -224,7 +227,10 @@ export default function EventFilterPills({
             type="button"
             ref={setOptionButtonRef(null)}
             onClick={() => onEventChange(null)}
-            className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide transition ${!selectedEventId ? SURFACE_FILTER_ITEM_ACTIVE_CLASS : SURFACE_FILTER_ITEM_CLASS}`}
+            className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide transition ${!selectedEventId
+              ? 'border-[#e7a83e]/70 bg-gradient-to-r from-amber-600/40 via-amber-700/35 to-amber-800/30 text-amber-100 shadow-[0_0_12px_rgba(231,168,62,0.25)] font-bold'
+              : 'bg-[#17100a]/80 text-neutral-300 border border-[#d8a856]/20 hover:border-[#e7a83e]/50 hover:bg-[#22170e]/95 hover:text-amber-200'
+            }`}
           >
             {mainLabel}
           </button>
@@ -249,8 +255,8 @@ export default function EventFilterPills({
                 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide transition
                 ${isEndedButAlwaysVisible && !isSelected ? 'text-[10px] opacity-40 border-dashed' : ''}
                 ${isSelected
-                  ? SURFACE_FILTER_ITEM_ACTIVE_CLASS
-                  : (SURFACE_FILTER_ITEM_CLASS + (showEventState ? ` ${stateStyles[state]}` : ''))
+                  ? 'border-[#e7a83e]/70 bg-gradient-to-r from-amber-600/40 via-amber-700/35 to-amber-800/30 text-amber-100 shadow-[0_0_12px_rgba(231,168,62,0.25)] font-bold'
+                  : (`bg-[#17100a]/80 text-neutral-300 border border-[#d8a856]/20 hover:border-[#e7a83e]/50 hover:bg-[#22170e]/95 hover:text-amber-200` + (showEventState ? ` ${stateStyles[state]}` : ''))
                 }
               `}
               title={timing || undefined}
@@ -289,7 +295,7 @@ export default function EventFilterPills({
           type="button"
           onClick={() => navigateEvent('right')}
           disabled={!canNavigateRight}
-          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition disabled:opacity-35 ${SURFACE_FILTER_ITEM_CLASS}`}
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#d8a856]/20 bg-[#17100a]/80 text-neutral-300 hover:text-amber-200 hover:border-[#e7a83e]/40 transition disabled:opacity-35"
           aria-label="Next event"
           title="Next event"
         >

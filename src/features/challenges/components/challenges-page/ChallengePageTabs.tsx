@@ -52,7 +52,12 @@ export default function ChallengePageTabs({
         ]}
         value={currentTab}
         onValueChange={onTabChange}
-        className={cn(iconOnly ? 'w-full xl:w-[176px]' : 'w-full sm:w-auto xl:w-full')}
+        className={cn(
+          iconOnly ? 'w-full xl:w-[176px]' : 'w-full sm:w-auto xl:w-full',
+          '[&>div]:border-[#d8a856]/25 [&>div]:bg-[#0f0b07]/85 [&>div]:shadow-[0_8px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.12)]',
+          '[&_button[data-state=active]]:bg-gradient-to-r [&_button[data-state=active]]:from-amber-600/40 [&_button[data-state=active]]:via-amber-700/35 [&_button[data-state=active]]:to-amber-800/30 [&_button[data-state=active]]:border-[#e7a83e]/70 [&_button[data-state=active]]:text-amber-100 [&_button[data-state=active]]:shadow-[0_0_12px_rgba(231,168,62,0.25)] [&_button[data-state=active]_svg]:text-amber-300',
+          '[&_button:not([data-state=active])]:text-neutral-400 [&_button:not([data-state=active])]:hover:text-amber-200'
+        )}
         size={compact ? 'sm' : 'md'}
         stretch={true}
         hideActiveLabel={iconOnly}

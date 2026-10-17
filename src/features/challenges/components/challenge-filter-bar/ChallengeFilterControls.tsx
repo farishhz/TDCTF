@@ -168,11 +168,9 @@ export default function ChallengeFilterControls({
           onClick={() => onFilterChange({ ...filters, feature: nextFeatureMode })}
           title={featureButtonTitle}
           aria-label={featureButtonTitle}
-          className={`inline-flex h-[38px] min-w-[112px] items-center justify-center rounded-xl px-3 text-xs font-bold transition ${featureMode === 'N'
-            ? SURFACE_FILTER_ITEM_CLASS
-            : featureMode === 'T'
-              ? SURFACE_FILTER_ITEM_ACTIVE_CLASS
-              : 'bg-indigo-600 border border-indigo-600 text-white shadow-inner'
+          className={`inline-flex h-[38px] min-w-[112px] items-center justify-center rounded-xl px-3 text-xs font-bold transition border ${featureMode === 'N'
+            ? 'border-[#d8a856]/20 bg-[#17100a]/80 text-neutral-300'
+            : 'border-[#e7a83e]/70 bg-gradient-to-r from-amber-600/40 to-amber-700/35 text-amber-100 shadow-[0_0_10px_rgba(231,168,62,0.25)]'
             }`}
         >
           <span className="truncate">{featureButtonLabel}</span>
@@ -183,7 +181,10 @@ export default function ChallengeFilterControls({
         <button
           type="button"
           onClick={onClear}
-          className={`h-8 rounded-lg px-3 text-xs transition ${dirtyState.anyFilterDirty ? `${SURFACE_FILTER_ITEM_ACTIVE_CLASS} font-bold` : `${SURFACE_FILTER_ITEM_CLASS} opacity-80`}`}
+          className={`h-8 rounded-lg px-3 text-xs transition border ${dirtyState.anyFilterDirty
+            ? 'border-[#e7a83e]/70 bg-gradient-to-r from-amber-600/40 via-amber-700/35 to-amber-800/30 text-amber-100 shadow-[0_0_10px_rgba(231,168,62,0.25)] font-bold'
+            : 'border-[#d8a856]/20 bg-[#17100a]/80 text-neutral-400 hover:text-amber-200 hover:border-[#e7a83e]/50 opacity-80'
+          }`}
           aria-label="Clear filters"
         >
           Clear

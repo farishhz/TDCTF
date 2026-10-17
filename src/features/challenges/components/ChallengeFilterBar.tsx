@@ -73,7 +73,7 @@ export default function ChallengeFilterBar({
       data-tour="challenge-filter-bar"
       className={cn(
         "relative z-10 w-full p-2",
-        variant === 'card' && "bg-white/50 dark:bg-gray-900/50 border border-blue-500/20 dark:border-blue-500/10 backdrop-blur-sm rounded-2xl shadow-sm shadow-blue-500/5"
+        variant === 'card' && "bg-[#0f0b07]/85 border border-[#d8a856]/25 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.12)]"
       )}
     >
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center">

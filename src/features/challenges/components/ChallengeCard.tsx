@@ -66,58 +66,58 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
       key={challenge.id}
       role={isMaintenance ? undefined : 'button'}
       tabIndex={isMaintenance ? undefined : 0}
-      className={`relative w-full h-full group ${isMaintenance ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-[1.03] hover:z-30'} transition-transform transition-opacity duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 select-none
-        ${isAnySolved ? 'opacity-55 hover:opacity-85' : 'opacity-100'}`}
+      className={`relative w-full h-full group ${isMaintenance ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-[1.025] hover:z-30'} transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060402] select-none
+        ${isAnySolved ? 'opacity-65 hover:opacity-90' : 'opacity-100'}`}
       style={{ transformOrigin: 'center' }}
       onClick={isMaintenance ? undefined : handleOpen}
       onKeyDown={handleKeyDown}
     >
       {/* Hover Glow Overlay */}
       <div className={`absolute inset-0 rounded-2xl transition-all duration-300 pointer-events-none
-        ${isSolved ? 'group-hover:bg-green-500/[0.08]' :
+        ${isSolved ? 'group-hover:bg-emerald-500/[0.08]' :
           isTeamSolved ? 'group-hover:bg-purple-500/[0.08]' :
-            cardHover.glowHover}`} />
+            cardHover.glowHover || 'group-hover:bg-amber-500/[0.05]'}`} />
 
       {/* Top Accent Line — only for unsolved */}
       {!isAnySolved && !isMaintenance && (
-        <div className={`absolute top-0 left-4 right-4 h-[2px] rounded-full bg-gradient-to-r from-transparent ${cardHover.accentLine} to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+        <div className={`absolute top-0 left-6 right-6 h-[2px] rounded-full bg-gradient-to-r from-transparent ${cardHover.accentLine || 'via-[#e7a83e]/80'} to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
       )}
 
       <div className={`relative h-full flex flex-col p-4 md:p-5 rounded-2xl border backdrop-blur-md transition-all duration-300 z-0
         ${isMaintenance
-          ? 'bg-amber-500/[0.02] border-amber-500/20 dark:border-amber-500/10 border-dashed shadow-none'
+          ? 'bg-amber-950/20 border-amber-500/25 border-dashed shadow-none'
           : isSolved
-            ? 'bg-gradient-to-b from-gray-800/70 to-gray-900/80 border-green-500/30 dark:border-green-500/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]'
+            ? 'bg-gradient-to-b from-[#0a1810]/85 via-[#06120b]/90 to-[#030a06]/95 border-emerald-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(16,185,129,0.2)]'
             : isTeamSolved
-              ? 'bg-gradient-to-b from-gray-800/70 to-gray-900/80 border-purple-500/30 dark:border-purple-500/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]'
-              : 'bg-gradient-to-b from-gray-800/60 to-gray-900/80 border-white/15 dark:border-white/10 shadow-[0_4px_20px_0_rgba(0,0,0,0.2),inset_0_1px_1px_rgba(255,255,255,0.15)] group-hover:border-white/30 dark:group-hover:border-white/20 group-hover:shadow-[0_12px_36px_0_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)]'}`}
+              ? 'bg-gradient-to-b from-[#140a1c]/85 via-[#0e0714]/90 to-[#07030a]/95 border-purple-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(168,85,247,0.2)]'
+              : 'bg-gradient-to-b from-[#18120c]/85 via-[#100b07]/90 to-[#080503]/95 border-[#d8a856]/20 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.12)] group-hover:border-[#e7a83e]/50 group-hover:shadow-[0_12px_36px_rgba(0,0,0,0.8),0_0_24px_rgba(231,168,62,0.12),inset_0_1px_1px_rgba(231,168,62,0.25)]'}`}
       >
 
         {/* Subtle Background Category Icon */}
         <div className={`absolute right-0 bottom-0 pointer-events-none z-0 overflow-hidden rounded-br-2xl transition-transform duration-300 ${categoryIconColor}
-          ${isAnySolved ? 'opacity-[0.04]' : 'opacity-[0.15] group-hover:opacity-[0.22] group-hover:scale-105'}`}>
+          ${isAnySolved ? 'opacity-[0.04]' : 'opacity-[0.14] group-hover:opacity-[0.24] group-hover:scale-105'}`}>
           <CategoryIcon size={110} strokeWidth={1.2} />
         </div>
 
         {/* Solved Flag Badge — flush top-right corner, only user-solved */}
         {isSolved && (
-          <div className="absolute top-0 right-0 z-20 flex items-center justify-center w-6 h-6 rounded-tr-2xl rounded-bl-xl bg-green-500/15 border-b border-l border-green-500/40">
-            <Flag size={10} className="text-green-400 fill-green-400" strokeWidth={2} />
+          <div className="absolute top-0 right-0 z-20 flex items-center justify-center w-6 h-6 rounded-tr-2xl rounded-bl-xl bg-emerald-500/20 border-b border-l border-emerald-500/50 shadow-[0_0_8px_rgba(16,185,129,0.3)]">
+            <Flag size={10} className="text-emerald-300 fill-emerald-300" strokeWidth={2} />
           </div>
         )}
 
         {/* Team Solved Badge — top-right, only team solved (not personally) */}
         {isTeamSolved && !isSolved && (
-          <div className="absolute top-0 right-0 z-20 flex items-center justify-center w-6 h-6 rounded-tr-2xl rounded-bl-xl bg-purple-500/15 border-b border-l border-purple-500/40">
-            <CheckCircle2 size={10} className="text-purple-400" strokeWidth={2} />
+          <div className="absolute top-0 right-0 z-20 flex items-center justify-center w-6 h-6 rounded-tr-2xl rounded-bl-xl bg-purple-500/20 border-b border-l border-purple-500/50 shadow-[0_0_8px_rgba(168,85,247,0.3)]">
+            <CheckCircle2 size={10} className="text-purple-300" strokeWidth={2} />
           </div>
         )}
 
         <div className="relative flex-1 flex flex-col z-10">
           {/* Maintenance Overlay Info */}
           {isMaintenance && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/80 rounded-xl pointer-events-none">
-              <p className="text-[10px] font-black text-center px-4 text-amber-500 leading-relaxed uppercase tracking-wider">
+            <div className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/85 rounded-xl pointer-events-none">
+              <p className="text-[10px] font-black text-center px-4 text-amber-400 leading-relaxed uppercase tracking-wider">
                 This service is currently unavailable. Points remain awarded to those who solved it.
               </p>
             </div>
@@ -161,22 +161,22 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
             </div>
 
             {/* RIGHT: Points */}
-            <div className={`shrink-0 text-base font-black tracking-tight leading-none transition-colors duration-400
+            <div className={`shrink-0 text-base font-black tracking-tight leading-none transition-colors duration-300
                 ${isSolved
-                ? 'text-green-400'
+                ? 'text-emerald-400'
                 : isTeamSolved
                   ? 'text-purple-400'
-                  : 'text-white'}`}>
-              {challenge.points} <span className="text-[10px] font-bold opacity-60">pts</span>
+                  : 'text-amber-100 group-hover:text-[#f3c87a]'}`}>
+              {challenge.points} <span className="text-[10px] font-bold text-amber-400/70">pts</span>
             </div>
           </div>
 
           {/* Title */}
           <div className="mb-4 flex-1">
-            <h3 className={`text-sm font-bold leading-5 line-clamp-1 md:text-base md:leading-6 transition-colors duration-400
+            <h3 className={`text-sm font-bold leading-5 line-clamp-1 md:text-base md:leading-6 transition-colors duration-300
               ${isAnySolved
-                ? `text-gray-400 ${cardHover.titleHover}`
-                : `text-white ${cardHover.titleHover}`}`}>
+                ? 'text-neutral-400 group-hover:text-neutral-200'
+                : 'text-neutral-100 group-hover:text-amber-200'}`}>
               {challenge.title}
             </h3>
           </div>
@@ -245,30 +245,30 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
               {typeof challenge.rating_avg === 'number' && challenge.rating_avg > 0 && (
                 <div
                   title={`Rata-rata rating: ${challenge.rating_avg}/5 (${challenge.rating_count} ulasan)`}
-                  className="flex items-center gap-1 text-[10px] font-bold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20"
+                  className="flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-500/30"
                 >
                   <Star size={10} className="fill-amber-400 text-amber-400" />
                   <span>{challenge.rating_avg.toFixed(1)}</span>
                 </div>
               )}
               {noFirstBlood ? (
-                <span className="text-orange-400 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider opacity-60 group-hover:opacity-100 transition-opacity duration-300">
-                  <Flame size={11} className="fill-current" />
+                <span className="text-orange-400 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider opacity-75 group-hover:opacity-100 transition-opacity duration-300">
+                  <Flame size={11} className="fill-current text-orange-400" />
                   First Blood
                 </span>
               ) : isRecentlyCreated ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-blue-400 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider">
+                  <span className="text-amber-400 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider">
                     <Sparkles size={11} />
                     New
                   </span>
-                  <div className="w-[1px] h-3 bg-gray-700" />
-                  <div className="text-[10px] font-mono text-gray-500">
+                  <div className="w-[1px] h-3 bg-neutral-800" />
+                  <div className="text-[10px] font-mono text-neutral-400 group-hover:text-neutral-300 transition-colors">
                     {challenge.total_solves ?? 0} solves
                   </div>
                 </div>
               ) : (
-                <div className="text-[10px] font-mono text-gray-500">
+                <div className="text-[10px] font-mono text-neutral-400 group-hover:text-neutral-300 transition-colors">
                   {challenge.total_solves ?? 0} {challenge.total_solves === 1 ? 'solve' : 'solves'}
                 </div>
               )}

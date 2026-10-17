@@ -112,22 +112,22 @@ export default function DesktopChallengeFilterSidebar({
         data-tour="challenge-sidebar-filters"
         className="relative z-20 hidden max-h-[calc(100vh-12rem)] overflow-y-auto overflow-x-hidden xl:block scroll-hidden pr-1 rounded-2xl"
       >
-        <div className="flex w-[176px] flex-col gap-1.5 rounded-2xl border border-blue-500/10 bg-white/40 p-2 shadow-sm shadow-blue-500/5 backdrop-blur-md dark:border-blue-500/10 dark:bg-gray-900/40">
-          <div className="flex h-9 w-full items-center justify-between rounded-xl border border-gray-200/30 bg-white/40 px-3 text-xs font-semibold shadow-sm backdrop-blur-md transition-all dark:border-gray-800/30 dark:bg-gray-900/40">
+        <div className="flex w-[176px] flex-col gap-1.5 rounded-2xl border border-[#d8a856]/25 bg-[#0f0b07]/85 p-2 shadow-[0_8px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.12)] backdrop-blur-xl">
+          <div className="flex h-9 w-full items-center justify-between rounded-xl border border-[#d8a856]/20 bg-[#17100a]/80 px-3 text-xs font-semibold shadow-inner backdrop-blur-md transition-all text-neutral-300">
             {stats == null || stats.total === 0 ? (
-              <span className="w-full text-center tabular-nums text-gray-400 dark:text-gray-500">N/A</span>
+              <span className="w-full text-center tabular-nums text-neutral-500">N/A</span>
             ) : (
               <>
                 {stats.solved > 0 && stats.rank ? (
-                  <span className="tabular-nums text-gray-700 dark:text-gray-200">#{stats.rank}</span>
+                  <span className="tabular-nums text-amber-200 font-bold">#{stats.rank}</span>
                 ) : (
-                  <span className="tabular-nums text-gray-400 dark:text-gray-500">N/A</span>
+                  <span className="tabular-nums text-neutral-500">N/A</span>
                 )}
                 <div className="flex items-center gap-1.5">
-                  <span className="tabular-nums text-emerald-600 dark:text-emerald-400">
+                  <span className="tabular-nums text-emerald-400 font-bold">
                     {stats.solved}/{stats.total}
                   </span>
-                  <Flag size={13} strokeWidth={2.5} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <Flag size={13} strokeWidth={2.5} className="shrink-0 text-emerald-400" />
                 </div>
               </>
             )}
@@ -141,7 +141,7 @@ export default function DesktopChallengeFilterSidebar({
             aria-label={searchTitle}
             className={iconButtonClass(Boolean(searchQuery))}
           >
-            <Search size={19} />
+            <Search size={19} className={searchQuery ? 'text-amber-300' : 'text-neutral-400'} />
             <span className={searchQuery ? 'truncate normal-case' : 'truncate'}>
               {searchQuery || 'Search'}
             </span>
@@ -156,13 +156,13 @@ export default function DesktopChallengeFilterSidebar({
               clearable={false}
               className="w-full sm:w-full"
               triggerClassName={cn(
-                "px-3 text-xs font-semibold h-9 rounded-xl border transition focus:ring-2 focus:ring-blue-500/30",
-                statusActive ? SURFACE_FILTER_ITEM_ACTIVE_CLASS : SURFACE_FILTER_ITEM_CLASS
+                "px-3 text-xs font-semibold h-9 rounded-xl border transition focus:ring-2 focus:ring-amber-500/30",
+                statusActive ? SIDEBAR_ITEM_ACTIVE_CLASS : SIDEBAR_ITEM_IDLE_CLASS
               )}
               icon={
                 <StatusIcon
                   size={14}
-                  className={statusActive ? 'text-white' : 'text-gray-500 dark:text-gray-400'}
+                  className={statusActive ? 'text-amber-200' : 'text-neutral-400'}
                 />
               }
               options={[
@@ -182,13 +182,13 @@ export default function DesktopChallengeFilterSidebar({
               clearable={false}
               className="w-full sm:w-full"
               triggerClassName={cn(
-                "px-3 text-xs font-semibold h-9 rounded-xl border transition focus:ring-2 focus:ring-blue-500/30",
-                featureActive ? SURFACE_FILTER_ITEM_ACTIVE_CLASS : SURFACE_FILTER_ITEM_CLASS
+                "px-3 text-xs font-semibold h-9 rounded-xl border transition focus:ring-2 focus:ring-amber-500/30",
+                featureActive ? SIDEBAR_ITEM_ACTIVE_CLASS : SIDEBAR_ITEM_IDLE_CLASS
               )}
               icon={
                 <FeatureIcon
                   size={14}
-                  className={featureActive ? 'text-white' : 'text-gray-500 dark:text-gray-400'}
+                  className={featureActive ? 'text-amber-200' : 'text-neutral-400'}
                 />
               }
               options={[
@@ -210,13 +210,13 @@ export default function DesktopChallengeFilterSidebar({
               clearable={false}
               className="w-full sm:w-full"
               triggerClassName={cn(
-                "px-3 text-xs font-semibold h-9 rounded-xl border transition focus:ring-2 focus:ring-blue-500/30",
-                difficultyActive ? SURFACE_FILTER_ITEM_ACTIVE_CLASS : SURFACE_FILTER_ITEM_CLASS
+                "px-3 text-xs font-semibold h-9 rounded-xl border transition focus:ring-2 focus:ring-amber-500/30",
+                difficultyActive ? SIDEBAR_ITEM_ACTIVE_CLASS : SIDEBAR_ITEM_IDLE_CLASS
               )}
               icon={
                 <Gauge
                   size={14}
-                  className={difficultyActive ? 'text-white' : 'text-gray-500 dark:text-gray-400'}
+                  className={difficultyActive ? 'text-amber-200' : 'text-neutral-400'}
                 />
               }
               options={[
@@ -229,9 +229,9 @@ export default function DesktopChallengeFilterSidebar({
             />
           </div>
 
-          <div className="h-px w-full bg-gray-200 dark:bg-gray-800" />
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#d8a856]/30 to-transparent my-1" />
 
-          <div className="px-2 pt-1 text-[10px] font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+          <div className="px-2 pt-1 text-[10px] font-bold uppercase tracking-wider text-[#d8a856]/80">
             Categories
           </div>
 
@@ -266,11 +266,11 @@ export default function DesktopChallengeFilterSidebar({
 
       {searchOpen && mounted && createPortal(
         <div
-          className="fixed inset-0 z-[999] hidden items-start justify-center bg-gray-950/40 px-4 pt-28 backdrop-blur-sm xl:flex"
+          className="fixed inset-0 z-[999] hidden items-start justify-center bg-black/60 px-4 pt-28 backdrop-blur-md xl:flex"
           onClick={() => setSearchOpen(false)}
         >
           <form
-            className="relative w-full max-w-xl rounded-2xl border border-blue-500/20 bg-white/95 p-3 shadow-2xl shadow-blue-500/10 dark:border-blue-500/10 dark:bg-gray-950/95"
+            className="relative w-full max-w-xl rounded-2xl border border-[#d8a856]/30 bg-[#0d0905]/95 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(231,168,62,0.15)] backdrop-blur-xl"
             onSubmit={(event) => {
               event.preventDefault()
               setSearchOpen(false)
@@ -280,7 +280,7 @@ export default function DesktopChallengeFilterSidebar({
           >
             <Search
               size={18}
-              className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-gray-400"
+              className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-amber-400/60"
             />
             <label htmlFor="desktop-sidebar-search" className="sr-only">
               Search challenges
@@ -295,14 +295,14 @@ export default function DesktopChallengeFilterSidebar({
               }}
               placeholder="Search challenge..."
               autoFocus
-              className="h-12 w-full rounded-xl border border-gray-200 bg-white/80 pl-11 pr-12 text-base font-semibold text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 dark:border-gray-800 dark:bg-gray-900/80 dark:text-white"
+              className="h-12 w-full rounded-xl border border-[#d8a856]/20 bg-[#17100a]/90 pl-11 pr-12 text-base font-semibold text-amber-100 outline-none transition placeholder:text-neutral-500 focus:border-[#e7a83e]/60 focus:ring-2 focus:ring-amber-500/30"
             />
             <button
               type="button"
               onClick={() => setSearchOpen(false)}
               title="Close search"
               aria-label="Close search"
-              className="absolute right-5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+              className="absolute right-5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-neutral-400 transition hover:bg-neutral-800 hover:text-amber-200"
             >
               <X size={17} />
             </button>
@@ -314,10 +314,16 @@ export default function DesktopChallengeFilterSidebar({
   )
 }
 
+const SIDEBAR_ITEM_IDLE_CLASS =
+  "border-[#d8a856]/20 bg-[#17100a]/80 text-neutral-300 hover:border-[#e7a83e]/50 hover:bg-[#22170e]/95 hover:text-amber-200 transition-all duration-200 shadow-sm"
+
+const SIDEBAR_ITEM_ACTIVE_CLASS =
+  "border-[#e7a83e]/70 bg-gradient-to-r from-amber-600/40 via-amber-700/35 to-amber-800/30 text-amber-100 shadow-[0_0_14px_rgba(231,168,62,0.2),inset_0_1px_1px_rgba(255,255,255,0.2)] font-bold transition-all duration-200"
+
 function iconButtonClass(active: boolean) {
-  return `relative inline-flex h-9 w-full items-center gap-2 rounded-xl border px-3 text-left text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${active
-    ? SURFACE_FILTER_ITEM_ACTIVE_CLASS
-    : SURFACE_FILTER_ITEM_CLASS
+  return `relative inline-flex h-9 w-full items-center gap-2 rounded-xl border px-3 text-left text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-500/30 ${active
+    ? SIDEBAR_ITEM_ACTIVE_CLASS
+    : SIDEBAR_ITEM_IDLE_CLASS
     }`
 }
 
@@ -344,7 +350,7 @@ function CategoryButton({
       title={`Filter by ${label}`}
       aria-label={`Filter by ${label}`}
     >
-      <Icon size={19} className={`shrink-0 ${active ? 'text-white' : iconClassName}`} />
+      <Icon size={19} className={`shrink-0 ${active ? 'text-amber-200' : iconClassName}`} />
       <span className="truncate">{label}</span>
     </button>
   )
