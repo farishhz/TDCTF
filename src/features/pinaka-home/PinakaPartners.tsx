@@ -24,7 +24,6 @@ interface PartnerItem {
 // =========================================================================
 const USE_DEFAULT_FALLBACK = false // <-- Set to true jika ingin mengaktifkan kembali
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const DEMO_FALLBACK_PARTNERS: PartnerItem[] = [
   {
     name: "Altered Security",
