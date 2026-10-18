@@ -23,7 +23,7 @@ import {
   Copy,
   Check,
   Loader2,
-  Sparkles
+  KeyRound
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
@@ -282,7 +282,7 @@ export default function AddUserDialog({
                   onClick={generatePassword}
                   className="text-[10px] font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1"
                 >
-                  <Sparkles size={10} /> Generate
+                  <KeyRound size={10} /> Generate
                 </button>
               </div>
               <div className="relative">

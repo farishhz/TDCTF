@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { AlertTriangle, Users, UserPlus, Sparkles, ShieldCheck } from 'lucide-react'
+import { AlertTriangle, Users, UserPlus, ShieldCheck } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { isValidTeamName } from '@/features/auth'
 
@@ -243,7 +243,7 @@ export default function TeamsPage() {
                   <Card className="rounded-2xl border border-[#d8a856]/30 bg-[#0c0704]/90 shadow-[0_10px_35px_rgba(0,0,0,0.8)]">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 font-cinzel font-bold text-white tracking-wide">
-                        <Sparkles size={16} className="text-[#ffd282]" /> Dirikan Tim Baru
+                        <UserPlus size={16} className="text-[#ffd282]" /> Dirikan Tim Baru
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">

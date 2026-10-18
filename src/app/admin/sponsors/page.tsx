@@ -12,7 +12,6 @@ import {
   RefreshCw,
   Copy,
   AlertCircle,
-  Sparkles,
 } from "lucide-react"
 import { toast } from "react-hot-toast"
 import {
@@ -186,7 +185,7 @@ export default function AdminSponsorsPage() {
 
       {/* SQL Migration Helper Banner */}
       <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 text-sm">
-        <Sparkles className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+        <AlertCircle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
         <div className="flex-1">
           <p className="font-semibold text-amber-900 dark:text-amber-200">
             Pastikan Tabel Supabase `sponsors` Sudah Dibuat

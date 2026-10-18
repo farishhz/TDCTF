@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback } from 'react'
-import { Plus, RefreshCw, Megaphone, Sparkles } from 'lucide-react'
+import { Plus, RefreshCw, Megaphone } from 'lucide-react'
 import { Button } from '@/shared/ui'
 import { AdminContent, AdminPageShell } from '@/features/admin/ui'
 import type { AnnouncementItem, AnnouncementStats } from '../types'

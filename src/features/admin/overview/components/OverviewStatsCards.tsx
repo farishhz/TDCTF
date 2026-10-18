@@ -1,5 +1,5 @@
 import React from 'react'
-import { Users, ShieldCheck, Trophy, Flag, Flame, Sparkles, BarChart3, FolderOpen } from 'lucide-react'
+import { Users, ShieldCheck, Trophy, Flag, Flame, CheckCircle2, BarChart3, FolderOpen } from 'lucide-react'
 import { AdminStatCard } from '@/features/admin/ui'
 import type { SiteInfo } from '../types'
 import type { Challenge } from '@/shared/types'
@@ -21,7 +21,7 @@ const OverviewStatsCards: React.FC<OverviewStatsCardsProps> = ({ siteInfo, chall
     { label: 'Unique Solvers', value: siteInfo?.unique_solvers ?? 0, icon: Trophy },
     { label: 'Total Solves', value: siteInfo?.total_solves ?? 0, icon: Flag },
     { label: 'Total Challenges', value: challengeCount, icon: Flame },
-    { label: 'Active Challenges', value: activeChallengeCount, icon: Sparkles },
+    { label: 'Active Challenges', value: activeChallengeCount, icon: CheckCircle2 },
     { label: 'Difficulties', value: difficultyCount, icon: BarChart3 },
     { label: 'Categories', value: categoryCount, icon: FolderOpen },
   ]

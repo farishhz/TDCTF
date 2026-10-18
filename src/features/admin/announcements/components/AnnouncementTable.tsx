@@ -10,7 +10,6 @@ import {
   Trash2,
   MoreVertical,
   Layers,
-  Sparkles,
   MousePointerClick,
   Bell,
   Calendar,

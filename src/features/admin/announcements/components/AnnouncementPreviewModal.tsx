@@ -13,7 +13,7 @@ import {
 } from '@/shared/ui/dialog'
 import { Button } from '@/shared/ui'
 import {
-  Sparkles,
+  RefreshCw,
   AlertTriangle,
   Info,
   Flame,
@@ -55,7 +55,7 @@ export function getTypeBadge(type: AnnouncementType) {
     case 'update':
       return {
         label: 'UPDATE',
-        icon: Sparkles,
+        icon: RefreshCw,
         className: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/25',
       }
     default:

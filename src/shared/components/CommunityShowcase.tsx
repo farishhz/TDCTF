@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Github, Sparkles, ExternalLink, Code2 } from "lucide-react"
+import { Github, ExternalLink, Code2 } from "lucide-react"
 import Image from "next/image"
 import { TDCTF } from "@/_vars/const"
 import { SURFACE_GLASS_CARD_COMPACT_CLASS } from "@/shared/styles"

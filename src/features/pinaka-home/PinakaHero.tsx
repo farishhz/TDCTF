@@ -4,7 +4,7 @@ import React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { ChevronDown, Sparkles } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 import { useAuth } from "@/shared/contexts/AuthContext"
 import { useArenaTransition } from "@/shared/components/ArenaTransition"
 

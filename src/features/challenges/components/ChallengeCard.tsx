@@ -1,6 +1,6 @@
 // React Imports
 import React, { memo } from "react";
-import { Flame, Sparkles, AlertTriangle, Flag, CheckCircle2, ListChecks, Server, Variable, MapPin, Shield, Star } from 'lucide-react';
+import { Flame, AlertTriangle, Flag, CheckCircle2, ListChecks, Server, Variable, MapPin, Shield, Star } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 
 // Shared Imports
@@ -275,7 +275,7 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
               ) : isRecentlyCreated ? (
                 <div className="flex items-center gap-2">
                   <span className="text-amber-400 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider">
-                    <Sparkles size={11} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                     New
                   </span>
                   <div className="w-[1px] h-3 bg-neutral-800" />

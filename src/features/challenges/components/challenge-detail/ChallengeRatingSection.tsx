@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback } from 'react'
-import { Sparkles, Send, CheckCircle2, MessageSquareText, Edit3 } from 'lucide-react'
+import { Send, CheckCircle2, MessageSquareText, Edit3 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import Rating02, { RATINGS } from '@/components/ui/rating-emoji'
 import { getUserChallengeRating, upsertChallengeRating } from '../../services/challenge-ratings.service'

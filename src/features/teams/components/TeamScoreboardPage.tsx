@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useCallback, useState } from 'react'
 import { useRouter, useSearchParams, usePathname } from 'next/navigation'
-import { Coins, Sparkles, Trophy, Rocket, Globe, Users } from 'lucide-react'
+import { Coins, Trophy, Rocket, Globe, Users } from 'lucide-react'
 
 import { APP } from '@/config'
 import Loader from '@/shared/components/Loader'
@@ -251,7 +251,7 @@ export default function TeamScoreboardPage() {
           )}
           <AppTabs
             items={[
-              { value: 'unique', label: 'Unique Score', icon: Sparkles },
+              { value: 'unique', label: 'Unique Score', icon: Trophy },
               ...(!APP.teams.hidescoreboardTotal
                 ? [{ value: 'total' as const, label: 'Total Score', icon: Coins }]
                 : []),

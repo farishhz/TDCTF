@@ -7,7 +7,6 @@ import {
   VolumeX,
   Play,
   RotateCcw,
-  Sparkles,
   ChevronDown,
   ChevronUp,
   Sliders,
@@ -145,7 +144,7 @@ export default function SolveNotificationTester() {
                 Notification Toast Simulator
               </h3>
               <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300 font-mono">
-                <Sparkles size={11} /> LIVE TOAST & AUDIO
+                <Volume2 size={11} /> LIVE TOAST & AUDIO
               </span>
             </div>
             <p className="text-xs text-gray-400 mt-0.5">

@@ -3,7 +3,7 @@
 import React from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { ShieldCheck, Code2, Users2, Mail, ExternalLink, Sparkles } from "lucide-react"
+import { ShieldCheck, Code2, Users2, Mail, ExternalLink } from "lucide-react"
 import { TDCTF } from "@/_vars/const"
 
 export default function PinakaOrganizers() {
@@ -66,7 +66,7 @@ export default function PinakaOrganizers() {
             {/* Content Details */}
             <div className="flex-1 text-center md:text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/60 border border-amber-500/40 mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
                 <span className="font-cinzel text-[10px] font-bold tracking-widest text-amber-300 uppercase">
                   PRIMARY ORGANIZER &amp; HOST
                 </span>

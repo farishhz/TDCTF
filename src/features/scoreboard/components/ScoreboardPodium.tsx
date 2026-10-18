@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { Crown, Trophy, Medal, Sparkles, TrendingUp } from 'lucide-react'
+import { Crown, Trophy, Medal, TrendingUp } from 'lucide-react'
 import type { LeaderboardEntry } from '@/shared/types'
 import { ImageWithFallback } from '@/shared/components'
 
@@ -31,25 +31,19 @@ export default function ScoreboardPodium({
       {/* Header Title with Sri Rama Cameo */}
       <div className="relative flex items-center justify-between mb-5 px-1">
         <div className="flex items-center gap-3">
-          {/* Persona Style Sri Rama Avatar Cameo */}
-          <div
-            className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-lg overflow-hidden border-2 border-[#e7a83e] bg-[#120a05] shadow-[0_0_14px_rgba(231,168,62,0.35)]"
-            style={{ clipPath: 'polygon(0 0, 100% 0, 88% 100%, 0 100%)' }}
-          >
+          {/* Sri Rama Avatar Cameo - Full & Unclipped */}
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl overflow-hidden border border-[#d8a856]/40 bg-[#120a05] shadow-[0_0_14px_rgba(216,168,86,0.25)] p-0.5 flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/dialogchar/rama_impressed.webp"
               alt="Sri Rama"
-              className="w-full h-full object-cover object-top filter contrast-[1.1]"
+              className="w-full h-full object-contain filter contrast-[1.05]"
             />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400">
-                Panggung Kehormatan
-              </span>
-              <Sparkles size={12} className="text-amber-400" />
-            </div>
+            <span className="block text-[10px] font-black uppercase tracking-[0.25em] text-amber-400">
+              Panggung Kehormatan
+            </span>
             <h2 className="text-lg sm:text-xl font-black text-neutral-100 tracking-tight leading-tight">
               Hall of Champions
             </h2>

@@ -17,7 +17,7 @@ import {
   Calendar,
   Layers,
   MousePointerClick,
-  Sparkles,
+  Megaphone,
   Check,
   AlertTriangle,
   Flame,
@@ -281,7 +281,7 @@ export default function AnnouncementFormDialog({
           <div className="flex items-center justify-between border-b border-white/10 px-6 py-4 bg-white/5 shrink-0">
             <div>
               <DialogTitle className="text-lg font-bold text-white tracking-wide flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-blue-400" />
+                <Megaphone className="h-5 w-5 text-[#ffd282]" />
                 {initialData ? 'Edit Announcement Studio' : 'Create New Announcement'}
               </DialogTitle>
               <p className="text-xs text-gray-400 mt-0.5">
@@ -510,7 +510,7 @@ export default function AnnouncementFormDialog({
                             : 'bg-white/10 text-gray-400'
                         }`}
                       >
-                        <Sparkles className="h-4 w-4" />
+                        <Megaphone className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
