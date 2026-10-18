@@ -55,6 +55,9 @@ export default function NotificationToast({
             <img
               src="/assets/notifikasi/notiffirstblood.png"
               alt="First Blood Frame"
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
               className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
             />
 
@@ -130,53 +133,86 @@ export default function NotificationToast({
         ) : (
           <div
             key={toast.id}
-            className="pointer-events-auto relative overflow-hidden flex flex-col gap-2 rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-950/80 via-black/85 to-emerald-950/60 backdrop-blur-xl px-4 py-3.5 shadow-[0_8px_32px_rgba(16,185,129,0.2),inset_0_1px_1px_rgba(255,255,255,0.2)] transition-all duration-300 hover:border-emerald-500/60 animate-toast-in w-full max-w-[380px]"
+            className="pointer-events-auto relative w-full max-w-[460px] aspect-[2043/770] select-none filter drop-shadow-[0_14px_36px_rgba(16,185,129,0.35)] animate-firstblood-slide transition-transform duration-200 hover:scale-[1.02]"
           >
-            <div className="flex gap-3.5 items-center relative z-10">
-              {/* Profile Image with Flag Badge Overlay */}
-              <div className="relative shrink-0">
-                <div className="rounded-full p-[2px] bg-gradient-to-tr from-emerald-600/30 via-emerald-500/70 to-teal-500/30 shadow-md">
-                  <ImageWithFallback
-                    src={toast.picture}
-                    alt={toast.username}
-                    size={42}
-                    rounded={true}
-                    className="h-[42px] w-[42px] rounded-full object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-emerald-400 bg-emerald-600 text-white shadow-sm shadow-emerald-950/50">
-                  <Flag size={10} />
-                </div>
-              </div>
+            {/* The ornate fantasy frame background */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/notifikasi/notifsolvenormal.webp"
+              alt="Normal Solve Frame"
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+            />
 
-              {/* Info Column */}
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-col gap-0.5 min-w-0">
-                  <span className="truncate text-[13px] font-black text-gray-100">{toast.username}</span>
-                  {toast.teamName && (
-                    <span className="truncate text-[10px] font-semibold text-gray-400 leading-none">
-                      Team: <span className="text-gray-200 font-bold">{toast.teamName}</span>
-                    </span>
-                  )}
+            {/* Ambient emerald inner aura */}
+            <div className="absolute inset-[15%] rounded-full bg-emerald-500/10 blur-xl pointer-events-none z-0" />
+
+            {/* Content positioned in the central dark stone slab */}
+            <div className="relative z-10 w-full h-full flex items-center justify-between pl-[17%] pr-[16%] pt-[3.5%] pb-[1.5%]">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                {/* Profile Image with Golden Emerald Flag Badge Overlay */}
+                <div className="relative shrink-0">
+                  <div className="rounded-full p-[2px] bg-gradient-to-tr from-amber-400 via-emerald-500 to-teal-400 shadow-[0_0_12px_rgba(16,185,129,0.7)]">
+                    <ImageWithFallback
+                      src={toast.picture}
+                      alt={toast.username}
+                      size={36}
+                      rounded={true}
+                      className="h-8 w-8 sm:h-9 sm:w-9 rounded-full object-cover"
+                    />
+                  </div>
+                  <div className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-amber-300/80 bg-gradient-to-b from-emerald-600 to-emerald-950 text-white shadow-[0_0_6px_rgba(16,185,129,0.9)]">
+                    <Flag size={9} />
+                  </div>
                 </div>
-                <div className="mt-2 text-[12px] leading-tight text-gray-200 font-semibold">
-                  just solved <span className="font-extrabold text-blue-400">{toast.challenge}</span> <span className="text-emerald-400 font-extrabold">(+{toast.points || 0} pts)</span>
+
+                {/* Info Column */}
+                <div className="flex-1 min-w-0 pr-1 flex flex-col justify-center">
+                  <div className="flex items-center gap-1.5 leading-none">
+                    <span className="truncate text-[12px] sm:text-[13px] font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                      {toast.username}
+                    </span>
+                    <span className="shrink-0 bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600 border border-amber-400/40 text-white font-black px-1.5 py-0.5 rounded text-[7.5px] sm:text-[8px] tracking-wider font-mono shadow-[0_0_8px_rgba(16,185,129,0.6)]">
+                      SOLVED
+                    </span>
+                  </div>
+
+                  {toast.teamName && (
+                    <div className="truncate text-[9.5px] font-medium text-gray-300 mt-1 leading-none">
+                      Team: <span className="text-emerald-300 font-bold">{toast.teamName}</span>
+                    </div>
+                  )}
+
+                  <div className={cn(
+                    "flex items-center gap-1 text-[11px] sm:text-[11.5px] leading-tight text-gray-200 font-medium min-w-0",
+                    toast.teamName ? "mt-1" : "mt-1.5"
+                  )}>
+                    <span className="shrink-0 text-gray-300">solved</span>
+                    <span className="truncate font-extrabold text-[#ffd282] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                      {toast.challenge}
+                    </span>
+                    <span className="shrink-0 text-emerald-400 font-extrabold font-mono text-[10.5px]">
+                      (+{toast.points || 0} pts)
+                    </span>
+                  </div>
                 </div>
               </div>
 
               {/* Close Button */}
               <button
                 onClick={() => onDismissSolve(toast.id)}
-                className="shrink-0 self-start -mt-1 -mr-1 rounded-full p-1 text-gray-400 transition-all hover:bg-white/10 hover:text-gray-200 active:scale-95"
-                aria-label="Dismiss"
+                className="shrink-0 self-center -mr-1 rounded-full p-1 text-gray-400 transition-all hover:bg-white/10 hover:text-white active:scale-95"
+                aria-label="Dismiss solve notification"
               >
                 <X size={14} />
               </button>
             </div>
 
-            {/* Animated progress bar */}
-            <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#0c2419]">
-              <div className="h-full bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-toast-progress-12s" />
+            {/* Subtle emerald progress bar along bottom of stone slab */}
+            <div className="absolute bottom-[27%] left-[21%] right-[21%] h-[2px] bg-emerald-950/60 rounded-full overflow-hidden pointer-events-none">
+              <div className="h-full bg-gradient-to-r from-amber-500 via-emerald-500 to-teal-400 animate-toast-progress-12s shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
             </div>
           </div>
         )

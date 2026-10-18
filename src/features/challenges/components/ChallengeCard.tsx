@@ -54,6 +54,18 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
     if (!isMaintenance) onOpenChallenge(challenge);
   };
 
+  const handleMouseEnter = () => {
+    if (isMaintenance) return;
+    const isBoss = normalizedDiff === 'Hard' || normalizedDiff === 'Impossible';
+    const avatarSrc = isBoss
+      ? '/assets/dialogchar/ravana_boss.webp'
+      : isSolved
+        ? '/assets/dialogchar/rama_impressed.webp'
+        : '/assets/dialogchar/rama_focused.webp';
+    const img = new Image();
+    img.src = avatarSrc;
+  };
+
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (isMaintenance || (event.key !== 'Enter' && event.key !== ' ')) return;
     event.preventDefault();
@@ -66,10 +78,11 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
       key={challenge.id}
       role={isMaintenance ? undefined : 'button'}
       tabIndex={isMaintenance ? undefined : 0}
-      className={`relative w-full h-full group ${isMaintenance ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-[1.025] hover:z-30'} transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060402] select-none
+      className={`relative w-full h-full group ${isMaintenance ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-[1.025] hover:z-30'} transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060402] select-none transform-gpu will-change-transform [contain:layout_style]
         ${isAnySolved ? 'opacity-65 hover:opacity-90' : 'opacity-100'}`}
       style={{ transformOrigin: 'center' }}
       onClick={isMaintenance ? undefined : handleOpen}
+      onMouseEnter={handleMouseEnter}
       onKeyDown={handleKeyDown}
     >
       {/* Hover Glow Overlay */}
@@ -83,14 +96,14 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
         <div className={`absolute top-0 left-6 right-6 h-[2px] rounded-full bg-gradient-to-r from-transparent ${cardHover.accentLine || 'via-[#e7a83e]'} to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_8px_rgba(231,168,62,0.8)]`} />
       )}
 
-      <div className={`relative h-full flex flex-col p-4 md:p-5 rounded-2xl border backdrop-blur-md transition-all duration-300 z-0 overflow-hidden
+      <div className={`relative h-full flex flex-col p-4 md:p-5 rounded-2xl border transition-all duration-300 z-0 overflow-hidden
         ${isMaintenance
           ? 'bg-amber-950/20 border-amber-500/25 border-dashed shadow-none'
           : isSolved
-            ? 'bg-gradient-to-b from-[#0a1810]/90 via-[#06120b]/95 to-[#030a06]/98 border-emerald-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(16,185,129,0.25)]'
+            ? 'bg-gradient-to-b from-[#0a1810]/95 via-[#06120b]/98 to-[#030a06] border-emerald-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(16,185,129,0.25)]'
             : isTeamSolved
-              ? 'bg-gradient-to-b from-[#140a1c]/90 via-[#0e0714]/95 to-[#07030a]/98 border-purple-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(168,85,247,0.25)]'
-              : 'bg-gradient-to-b from-[#18110b]/90 via-[#100b07]/95 to-[#080503]/98 border-[#d8a856]/25 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.15)] group-hover:border-[#e7a83e]/60 group-hover:shadow-[0_12px_36px_rgba(0,0,0,0.85),0_0_24px_rgba(231,168,62,0.18),inset_0_1px_1px_rgba(231,168,62,0.35)]'}`}
+              ? 'bg-gradient-to-b from-[#140a1c]/95 via-[#0e0714]/98 to-[#07030a] border-purple-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(168,85,247,0.25)]'
+              : 'bg-gradient-to-b from-[#18110b]/95 via-[#100b07]/98 to-[#080503] border-[#d8a856]/25 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.15)] group-hover:border-[#e7a83e]/60 group-hover:shadow-[0_12px_36px_rgba(0,0,0,0.85),0_0_24px_rgba(231,168,62,0.18),inset_0_1px_1px_rgba(231,168,62,0.35)]'}`}
       >
 
         {/* Sacred Pinaka Wheel Emblem Background Watermark (Gently Rotates on Hover) */}
@@ -98,7 +111,9 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
         <img
           src="/assets/wheel-emblem-Ck8lZNVB.webp"
           alt=""
-          className={`absolute -right-6 -bottom-6 w-32 h-32 object-contain pointer-events-none select-none transition-all duration-700 filter invert
+          loading="lazy"
+          decoding="async"
+          className={`absolute -right-6 -bottom-6 w-32 h-32 object-contain pointer-events-none select-none transition-transform duration-700 filter invert
             ${isAnySolved ? 'opacity-[0.02]' : 'opacity-[0.05] group-hover:opacity-[0.14] group-hover:rotate-45'}`}
         />
 

@@ -347,14 +347,15 @@ ${links || '- (No links)'}
                   return (
                     <div
                       title={isBoss ? 'Alengka Overlord Trial' : isSolved ? 'Pinaka Guardian (Solved!)' : 'Pinaka Guardian Trial'}
-                      className={`relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border-2 ${avatarBorder} ${avatarBg} transition-transform duration-300 hover:scale-105`}
-                      style={{ clipPath: 'polygon(0 0, 100% 4%, 90% 100%, 0% 96%)' }}
+                      className={`relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border ${avatarBorder} ${avatarBg} p-0.5 flex items-center justify-center transition-transform duration-300 hover:scale-105`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={avatarSrc}
                         alt=""
-                        className="w-full h-full object-cover object-top filter contrast-[1.08]"
+                        loading="eager"
+                        decoding="sync"
+                        className="w-full h-full object-contain filter contrast-[1.08]"
                       />
                     </div>
                   );

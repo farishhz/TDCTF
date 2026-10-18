@@ -162,7 +162,7 @@ export default function ChallengeListContent({
           >
             <div className="flex items-center justify-between gap-3 mb-5 border-b border-gray-200/50 dark:border-white/10 pb-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-6 w-2 rounded-full bg-gradient-to-b from-blue-400 via-cyan-400 to-indigo-600 shadow-[0_0_12px_rgba(59,130,246,0.6),inset_0_1px_1px_rgba(255,255,255,0.6)]" />
+                <div className="flex h-6 w-2 rounded-full bg-gradient-to-b from-amber-400 via-[#ffd282] to-[#d8a856] shadow-[0_0_12px_rgba(216,168,86,0.6),inset_0_1px_1px_rgba(255,255,255,0.6)]" />
                 <h2 className="text-lg md:text-xl font-black uppercase tracking-wider text-gray-900 dark:text-white">
                   {eventId === 'all' && String(category).toLowerCase() === 'intro'
                     ? `Intro (${String(settings.event_main_label || 'Main')})`

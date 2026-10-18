@@ -9,6 +9,7 @@ import { Toaster } from "react-hot-toast"
 import Navbar from '@/_layouts/Navbar'
 import ScrollToggle from '@/_layouts/components/ScrollToggle'
 import AppUpdateNotifier from '@/shared/components/AppUpdateNotifier'
+import AssetPreloader from '@/shared/components/AssetPreloader'
 import { AnnouncementEngineHost } from '@/features/announcements'
 import { ArenaTransitionProvider } from '@/shared/components/ArenaTransition'
 import { AuthProvider } from '@/shared/contexts/AuthContext'
@@ -130,6 +131,9 @@ export default async function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
+        {/* Preload critical solve notification frames so they display with zero render latency */}
+        <link rel="preload" as="image" href="/assets/notifikasi/notifsolvenormal.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/assets/notifikasi/notiffirstblood.png" type="image/png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -186,6 +190,7 @@ export default async function RootLayout({
                         <div className="pt-14">{children}</div>
                         <Toaster position="top-right" reverseOrder={false} />
                         <ScrollToggle />
+                        <AssetPreloader />
                         <AppUpdateNotifier />
                         <AnnouncementEngineHost />
                       </ArenaTransitionProvider>
