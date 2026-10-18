@@ -380,11 +380,53 @@ export function useNotifications() {
       }, 12000)
     }
 
+    const handleTestGeneral = (e: Event) => {
+      const detail = (e as CustomEvent<{
+        title: string
+        message: string
+        level: string
+        playSound?: boolean
+      }>).detail
+      if (!detail) return
+
+      const toastId = `toast-test-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+      setNotifToasts(prev => [
+        ...prev,
+        {
+          id: toastId,
+          title: detail.title || 'Notification',
+          message: detail.message || '',
+          level: detail.level || 'info',
+        },
+      ])
+
+      if (detail.playSound !== false) {
+        try {
+          triggerAudioDuck(2800)
+          const soundFile = detail.level === 'warning' ? '/sounds/tasks_incorect.mp3' : '/sounds/notif.mp3'
+          const audio = new Audio(soundFile)
+          audio.volume = 0.5
+          audio.play().catch(() => {
+            const fallback = new Audio('/sounds/notif.mp3')
+            fallback.volume = 0.5
+            fallback.play().catch(() => {})
+          })
+        } catch {}
+      }
+
+      setTimeout(() => {
+        setNotifToasts(prev => prev.filter(t => t.id !== toastId))
+      }, 12000)
+    }
+
     window.addEventListener('tdctf:test-solve-toast', handleTestSolve)
+    window.addEventListener('tdctf:test-general-toast', handleTestGeneral)
     return () => {
       window.removeEventListener('tdctf:test-solve-toast', handleTestSolve)
+      window.removeEventListener('tdctf:test-general-toast', handleTestGeneral)
     }
   }, [])
+
 
   return {
     notifOpen,

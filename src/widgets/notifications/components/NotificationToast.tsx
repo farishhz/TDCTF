@@ -1,19 +1,80 @@
-import { X, Megaphone, Server, Flag, Skull, Lightbulb } from 'lucide-react'
+import { X, Megaphone, Server, Flag, Skull, Lightbulb, ShieldAlert } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
 import ImageWithFallback from '@/shared/components/ImageWithFallback'
 
-function getToastIcon(level: string) {
+function getNotificationFrameConfig(level: string) {
   switch (level) {
-    case 'info_challenges':
-      return { Icon: Flag, bg: 'bg-emerald-500/10', ring: 'ring-emerald-500/20', text: 'text-emerald-400', progressColor: 'bg-emerald-500' }
-    case 'info_platform':
-      return { Icon: Server, bg: 'bg-indigo-500/10', ring: 'ring-indigo-500/20', text: 'text-indigo-400', progressColor: 'bg-indigo-500' }
-    case 'info':
-      return { Icon: Megaphone, bg: 'bg-orange-500/10', ring: 'ring-orange-500/20', text: 'text-orange-400', progressColor: 'bg-orange-500' }
     case 'hint':
-      return { Icon: Lightbulb, bg: 'bg-amber-500/10', ring: 'ring-amber-500/20', text: 'text-amber-400', progressColor: 'bg-amber-500' }
+      return {
+        src: '/assets/notifikasi/hint.webp',
+        alt: 'Hint Notification Frame',
+        dropShadow: 'drop-shadow-[0_14px_36px_rgba(245,158,11,0.38)]',
+        aura: 'bg-amber-500/10',
+        Icon: Lightbulb,
+        iconRing: 'bg-gradient-to-tr from-amber-400 via-yellow-500 to-amber-600 shadow-[0_0_12px_rgba(245,158,11,0.7)]',
+        iconBg: 'bg-gradient-to-b from-amber-600 to-amber-950',
+        badge: 'HINT',
+        badgeClass: 'bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700 border border-amber-400/40 text-white shadow-[0_0_8px_rgba(245,158,11,0.6)]',
+        progressBar: 'bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 shadow-[0_0_8px_rgba(245,158,11,0.9)]',
+        trackBg: 'bg-amber-950/60',
+      }
+    case 'info_challenges':
+      return {
+        src: '/assets/notifikasi/info_challenges.webp',
+        alt: 'Challenge Notification Frame',
+        dropShadow: 'drop-shadow-[0_14px_36px_rgba(14,165,233,0.38)]',
+        aura: 'bg-sky-500/10',
+        Icon: Flag,
+        iconRing: 'bg-gradient-to-tr from-sky-400 via-blue-500 to-cyan-400 shadow-[0_0_12px_rgba(14,165,233,0.7)]',
+        iconBg: 'bg-gradient-to-b from-blue-600 to-slate-950',
+        badge: 'CHALLENGE',
+        badgeClass: 'bg-gradient-to-r from-sky-600 via-blue-600 to-cyan-600 border border-sky-400/40 text-white shadow-[0_0_8px_rgba(14,165,233,0.6)]',
+        progressBar: 'bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 shadow-[0_0_8px_rgba(14,165,233,0.9)]',
+        trackBg: 'bg-sky-950/60',
+      }
+    case 'info_platform':
+      return {
+        src: '/assets/notifikasi/info_platform.webp',
+        alt: 'Platform Notification Frame',
+        dropShadow: 'drop-shadow-[0_14px_36px_rgba(168,85,247,0.38)]',
+        aura: 'bg-purple-500/10',
+        Icon: Server,
+        iconRing: 'bg-gradient-to-tr from-purple-400 via-fuchsia-500 to-indigo-500 shadow-[0_0_12px_rgba(168,85,247,0.7)]',
+        iconBg: 'bg-gradient-to-b from-purple-700 to-purple-950',
+        badge: 'PLATFORM',
+        badgeClass: 'bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 border border-purple-400/40 text-white shadow-[0_0_8px_rgba(168,85,247,0.6)]',
+        progressBar: 'bg-gradient-to-r from-purple-400 via-fuchsia-500 to-indigo-400 shadow-[0_0_8px_rgba(168,85,247,0.9)]',
+        trackBg: 'bg-purple-950/60',
+      }
+    case 'warning':
+      return {
+        src: '/assets/notifikasi/warning.webp',
+        alt: 'Warning Notification Frame',
+        dropShadow: 'drop-shadow-[0_14px_36px_rgba(225,29,72,0.42)]',
+        aura: 'bg-rose-600/10',
+        Icon: ShieldAlert,
+        iconRing: 'bg-gradient-to-tr from-red-500 via-rose-600 to-amber-500 shadow-[0_0_12px_rgba(225,29,72,0.7)]',
+        iconBg: 'bg-gradient-to-b from-red-700 to-red-950',
+        badge: 'WARNING',
+        badgeClass: 'bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 border border-red-400/40 text-white shadow-[0_0_8px_rgba(225,29,72,0.6)]',
+        progressBar: 'bg-gradient-to-r from-red-500 via-rose-600 to-amber-600 shadow-[0_0_8px_rgba(225,29,72,0.9)]',
+        trackBg: 'bg-red-950/60',
+      }
+    case 'info':
     default:
-      return { Icon: Flag, bg: 'bg-blue-500/10', ring: 'ring-blue-500/20', text: 'text-blue-400', progressColor: 'bg-blue-500' }
+      return {
+        src: '/assets/notifikasi/info.webp',
+        alt: 'Announcement Notification Frame',
+        dropShadow: 'drop-shadow-[0_14px_36px_rgba(217,119,6,0.38)]',
+        aura: 'bg-amber-600/10',
+        Icon: Megaphone,
+        iconRing: 'bg-gradient-to-tr from-amber-400 via-orange-500 to-amber-600 shadow-[0_0_12px_rgba(217,119,6,0.7)]',
+        iconBg: 'bg-gradient-to-b from-amber-600 to-stone-950',
+        badge: 'INFO',
+        badgeClass: 'bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 border border-amber-400/40 text-white shadow-[0_0_8px_rgba(217,119,6,0.6)]',
+        progressBar: 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 shadow-[0_0_8px_rgba(217,119,6,0.9)]',
+        trackBg: 'bg-amber-950/60',
+      }
   }
 }
 
@@ -218,40 +279,77 @@ export default function NotificationToast({
         )
       ))}
 
-      {/* Stacked notification toasts */}
+      {/* Stacked notification toasts using fantasy ornate frames */}
       {visibleNotifToasts.map((toast) => {
-        const { Icon, bg, ring, text, progressColor } = getToastIcon(toast.level)
+        const frame = getNotificationFrameConfig(toast.level)
+        const Icon = frame.Icon
+
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto relative overflow-hidden flex flex-col gap-2 rounded-xl border border-gray-800/80 bg-[#0d1117]/90 backdrop-blur-md px-4 py-3.5 shadow-[0_0_20px_rgba(0,0,0,0.3)] transition-all hover:border-gray-700 animate-toast-in w-full max-w-[380px]"
+            className={cn(
+              "pointer-events-auto relative w-full max-w-[460px] aspect-[2043/770] select-none filter animate-firstblood-slide transition-transform duration-200 hover:scale-[1.02]",
+              frame.dropShadow
+            )}
           >
-            {/* Top Row: Icon, Title, Close */}
-            <div className="flex items-center gap-2.5 relative z-10">
-              <div className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ring-1", bg, ring)}>
-                <Icon size={14} className={text} />
-              </div>
-              <span className="truncate text-[13px] font-bold text-gray-100">{toast.title}</span>
+            {/* The ornate fantasy frame background */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={frame.src}
+              alt={frame.alt}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+            />
 
+            {/* Ambient glowing aura */}
+            <div className={cn("absolute inset-[15%] rounded-full blur-xl pointer-events-none z-0", frame.aura)} />
+
+            {/* Content positioned in the central dark stone slab */}
+            <div className="relative z-10 w-full h-full flex items-center justify-between pl-[17%] pr-[16%] pt-[3.5%] pb-[1.5%]">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                {/* Jewel Badge Icon */}
+                <div className="relative shrink-0">
+                  <div className={cn("rounded-full p-[2px]", frame.iconRing)}>
+                    <div className={cn("flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-white shadow-inner", frame.iconBg)}>
+                      <Icon size={14} className="text-white" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Info Column */}
+                <div className="flex-1 min-w-0 pr-1 flex flex-col justify-center">
+                  <div className="flex items-center gap-1.5 leading-none">
+                    <span className="truncate text-[12px] sm:text-[13px] font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-[190px] sm:max-w-[210px]">
+                      {toast.title}
+                    </span>
+                    <span className={cn("shrink-0 text-white font-black px-1.5 py-0.5 rounded text-[7.5px] sm:text-[8px] tracking-wider font-mono", frame.badgeClass)}>
+                      {frame.badge}
+                    </span>
+                  </div>
+
+                  {toast.message && (
+                    <div className="text-[10px] sm:text-[10.5px] leading-tight text-gray-200 font-medium line-clamp-2 mt-1 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                      {toast.message}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Close Button */}
               <button
                 onClick={() => onDismissToast(toast.id)}
-                className="ml-auto shrink-0 rounded p-1 text-gray-400 transition-all hover:bg-white/10 hover:text-gray-300"
+                className="shrink-0 self-center -mr-1 rounded-full p-1 text-gray-400 transition-all hover:bg-white/10 hover:text-white active:scale-95"
                 aria-label="Dismiss notification"
               >
                 <X size={14} />
               </button>
             </div>
 
-            {/* Bottom Row: Description - max 3 lines */}
-            {toast.message && (
-              <div className="text-[11px] leading-normal text-gray-400 line-clamp-3 whitespace-pre-line break-words relative z-10">
-                {toast.message}
-              </div>
-            )}
-
-            {/* Animated progress bar */}
-            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gray-950">
-              <div className={cn("h-full", progressColor, "animate-toast-progress-15s")} />
+            {/* Subtle progress bar along bottom of stone slab */}
+            <div className={cn("absolute bottom-[27%] left-[21%] right-[21%] h-[2px] rounded-full overflow-hidden pointer-events-none", frame.trackBg)}>
+              <div className={cn("h-full animate-toast-progress-15s", frame.progressBar)} />
             </div>
           </div>
         )
@@ -266,3 +364,4 @@ export default function NotificationToast({
     </div>
   )
 }
+

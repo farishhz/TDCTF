@@ -3,9 +3,14 @@
 import { useEffect } from 'react'
 
 const CRITICAL_ASSETS = [
-  // Solve Notification Frames
+  // Solve & Event Notification Frames
   '/assets/notifikasi/notifsolvenormal.webp',
   '/assets/notifikasi/notiffirstblood.png',
+  '/assets/notifikasi/hint.webp',
+  '/assets/notifikasi/info.webp',
+  '/assets/notifikasi/info_challenges.webp',
+  '/assets/notifikasi/info_platform.webp',
+  '/assets/notifikasi/warning.webp',
   // Emblems & Watermarks
   '/assets/wheel-emblem-Ck8lZNVB.webp',
   // Dialog & Modal Characters
@@ -13,6 +18,7 @@ const CRITICAL_ASSETS = [
   '/assets/dialogchar/rama_impressed.webp',
   '/assets/dialogchar/ravana_boss.webp',
 ]
+
 
 const CRITICAL_SOUNDS = [
   '/sounds/notif_solves.mp3',
