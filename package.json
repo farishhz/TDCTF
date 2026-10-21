@@ -14,7 +14,8 @@
     "dev": "rimraf .next-dev && next dev",
     "build": "rimraf .next && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "import-challenges": "node scripts/import-challenges.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -29,6 +30,7 @@
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-switch": "^1.2.6",
     "@supabase/supabase-js": "^2.38.4",
+    "@types/jszip": "^3.4.0",
     "@types/leaflet": "^1.9.21",
     "canvas-confetti": "^1.9.3",
     "chart.js": "^4.5.1",
@@ -39,6 +41,7 @@
     "date-fns": "^4.1.0",
     "framer-motion": "^12.23.19",
     "html-to-image": "^1.11.13",
+    "jszip": "^3.10.2",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.544.0",
     "next": "14.2.35",

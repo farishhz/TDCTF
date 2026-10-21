@@ -176,11 +176,14 @@ export function useChallengeDialogState({
         // We do this by building the URL as a signed request via a hidden <a> element.
         // However, since our proxy endpoint reads the Authorization header (not a cookie),
         // we must use fetch to add the header, then trigger the save via a Blob URL.
-        // To avoid double-buffering the entire file in the browser, we stream it:
-        const { data: sessionData } = await supabase.auth.getSession()
+        // Send Authorization header only for internal/relative URLs or same-origin requests
+        const isExternal = /^https?:\/\//i.test(attachment.url) && typeof window !== 'undefined' && !attachment.url.startsWith(window.location.origin)
         const headers: Record<string, string> = {}
-        if (sessionData?.session?.access_token) {
-          headers['Authorization'] = `Bearer ${sessionData.session.access_token}`
+        if (!isExternal) {
+          const { data: sessionData } = await supabase.auth.getSession()
+          if (sessionData?.session?.access_token) {
+            headers['Authorization'] = `Bearer ${sessionData.session.access_token}`
+          }
         }
 
         const response = await fetch(attachment.url, { headers })

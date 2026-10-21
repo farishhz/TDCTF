@@ -86,3 +86,19 @@ export type ChallengePayload = {
   flag_placeholder?: boolean
   services?: string[]
 }
+
+export type BulkImportChallengeItem = {
+  id?: string
+  title: string
+  author?: string
+  description: string
+  category: string
+  points: number
+  difficulty: string
+  flag: string
+  hasFlag: boolean
+  attachments: Attachment[]
+  is_active: boolean
+  event_id: string | null
+  error?: string
+}

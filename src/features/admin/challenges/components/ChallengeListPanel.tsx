@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Loader2 } from 'lucide-react'
+import { Loader2, Upload } from 'lucide-react'
 import { Button } from '@/shared/ui'
 import { AdminDataSurface, AdminEmptyState, AdminListSurface, AdminStickyToolbar } from '@/features/admin/ui'
 import AdminChallengesToolbar from './AdminChallengesToolbar'
@@ -22,6 +22,7 @@ interface ChallengeListPanelProps {
   onFiltersChange: React.Dispatch<React.SetStateAction<AdminChallengeFilterState>>
   onEventChange: (eventId: AdminChallengeEventId) => void
   onAdd: () => void
+  onOpenBulkImport?: () => void
   onEdit: (challenge: Challenge) => void
   onDelete: (id: string) => void
   onViewFlag: (id: string) => void
@@ -42,6 +43,7 @@ const ChallengeListPanel: React.FC<ChallengeListPanelProps> = ({
   onFiltersChange,
   onEventChange,
   onAdd,
+  onOpenBulkImport,
   onEdit,
   onDelete,
   onViewFlag,
@@ -52,7 +54,20 @@ const ChallengeListPanel: React.FC<ChallengeListPanelProps> = ({
   scheduledJobsMap,
 }) => {
   const headerActions = (
-    <Button onClick={onAdd} size="sm" className="rounded-xl">+ Add Challenge</Button>
+    <div className="flex items-center gap-2">
+      {onOpenBulkImport && (
+        <Button
+          onClick={onOpenBulkImport}
+          variant="outline"
+          size="sm"
+          className="rounded-xl flex items-center gap-1.5 border-emerald-500/30 hover:border-emerald-500/60 text-emerald-600 dark:text-emerald-400"
+        >
+          <Upload className="w-3.5 h-3.5" />
+          Import Challenges
+        </Button>
+      )}
+      <Button onClick={onAdd} size="sm" className="rounded-xl">+ Add Challenge</Button>
+    </div>
   )
 
   const syncStatus = isRefreshing ? (

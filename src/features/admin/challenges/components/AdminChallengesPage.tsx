@@ -14,6 +14,7 @@ import ChallengeFormDialogHost from './ChallengeFormDialogHost'
 import { FlagPreviewDialog } from './FlagPreviewDialog'
 import RepostModal from './RepostModal'
 import ScheduleModal from './ScheduleModal'
+import { BulkImportDialog } from './BulkImportDialog'
 import { useAdminChallengesData } from '../hooks/useAdminChallengesData'
 import { useChallengeForm } from '../hooks/useChallengeForm'
 import { getAdminScope, getEvents, getFilteredAdminChallenges } from '../lib'
@@ -58,6 +59,7 @@ export default function AdminChallengesPage() {
 
   // Local Page State
   const [openForm, setOpenForm] = useState(false)
+  const [openBulkImport, setOpenBulkImport] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [pendingDelete, setPendingDelete] = useState<Challenge | null>(null)
   const [repostTarget, setRepostTarget] = useState<Challenge | null>(null)
@@ -185,6 +187,7 @@ export default function AdminChallengesPage() {
             onFiltersChange={setFilters}
             onEventChange={setEventId}
             onAdd={handleOpenAdd}
+            onOpenBulkImport={() => setOpenBulkImport(true)}
             onEdit={handleOpenEdit}
             onDelete={handleAskDelete}
             onViewFlag={handleViewFlag}
@@ -204,6 +207,15 @@ export default function AdminChallengesPage() {
         events={events}
         hideMainEventOption={!isGlobalAdmin}
         onSubmitSuccess={() => { initAdminData(true) }}
+      />
+
+      <BulkImportDialog
+        open={openBulkImport}
+        onOpenChange={setOpenBulkImport}
+        events={events}
+        categories={dbCategories.map(c => c.name)}
+        currentEventId={eventId}
+        onSuccess={() => { initAdminData(true) }}
       />
 
       <ConfirmDialog
