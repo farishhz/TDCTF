@@ -30,7 +30,7 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { cn } from '@/shared/lib/utils'
-import { DIALOG_FORM_CONTENT_CLASS } from '@/shared/styles'
+import { DIALOG_CONTENT_CLASS_4XL } from '@/shared/styles'
 import type { Event } from '@/shared/types'
 import type { BulkImportChallengeItem } from '../types'
 import {
@@ -246,12 +246,13 @@ export function BulkImportDialog({
 
   const totalAttachments = challenges.reduce((acc, c) => acc + (c.attachments?.length || 0), 0)
   const missingFlagCount = challenges.filter((c) => !c.hasFlag).length
+  const missingDescCount = challenges.filter((c) => !c.description || c.description.trim() === '' || c.description.startsWith('Tantangan ')).length
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className={cn(DIALOG_FORM_CONTENT_CLASS, 'max-w-4xl p-0 overflow-hidden')}>
-        {/* Header */}
-        <DialogHeader className="p-6 pb-4 border-b border-gray-200/50 dark:border-gray-800/50 bg-gradient-to-r from-emerald-500/10 via-amber-500/5 to-transparent">
+      <DialogContent className={cn(DIALOG_CONTENT_CLASS_4XL, 'flex flex-col h-[90vh] max-h-[90vh] max-w-4xl p-0 overflow-hidden')}>
+        {/* Header - Fixed */}
+        <DialogHeader className="shrink-0 p-5 md:p-6 pb-4 border-b border-gray-200/50 dark:border-gray-800/50 bg-gradient-to-r from-emerald-500/10 via-amber-500/5 to-transparent">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
@@ -310,8 +311,8 @@ export function BulkImportDialog({
           </div>
         </DialogHeader>
 
-        {/* Content Area */}
-        <div className="p-6 max-h-[70vh] overflow-y-auto">
+        {/* Content Area - Scrollable */}
+        <div className="flex-1 overflow-y-auto p-5 md:p-6 min-h-0">
           {/* STEP 1: Upload & Config */}
           {step === 1 && (
             <div className="space-y-6">
@@ -403,20 +404,26 @@ export function BulkImportDialog({
                       <span className="font-semibold text-gray-900 dark:text-gray-100 text-sm">
                         {selectedFile.name}
                       </span>
-                      <span className="text-xs text-gray-500">
-                        {(selectedFile.size / 1024 / 1024).toFixed(2)} MB • Klik untuk mengganti
+                      <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                        ✓ {(selectedFile.size / 1024 / 1024).toFixed(2)} MB • Klik untuk mengganti file
                       </span>
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center gap-2 text-gray-500 dark:text-gray-400">
+                    <div className="flex flex-col items-center gap-3 text-gray-500 dark:text-gray-400">
                       <div className="w-12 h-12 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400">
                         <Upload className="w-6 h-6" />
                       </div>
-                      <span className="font-medium text-sm text-gray-700 dark:text-gray-300">
-                        Klik atau Drag & Drop file .ZIP atau .JSON ke sini
-                      </span>
-                      <span className="text-xs text-gray-500">
-                        Mendukung struktur folder CTF (seperti folder ITFEST dengan README.md dan file lampiran)
+                      <div className="text-center">
+                        <span className="font-semibold text-sm text-gray-800 dark:text-gray-200 block">
+                          Klik atau Drag & Drop file .ZIP atau .JSON ke sini
+                        </span>
+                        <span className="text-xs text-gray-500 block mt-0.5">
+                          Mendukung struktur folder CTF (seperti arsip zip ITFEST atau challenges_summary.json)
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold shadow hover:bg-emerald-700 transition">
+                        <Upload className="w-3.5 h-3.5" />
+                        Pilih File (.zip / .json)
                       </span>
                     </div>
                   )}
@@ -459,6 +466,9 @@ export function BulkImportDialog({
                   <span className="px-3 py-1 rounded-lg bg-blue-500/10 text-xs font-semibold text-blue-600 dark:text-blue-400">
                     {totalAttachments} Lampiran
                   </span>
+                  <span className="px-3 py-1 rounded-lg bg-purple-500/10 text-xs font-semibold text-purple-600 dark:text-purple-400">
+                    Deskripsi Siap: {challenges.length - missingDescCount}/{challenges.length}
+                  </span>
                 </div>
 
                 <div className="relative w-full sm:w-64">
@@ -480,6 +490,7 @@ export function BulkImportDialog({
                     <thead className="bg-gray-50/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10 backdrop-blur-md">
                       <tr>
                         <th className="p-3 font-semibold text-gray-600 dark:text-gray-300">Judul</th>
+                        <th className="p-3 font-semibold text-gray-600 dark:text-gray-300 min-w-[200px]">Deskripsi</th>
                         <th className="p-3 font-semibold text-gray-600 dark:text-gray-300">Kategori</th>
                         <th className="p-3 font-semibold text-gray-600 dark:text-gray-300">Poin & Diff</th>
                         <th className="p-3 font-semibold text-gray-600 dark:text-gray-300">Flag</th>
@@ -494,12 +505,23 @@ export function BulkImportDialog({
                         return (
                           <tr key={originalIndex} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/30">
                             {/* Title */}
-                            <td className="p-3 font-medium text-gray-900 dark:text-gray-100 max-w-[180px]">
+                            <td className="p-3 font-medium text-gray-900 dark:text-gray-100 max-w-[160px]">
                               <input
                                 type="text"
                                 value={item.title}
                                 onChange={(e) => updateChallenge(originalIndex, 'title', e.target.value)}
                                 className="w-full px-2 py-1 text-xs rounded border border-transparent hover:border-gray-300 focus:border-emerald-500 bg-transparent font-semibold"
+                              />
+                            </td>
+
+                            {/* Description */}
+                            <td className="p-3 min-w-[200px] max-w-[280px]">
+                              <textarea
+                                rows={2}
+                                value={item.description}
+                                onChange={(e) => updateChallenge(originalIndex, 'description', e.target.value)}
+                                className="w-full px-2 py-1 text-xs rounded border border-gray-200 dark:border-gray-800 bg-transparent resize-y text-gray-700 dark:text-gray-300 focus:border-emerald-500 focus:bg-white dark:focus:bg-gray-900 leading-relaxed font-sans"
+                                placeholder="Deskripsi tantangan..."
                               />
                             </td>
 
@@ -667,8 +689,8 @@ export function BulkImportDialog({
           )}
         </div>
 
-        {/* Footer Actions */}
-        <DialogFooter className="p-4 border-t border-gray-200/50 dark:border-gray-800/50 bg-gray-50/50 dark:bg-gray-900/50 flex items-center justify-between">
+        {/* Footer Actions - Fixed at Bottom */}
+        <DialogFooter className="shrink-0 p-4 border-t border-gray-200/50 dark:border-gray-800/50 bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-md flex items-center justify-between">
           {step === 1 && (
             <div className="flex items-center justify-between w-full">
               <Button type="button" variant="outline" size="sm" onClick={handleClose}>
@@ -677,9 +699,21 @@ export function BulkImportDialog({
               <Button
                 type="button"
                 size="sm"
-                onClick={handleParse}
-                disabled={!selectedFile || parsing}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl flex items-center gap-1.5"
+                onClick={() => {
+                  if (!selectedFile) {
+                    document.getElementById(fileInputId)?.click()
+                    toast('Silakan pilih file (.zip atau .json) tantangan terlebih dahulu.', { icon: '📁' })
+                    return
+                  }
+                  handleParse()
+                }}
+                disabled={parsing}
+                className={cn(
+                  'rounded-xl flex items-center gap-1.5 transition-all text-white font-medium',
+                  selectedFile
+                    ? 'bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/30 ring-2 ring-emerald-500/20'
+                    : 'bg-emerald-600/70 hover:bg-emerald-600'
+                )}
               >
                 {parsing ? (
                   <>
@@ -688,7 +722,7 @@ export function BulkImportDialog({
                   </>
                 ) : (
                   <>
-                    Proses & Preview
+                    {selectedFile ? 'Proses & Preview' : 'Pilih File untuk Preview'}
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

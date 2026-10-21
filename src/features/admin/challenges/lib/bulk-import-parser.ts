@@ -242,16 +242,25 @@ export async function parseChallengesFromZip(
       const hasRealFlag = Boolean(rawFlag && !rawFlag.toLowerCase().includes('belum'))
 
       // Try finding corresponding markdown file by name or path
-      let desc = ''
-      let author = ''
+      let desc = item.description ? String(item.description).trim() : ''
+      let author = item.author ? String(item.author).trim() : ''
       let files: string[] = Array.isArray(item.files) ? item.files.map(String) : []
       let mdFlag = ''
 
-      const matchingMd = Object.values(markdownFiles).find(md => {
-        const lowerPath = md.path.toLowerCase()
+      // 1. Try path match with normalized slashes
+      let matchingMd = Object.values(markdownFiles).find(md => {
+        const normPath = md.path.replace(/\\/g, '/').toLowerCase()
         const lowerName = rawName.toLowerCase()
-        return lowerPath.includes(`/${lowerName}/`) || lowerPath.includes(`/${lowerName}.md`)
+        return normPath.includes(`/${lowerName}/`) || normPath.endsWith(`/${lowerName}.md`)
       })
+
+      // 2. Fallback: match by title header in markdown content
+      if (!matchingMd) {
+        matchingMd = Object.values(markdownFiles).find(md => {
+          const titleMatch = md.content.match(/^#\s+(.+)$/m)
+          return titleMatch && titleMatch[1].trim().toLowerCase() === rawName.toLowerCase()
+        })
+      }
 
       if (matchingMd) {
         const parsedMd = parseMarkdownChallenge(matchingMd.content)

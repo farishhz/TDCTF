@@ -283,15 +283,24 @@ async function main() {
       const rawFlag = item.flag ? String(item.flag).trim() : ''
       const hasRealFlag = Boolean(rawFlag && !rawFlag.toLowerCase().includes('belum'))
 
-      let desc = ''
+      let desc = item.description ? String(item.description).trim() : ''
       let files = Array.isArray(item.files) ? item.files.map(String) : []
       let mdFlag = ''
 
-      // Find matching md file
-      const matchingMd = mdFiles.find((f) => {
-        const lower = f.toLowerCase()
-        return lower.includes(path.sep + rawName.toLowerCase() + path.sep) || lower.endsWith(rawName.toLowerCase() + '.md')
+      // Find matching md file by normalized path or content header
+      let matchingMd = mdFiles.find((f) => {
+        const norm = f.split(path.sep).join('/').toLowerCase()
+        const lowerName = rawName.toLowerCase()
+        return norm.includes('/' + lowerName + '/') || norm.endsWith('/' + lowerName + '.md')
       })
+
+      if (!matchingMd) {
+        matchingMd = mdFiles.find((f) => {
+          const content = fs.readFileSync(f, 'utf8')
+          const titleMatch = content.match(/^#\s+(.+)$/m)
+          return titleMatch && titleMatch[1].trim().toLowerCase() === rawName.toLowerCase()
+        })
+      }
 
       if (matchingMd) {
         const parsedMd = parseMarkdownChallenge(fs.readFileSync(matchingMd, 'utf8'))
