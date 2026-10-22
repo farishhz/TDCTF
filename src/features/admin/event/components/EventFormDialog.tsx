@@ -59,6 +59,18 @@ const EventFormDialog: React.FC<EventFormDialogProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(DIALOG_FORM_CONTENT_CLASS, "flex h-[85vh] max-h-[85vh] max-w-3xl flex-col overflow-hidden p-5 md:p-6")}
+        onPointerDownOutside={(e) => {
+          const target = e.target as HTMLElement | null
+          if (target?.closest?.('[data-radix-popper-content-wrapper], [data-radix-select-content], [role="listbox"], [role="option"]')) {
+            e.preventDefault()
+          }
+        }}
+        onInteractOutside={(e) => {
+          const target = e.target as HTMLElement | null
+          if (target?.closest?.('[data-radix-popper-content-wrapper], [data-radix-select-content], [role="listbox"], [role="option"]')) {
+            e.preventDefault()
+          }
+        }}
       >
         <DialogHeader className="shrink-0 border-b pb-3 dark:border-gray-800">
           <DialogTitle className="text-base font-semibold text-gray-900 dark:text-gray-100">
@@ -146,7 +158,7 @@ const EventFormDialog: React.FC<EventFormDialogProps> = ({
                     onValueChange={(value) => onChange({ ...formData, event_mode: value as EventMode })}
                   >
                     <SelectTrigger className={ADMIN_SELECT_TRIGGER_CLASS}>
-                      <SelectValue />
+                      <SelectValue placeholder="Select event mode" />
                     </SelectTrigger>
                     <SelectContent className={ADMIN_SELECT_CONTENT_CLASS}>
                       <SelectItem value="competition">🏆 Competition Mode (Scoreboard Frozen after End Time)</SelectItem>
@@ -163,11 +175,11 @@ const EventFormDialog: React.FC<EventFormDialogProps> = ({
                 <div className={`max-w-md ${ADMIN_FORM_FIELD_CLASS}`}>
                   <Label>Join Mode</Label>
                   <Select
-                    value={formData.join_mode}
+                    value={formData.join_mode || 'open'}
                     onValueChange={(value) => onChange({ ...formData, join_mode: value as EventJoinMode })}
                   >
                     <SelectTrigger className={ADMIN_SELECT_TRIGGER_CLASS}>
-                      <SelectValue />
+                      <SelectValue placeholder="Select join mode" />
                     </SelectTrigger>
                     <SelectContent className={ADMIN_SELECT_CONTENT_CLASS}>
                       <SelectItem value="open">Open (direct join)</SelectItem>

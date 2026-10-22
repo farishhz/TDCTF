@@ -19,7 +19,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-xl border border-gray-200/80 bg-white/70 px-3 py-2 text-sm text-gray-900 caret-transparent shadow-sm backdrop-blur-md transition-all data-[placeholder]:text-gray-500 hover:border-blue-500/40 focus-visible:outline-none focus-visible:border-blue-500/70 focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700/80 dark:bg-[#111622]/80 dark:text-gray-100 [&>span]:line-clamp-1",
+      "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-xl border border-gray-200/80 bg-white/70 px-3 py-2 text-sm text-gray-900 caret-transparent shadow-sm backdrop-blur-md transition-all data-[placeholder]:text-gray-500 hover:border-blue-500/40 focus-visible:outline-none focus-visible:border-blue-500/70 focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700/80 dark:bg-[#111622]/80 dark:text-gray-100 [&>span]:line-clamp-1 cursor-pointer",
       className
     )}
     {...props}
@@ -72,17 +72,21 @@ SelectScrollDownButton.displayName =
 const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
->(({ className, children, position = "popper", ...props }, ref) => (
+>(({ className, children, position = "popper", onCloseAutoFocus, ...props }, ref) => (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        "relative z-50 max-h-[--radix-select-content-available-height] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-xl border border-gray-200/80 bg-white/95 text-gray-900 shadow-xl shadow-blue-500/5 backdrop-blur-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:border-gray-800/90 dark:bg-[#111622]/95 dark:text-gray-100 origin-[--radix-select-content-transform-origin]",
+        "relative z-[10010] max-h-96 min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-xl border border-gray-200/80 bg-white/95 text-gray-900 shadow-2xl backdrop-blur-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:border-gray-800/90 dark:bg-[#111622]/95 dark:text-gray-100 origin-[--radix-select-content-transform-origin]",
         position === "popper" &&
           "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
         className
       )}
       position={position}
+      onCloseAutoFocus={(e) => {
+        e.preventDefault()
+        onCloseAutoFocus?.(e)
+      }}
       {...props}
     >
       <SelectScrollUpButton />
@@ -90,7 +94,7 @@ const SelectContent = React.forwardRef<
         className={cn(
           "p-1",
           position === "popper" &&
-            "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+            "w-full min-w-[var(--radix-select-trigger-width)]"
         )}
       >
         {children}
@@ -120,7 +124,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-default select-none items-center rounded-lg py-1.5 pl-2 pr-8 text-sm caret-transparent outline-none transition-colors focus:bg-blue-500/15 focus:text-blue-700 hover:bg-blue-500/10 hover:text-blue-700 data-[highlighted]:bg-blue-500/15 data-[highlighted]:text-blue-700 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-blue-500/20 dark:focus:text-blue-300 dark:hover:bg-blue-500/15 dark:hover:text-blue-300 dark:data-[highlighted]:bg-blue-500/20 dark:data-[highlighted]:text-blue-300",
+      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-2 pl-3 pr-8 text-sm caret-transparent outline-none transition-colors focus:bg-blue-500/15 focus:text-blue-700 hover:bg-blue-500/10 hover:text-blue-700 data-[highlighted]:bg-blue-500/15 data-[highlighted]:text-blue-700 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-blue-500/20 dark:focus:text-blue-300 dark:hover:bg-blue-500/15 dark:hover:text-blue-300 dark:data-[highlighted]:bg-blue-500/20 dark:data-[highlighted]:text-blue-300",
       className
     )}
     {...props}
