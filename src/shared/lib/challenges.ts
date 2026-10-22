@@ -330,7 +330,7 @@ export async function submitFlag(challengeId: string, flag: string): Promise<Sub
 
   if (error) {
     console.error('RPC error:', error);
-    return { success: false, message: 'Failed to submit flag' };
+    return { success: false, message: error.message || 'Failed to submit flag' };
   }
 
   const result = data as Partial<SubmitFlagResult> | null;

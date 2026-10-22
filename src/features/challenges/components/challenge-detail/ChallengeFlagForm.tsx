@@ -58,8 +58,8 @@ export default function ChallengeFlagForm({
       )}
 
       {eventEnded && (
-        <div className="mb-2 text-center text-xs font-bold text-red-500 dark:text-red-400">
-          Waktu perlombaan telah habis. Anda tidak dapat melakukan submit flag lagi.
+        <div className="mb-2 text-center text-xs font-semibold text-amber-500 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 py-1.5 px-3 rounded-lg flex items-center justify-center gap-1.5">
+          <span>🎯 Mode Latihan: Event telah berakhir. Anda tetap dapat menguji submit flag untuk belajar (0 poin).</span>
         </div>
       )}
 
@@ -67,7 +67,7 @@ export default function ChallengeFlagForm({
         className="flex gap-2"
         onSubmit={(event) => {
           event.preventDefault()
-          if (cooldownSeconds > 0 || eventEnded) return
+          if (cooldownSeconds > 0) return
           handleFlagSubmit(challenge.id)
         }}
       >
@@ -88,10 +88,9 @@ export default function ChallengeFlagForm({
               if (overlayRef.current) overlayRef.current.scrollLeft = event.currentTarget.scrollLeft
             }}
             value={flagInputs[challenge.id] || ''}
-            disabled={eventEnded}
             onKeyDown={(event) => {
               if (event.key === 'Enter') {
-                if (cooldownSeconds > 0 || eventEnded) {
+                if (cooldownSeconds > 0) {
                   event.preventDefault()
                   return
                 }
@@ -113,7 +112,7 @@ export default function ChallengeFlagForm({
                 handleFlagInputChange(challenge.id, value)
               }
             }}
-            placeholder={challenge.flag_placeholder && placeholders[challenge.id] ? '' : eventEnded ? 'Event has ended' : 'Enter flag here...'}
+            placeholder={challenge.flag_placeholder && placeholders[challenge.id] ? '' : eventEnded ? 'Uji flag latihan di sini...' : 'Enter flag here...'}
             className="w-full h-full pl-4 pr-16 bg-transparent text-gray-900 dark:text-white focus:outline-none relative z-10 font-mono text-sm disabled:opacity-50"
             spellCheck={false}
             autoComplete="off"
@@ -127,7 +126,6 @@ export default function ChallengeFlagForm({
           disabled={
             submitting[challenge.id] ||
             cooldownSeconds > 0 ||
-            eventEnded ||
             !flagInputs[challenge.id]?.trim() ||
             (challenge.flag_placeholder && placeholders[challenge.id] ? (flagInputs[challenge.id] || '').length !== placeholders[challenge.id].length : false)
           }
@@ -135,10 +133,10 @@ export default function ChallengeFlagForm({
             event.preventDefault()
           }}
           className={`flex h-[38px] w-28 shrink-0 select-none items-center justify-center rounded-full text-[12px] font-black uppercase tracking-widest text-white shadow-lg transition-all duration-300 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed border border-white/20 backdrop-blur-xl
-            ${eventEnded
-              ? 'bg-gradient-to-b from-gray-600/60 to-gray-800/60 shadow-none border-white/10'
-              : cooldownSeconds > 0
-                ? 'bg-gradient-to-b from-red-500/80 to-red-700/80 shadow-[0_4px_16px_rgba(239,68,68,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)]'
+            ${cooldownSeconds > 0
+              ? 'bg-gradient-to-b from-red-500/80 to-red-700/80 shadow-[0_4px_16px_rgba(239,68,68,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)]'
+              : eventEnded
+                ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 hover:brightness-110 !text-white border-amber-500/60 shadow-[0_8px_24px_rgba(245,158,11,0.35)]'
                 : 'bg-gradient-to-r from-[#d8a856] via-[#e7a83e] to-[#b3741e] hover:brightness-110 !text-[#140b04] border-[#e7a83e]/60 shadow-[0_8px_24px_rgba(231,168,62,0.35),inset_0_1px_1px_rgba(255,255,255,0.6)]'}
           `}
         >
@@ -148,10 +146,10 @@ export default function ChallengeFlagForm({
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white [animation-delay:-0.15s]"></span>
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white"></span>
             </span>
-          ) : eventEnded ? (
-            'Ended'
           ) : cooldownSeconds > 0 ? (
             `${cooldownSeconds}s`
+          ) : eventEnded ? (
+            'Practice'
           ) : (
             'Submit'
           )}
