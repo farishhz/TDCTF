@@ -3,6 +3,7 @@ import type { EventFormData, FilterState } from '../types'
 export const EMPTY_EVENT_FORM: EventFormData = {
   name: '',
   description: '',
+  event_mode: 'competition',
   join_mode: 'open',
   join_key: '',
   start_time: '',

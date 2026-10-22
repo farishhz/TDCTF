@@ -100,7 +100,9 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
         ${isMaintenance
           ? 'bg-amber-950/20 border-amber-500/25 border-dashed shadow-none'
           : isSolved
-            ? 'bg-gradient-to-b from-[#0a1810]/95 via-[#06120b]/98 to-[#030a06] border-emerald-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(16,185,129,0.25)]'
+            ? (challenge.is_practice_solved
+                ? 'bg-gradient-to-b from-[#0a1518]/95 via-[#061012]/98 to-[#03080a] border-cyan-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(6,182,212,0.25)]'
+                : 'bg-gradient-to-b from-[#0a1810]/95 via-[#06120b]/98 to-[#030a06] border-emerald-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(16,185,129,0.25)]')
             : isTeamSolved
               ? 'bg-gradient-to-b from-[#140a1c]/95 via-[#0e0714]/98 to-[#07030a] border-purple-500/40 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(168,85,247,0.25)]'
               : 'bg-gradient-to-b from-[#18110b]/95 via-[#100b07]/98 to-[#080503] border-[#d8a856]/25 shadow-[0_4px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(216,168,86,0.15)] group-hover:border-[#e7a83e]/60 group-hover:shadow-[0_12px_36px_rgba(0,0,0,0.85),0_0_24px_rgba(231,168,62,0.18),inset_0_1px_1px_rgba(231,168,62,0.35)]'}`}
@@ -123,8 +125,16 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
           <CategoryIcon size={100} strokeWidth={1.2} />
         </div>
 
+        {/* Solved Flag Badge — Practice Mode */}
+        {isSolved && challenge.is_practice_solved && (
+          <div className="absolute top-0 right-0 z-20 flex items-center justify-center px-2 py-1 rounded-bl-xl bg-gradient-to-bl from-cyan-500/30 to-cyan-700/20 border-b border-l border-cyan-400/50 shadow-[0_0_12px_rgba(6,182,212,0.4)]">
+            <CheckCircle2 size={11} className="text-cyan-300" strokeWidth={2} />
+            <span className="ml-1 text-[9px] font-black uppercase tracking-wider text-cyan-300">PRACTICE (0 PTS)</span>
+          </div>
+        )}
+
         {/* Solved Flag Badge — Persona Angled Ribbon, only user-solved */}
-        {isSolved && (
+        {isSolved && !challenge.is_practice_solved && (
           <div className="absolute top-0 right-0 z-20 flex items-center justify-center px-2 py-1 rounded-bl-xl bg-gradient-to-bl from-emerald-500/30 to-emerald-700/20 border-b border-l border-emerald-400/50 shadow-[0_0_12px_rgba(16,185,129,0.4)]">
             <Flag size={11} className="text-emerald-300 fill-emerald-300" strokeWidth={2} />
             <span className="ml-1 text-[9px] font-black uppercase tracking-wider text-emerald-300">SOLVED</span>
@@ -188,13 +198,15 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
 
             {/* RIGHT: Points (Persona Angled Badge) */}
             <div className={`shrink-0 flex items-baseline gap-1 px-2 py-0.5 rounded-[3px] border transition-all duration-300 [transform:skewX(-10deg)] shadow-sm
-                ${isSolved
+                ${isSolved && challenge.is_practice_solved
+                ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-300'
+                : isSolved
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
                 : isTeamSolved
                   ? 'bg-purple-500/15 border-purple-500/40 text-purple-300'
                   : 'bg-gradient-to-r from-amber-500/15 via-amber-600/20 to-amber-700/25 border-[#e7a83e]/40 text-amber-100 group-hover:border-[#e7a83e]/80 group-hover:shadow-[0_0_12px_rgba(231,168,62,0.3)]'}`}>
               <span className="[transform:skewX(10deg)] text-sm md:text-base font-black tracking-tight leading-none">
-                {challenge.points}
+                {challenge.is_practice_solved ? 0 : challenge.points}
               </span>
               <span className="[transform:skewX(10deg)] text-[9px] font-bold uppercase tracking-wider text-amber-300/80">
                 pts

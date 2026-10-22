@@ -159,7 +159,7 @@ export function useScoreboardPageData() {
       if (debounceTimer) clearTimeout(debounceTimer)
       debounceTimer = setTimeout(() => {
         fetchData(true)
-      }, 700)
+      }, 80)
     })
 
     return () => {

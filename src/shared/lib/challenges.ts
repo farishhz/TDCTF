@@ -3,7 +3,7 @@ import { Challenge, ChallengeWithSolve, Attachment, GeoCoordinates } from '@/sha
 import { getLogs } from '@/features/logs/lib/log-service'
 
 type ChallengeListResult = (ChallengeWithSolve & { has_first_blood: boolean; is_new: boolean; has_questions: boolean; has_geo_flag: boolean; geo_prefix?: string })[]
-type SubmitFlagResult = { success: boolean; message: string }
+type SubmitFlagResult = { success: boolean; message: string; is_practice?: boolean }
 type GeoSubmitResult = { success: boolean; message: string; distance_km?: number }
 
 function callChallengeRpc<T = any>(name: string, args?: Record<string, unknown>) {
@@ -32,7 +32,8 @@ const applyEventFilter = (query: any, eventId?: string | null | 'all') => {
 
 const addComputedFields = <T extends { id: string; created_at?: string; total_solves?: number; is_maintenance?: boolean }>(
   challenge: T,
-  solvedIds: Set<string>
+  solvedIds: Set<string>,
+  practiceSolvedIds?: Set<string>
 ) => {
   const createdAt = challenge.created_at ? new Date(challenge.created_at) : null
   const isRecentlyCreated = createdAt ? Date.now() - createdAt.getTime() < 24 * 60 * 60 * 1000 : false
@@ -41,6 +42,7 @@ const addComputedFields = <T extends { id: string; created_at?: string; total_so
   return {
     ...challenge,
     is_solved: solvedIds.has(challenge.id),
+    is_practice_solved: practiceSolvedIds ? practiceSolvedIds.has(challenge.id) : false,
     has_first_blood: hasFirstBlood,
     is_recently_created: isRecentlyCreated,
     is_new: isRecentlyCreated && !hasFirstBlood,
@@ -83,7 +85,7 @@ export async function getChallenges(
     const solvesPromise = userId
       ? supabase
           .from('solves')
-          .select('challenge_id')
+          .select('challenge_id, is_practice')
           .eq('user_id', userId)
       : null
 
@@ -95,10 +97,12 @@ export async function getChallenges(
     if (!challenges) return [];
 
     // 🔹 Cek solved user (optional)
-    const solvedIds = new Set((solvesResult?.data || []).map((s: any) => s.challenge_id) || [])
+    const solveRows = (solvesResult?.data || []) as any[]
+    const solvedIds = new Set(solveRows.map((s: any) => s.challenge_id) || [])
+    const practiceSolvedIds = new Set(solveRows.filter((s: any) => Boolean(s.is_practice)).map((s: any) => s.challenge_id) || [])
 
     return challenges.map((ch: any) => {
-      const computed = addComputedFields(ch, solvedIds) as any
+      const computed = addComputedFields(ch, solvedIds, practiceSolvedIds) as any
       if (computed && Array.isArray(computed.attachments)) {
         computed.attachments = computed.attachments.map((att: any, idx: number) => {
           if (att && att.type === 'file' && att.url) {
@@ -148,7 +152,7 @@ export async function getChallengesList(
       const solvesPromise = userId
         ? supabase
             .from('solves')
-            .select('challenge_id')
+            .select('challenge_id, is_practice')
             .eq('user_id', userId)
         : null
 
@@ -162,7 +166,9 @@ export async function getChallengesList(
       if (error) throw new Error(error.message)
       if (!challenges) return []
 
-      const solvedIds = new Set((solvesResult?.data || []).map((s: any) => s.challenge_id) || [])
+      const solveRows = (solvesResult?.data || []) as any[]
+      const solvedIds = new Set(solveRows.map((s: any) => s.challenge_id) || [])
+      const practiceSolvedIds = new Set(solveRows.filter((s: any) => Boolean(s.is_practice)).map((s: any) => s.challenge_id) || [])
       const challengeIds = (challenges as any[]).map((ch) => String(ch.id)).filter(Boolean)
       const hasQuestionIds = new Set<string>()
       const geoFlagMap = new Map<string, string>()
@@ -209,7 +215,7 @@ export async function getChallengesList(
 
         return {
           // lightweight fields from DB
-          ...addComputedFields(ch, solvedIds),
+          ...addComputedFields(ch, solvedIds, practiceSolvedIds),
           has_questions: hasQuestionIds.has(String(ch.id)),
           has_geo_flag: geoFlagMap.has(String(ch.id)),
           geo_prefix: geoFlagMap.get(String(ch.id)),
@@ -330,6 +336,7 @@ export async function submitFlag(challengeId: string, flag: string): Promise<Sub
   const result = data as Partial<SubmitFlagResult> | null;
   return {
     success: Boolean(result?.success),
+    is_practice: Boolean(result?.is_practice),
     message: String(result?.message || ''),
   };
 };

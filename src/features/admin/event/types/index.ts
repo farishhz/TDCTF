@@ -28,10 +28,12 @@ export type FilterState = {
 }
 
 export type EventJoinMode = 'open' | 'request' | 'key'
+export type EventMode = 'competition' | 'practice'
 
 export type EventFormData = {
   name: string
   description: string
+  event_mode: EventMode
   join_mode: EventJoinMode
   join_key: string
   start_time: string

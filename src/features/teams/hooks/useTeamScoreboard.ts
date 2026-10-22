@@ -77,7 +77,7 @@ export function useTeamScoreboard(user: any, showTotalScore: boolean, selectedEv
       if (debounceTimer) clearTimeout(debounceTimer)
       debounceTimer = setTimeout(() => {
         fetchData(true)
-      }, 700)
+      }, 80)
     })
 
     return () => {

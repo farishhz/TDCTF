@@ -30,7 +30,7 @@ import {
   ADMIN_TEXTAREA_CLASS,
 } from '@/features/admin/ui/form-field-styles'
 import { normalizeEventImageUrl } from '@/features/challenges/lib'
-import type { Event, EventFormData, EventJoinMode } from '../types'
+import type { Event, EventFormData, EventJoinMode, EventMode } from '../types'
 
 interface EventFormDialogProps {
   open: boolean
@@ -134,11 +134,32 @@ const EventFormDialog: React.FC<EventFormDialogProps> = ({
 
             <section className="rounded-2xl border border-gray-200/80 bg-white/50 p-4 dark:border-gray-800 dark:bg-gray-900/20">
               <div className="mb-3">
-                <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100">Access</h3>
-                <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Control how users join this event.</p>
+                <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100">Mode & Access</h3>
+                <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Control event scoring mode and how users join.</p>
               </div>
 
               <div className={ADMIN_FORM_SECTION_CLASS}>
+                <div className={`max-w-md ${ADMIN_FORM_FIELD_CLASS}`}>
+                  <Label>Event Mode</Label>
+                  <Select
+                    value={formData.event_mode || 'competition'}
+                    onValueChange={(value) => onChange({ ...formData, event_mode: value as EventMode })}
+                  >
+                    <SelectTrigger className={ADMIN_SELECT_TRIGGER_CLASS}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className={ADMIN_SELECT_CONTENT_CLASS}>
+                      <SelectItem value="competition">🏆 Competition Mode (Scoreboard Frozen after End Time)</SelectItem>
+                      <SelectItem value="practice">🎯 Practice Mode (Open Scoreboard & Lab Solves)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className={ADMIN_FORM_HELPER_CLASS}>
+                    {formData.event_mode === 'practice'
+                      ? 'Mode latihan: Skor dan ranking selalu berjalan real-time tanpa batas pembekuan.'
+                      : 'Mode kompetisi: Setelah end time lewat, scoreboard otomatis dibekukan dan flag yang masuk dihitung sebagai Practice (0 poin).'}
+                  </p>
+                </div>
+
                 <div className={`max-w-md ${ADMIN_FORM_FIELD_CLASS}`}>
                   <Label>Join Mode</Label>
                   <Select

@@ -9,6 +9,7 @@ function normalizeEventJoinMode(value: string | null): Event['join_mode'] {
 function normalizeEvent(row: any): Event {
   return {
     ...row,
+    event_mode: row.event_mode || 'competition',
     join_mode: normalizeEventJoinMode(row.join_mode),
     created_at: row.created_at ?? undefined,
     updated_at: row.updated_at ?? undefined,
@@ -33,6 +34,7 @@ export async function getEvents(): Promise<Event[]> {
 export async function addEvent(payload: {
   name: string
   description?: string | null
+  event_mode?: 'competition' | 'practice' | null
   start_time?: string | null
   end_time?: string | null
   always_show_challenges?: boolean | null
@@ -58,12 +60,20 @@ export async function addEvent(payload: {
     throw error
   }
 
+  if (data && payload.event_mode) {
+    const eventId = typeof data === 'string' ? data : (data as any)?.id
+    if (eventId) {
+      await (supabase as any).from('events').update({ event_mode: payload.event_mode }).eq('id', eventId)
+    }
+  }
+
   return data
 }
 
 export async function updateEvent(eventId: string, payload: {
   name?: string | null
   description?: string | null
+  event_mode?: 'competition' | 'practice' | null
   start_time?: string | null
   end_time?: string | null
   always_show_challenges?: boolean | null
@@ -88,6 +98,10 @@ export async function updateEvent(eventId: string, payload: {
   if (error) {
     console.error('Error updating event:', error)
     throw error
+  }
+
+  if (payload.event_mode) {
+    await (supabase as any).from('events').update({ event_mode: payload.event_mode }).eq('id', eventId)
   }
 
   return data

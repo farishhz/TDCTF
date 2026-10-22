@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react'
 import Link from 'next/link'
-import { Coins, Droplet, Trophy, Rocket } from 'lucide-react'
+import { Coins, Droplet, Trophy, Rocket, Lock } from 'lucide-react'
 import Loader from '@/shared/components/Loader'
 import EmptyState from '@/shared/components/EmptyState'
 import PageLoader from '@/shared/components/PageLoader'
@@ -68,6 +68,12 @@ export default function ScoreboardPage() {
   const selectedScoreboardEvent = selectedEvent === 'all' || selectedEvent === 'main'
     ? undefined
     : startedEvents.find((event) => String(event.id) === String(selectedEvent))
+  const isEventFrozen = Boolean(
+    selectedScoreboardEvent &&
+    selectedScoreboardEvent.event_mode !== 'practice' &&
+    selectedScoreboardEvent.end_time &&
+    new Date(selectedScoreboardEvent.end_time).getTime() <= Date.now()
+  )
   const chartStartDate = selectedScoreboardEvent?.start_time
   const exportEventLabel = selectedEvent === 'all'
     ? 'All Events'
@@ -136,6 +142,25 @@ export default function ScoreboardPage() {
           />
         </div>
       </div>
+
+      {isEventFrozen && (
+        <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-blue-950/30 to-purple-950/20 border border-cyan-500/30 text-cyan-200 backdrop-blur-md shadow-lg shadow-cyan-950/20">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 shadow-inner">
+            <Lock className="w-5 h-5" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-bold text-sm tracking-wide text-white">Scoreboard Frozen (Competition Ended)</h3>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+                Locked
+              </span>
+            </div>
+            <p className="text-xs text-cyan-200/80 mt-0.5 leading-relaxed">
+              Peringkat dan perolehan skor resmi telah dikunci permanen sejak batas waktu kompetisi berakhir. Setiap pengiriman flag selanjutnya beralih ke Mode Latihan (Practice) dan tidak mengubah leaderboard.
+            </p>
+          </div>
+        </div>
+      )}
 
       {loading && leaderboard.length === 0 ? (
         <PageLoader />

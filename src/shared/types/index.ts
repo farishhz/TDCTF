@@ -22,6 +22,7 @@ export interface Event {
   id: string
   name: string
   description?: string | null
+  event_mode?: 'competition' | 'practice' | null
   join_mode?: 'open' | 'request' | 'key'
   join_key?: string | null
   start_time?: string | null
@@ -101,11 +102,13 @@ export interface Solve {
   id: string
   user_id: string
   challenge_id: string
+  is_practice?: boolean | null
   created_at: string
 }
 
 export interface ChallengeWithSolve extends Challenge {
   is_solved?: boolean
+  is_practice_solved?: boolean | null
   solved_at?: string // Add this line to support solved_at in UserProfile
   total_solves?: number
   has_geo_flag?: boolean

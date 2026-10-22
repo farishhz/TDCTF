@@ -13,7 +13,7 @@ import {
   toEventInputValue,
   updateEvent,
 } from '../lib'
-import type { Event, EventFormData } from '../types'
+import type { Event, EventFormData, EventMode } from '../types'
 
 function getCreatedEventId(created: unknown) {
   if (typeof created === 'string') return created
@@ -62,6 +62,7 @@ export function useAdminEventCrud({ onEventsLoaded }: UseAdminEventCrudOptions =
     setFormData({
       name: evt.name || '',
       description: evt.description || '',
+      event_mode: (evt.event_mode as EventMode) || 'competition',
       join_mode: evt.join_mode || 'open',
       join_key: evt.join_key || '',
       start_time: toEventInputValue(evt.start_time || null),
@@ -91,6 +92,7 @@ export function useAdminEventCrud({ onEventsLoaded }: UseAdminEventCrudOptions =
       const payload = {
         name: formData.name.trim(),
         description: formData.description?.trim() || '',
+        event_mode: formData.event_mode || 'competition',
         start_time: fromEventInputValue(formData.start_time),
         end_time: fromEventInputValue(formData.end_time),
         always_show_challenges: formData.always_show_challenges,
