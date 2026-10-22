@@ -546,6 +546,32 @@ export async function deleteChallenge(challengeId: string): Promise<void> {
 }
 
 /**
+ * Delete multiple challenges (Admin only)
+ */
+export async function deleteChallenges(challengeIds: string[]): Promise<{ successful: string[]; failed: string[] }> {
+  const successful: string[] = []
+  const failed: string[] = []
+
+  const BATCH_SIZE = 5
+  for (let i = 0; i < challengeIds.length; i += BATCH_SIZE) {
+    const batch = challengeIds.slice(i, i + BATCH_SIZE)
+    await Promise.allSettled(
+      batch.map(async (id) => {
+        try {
+          await deleteChallenge(id)
+          successful.push(id)
+        } catch (error) {
+          console.error(`Error deleting challenge ${id}:`, error)
+          failed.push(id)
+        }
+      })
+    )
+  }
+
+  return { successful, failed }
+}
+
+/**
  * Get challenge by ID (Admin only - includes flag info)
  */
 export async function getChallengeById(challengeId: string): Promise<Challenge | null> {

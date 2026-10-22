@@ -6,6 +6,7 @@ export {
 export {
   addChallenge,
   deleteChallenge,
+  deleteChallenges,
   formatRelativeDate,
   getChallengeById,
   getChallengesList,

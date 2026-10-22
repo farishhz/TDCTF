@@ -11,7 +11,8 @@ import {
   getSolversAll,
   setChallengeActive,
   setChallengeMaintenance,
-  deleteChallenge
+  deleteChallenge,
+  deleteChallenges
 } from '../lib'
 import toast from 'react-hot-toast'
 
@@ -109,6 +110,26 @@ export function useAdminChallengesData() {
     }
   }
 
+  const removeChallengesBulk = async (ids: string[]) => {
+    if (ids.length === 0) return { successful: [], failed: [] }
+    const toastId = toast.loading(`Deleting ${ids.length} challenge(s)...`)
+    try {
+      const { successful, failed } = await deleteChallenges(ids)
+      await refreshChallenges()
+      if (failed.length === 0) {
+        toast.success(`Successfully deleted ${successful.length} challenge(s)`, { id: toastId })
+      } else if (successful.length > 0) {
+        toast.error(`Deleted ${successful.length} challenge(s), but ${failed.length} failed`, { id: toastId })
+      } else {
+        toast.error('Failed to delete challenges', { id: toastId })
+      }
+      return { successful, failed }
+    } catch (err) {
+      toast.error('Failed to delete challenges', { id: toastId })
+      return { successful: [], failed: ids }
+    }
+  }
+
   return {
     challenges,
     solvers,
@@ -123,6 +144,7 @@ export function useAdminChallengesData() {
     refreshSolvers,
     toggleChallengeActive,
     toggleChallengeMaintenance,
-    removeChallenge
+    removeChallenge,
+    removeChallengesBulk
   }
 }

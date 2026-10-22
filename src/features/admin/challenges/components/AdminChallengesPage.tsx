@@ -43,7 +43,8 @@ export default function AdminChallengesPage() {
     initAdminData,
     toggleChallengeActive,
     toggleChallengeMaintenance,
-    removeChallenge
+    removeChallenge,
+    removeChallengesBulk
   } = useAdminChallengesData()
 
   const challengeForm = useChallengeForm()
@@ -61,6 +62,8 @@ export default function AdminChallengesPage() {
   const [openForm, setOpenForm] = useState(false)
   const [openBulkImport, setOpenBulkImport] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [bulkConfirmOpen, setBulkConfirmOpen] = useState(false)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [pendingDelete, setPendingDelete] = useState<Challenge | null>(null)
   const [repostTarget, setRepostTarget] = useState<Challenge | null>(null)
   const [scheduleTarget, setScheduleTarget] = useState<Challenge | null>(null)
@@ -144,7 +147,44 @@ export default function AdminChallengesPage() {
 
   const handleConfirmDelete = async () => {
     if (pendingDelete) {
-      await removeChallenge(pendingDelete.id)
+      const ok = await removeChallenge(pendingDelete.id)
+      if (ok) {
+        setSelectedIds(prev => prev.filter(id => id !== pendingDelete.id))
+      }
+    }
+  }
+
+  const handleToggleSelect = (id: string) => {
+    setSelectedIds(prev =>
+      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
+    )
+  }
+
+  const handleToggleSelectAll = () => {
+    const filteredIds = filteredChallenges.map(c => c.id)
+    const isAllSelected = filteredIds.length > 0 && filteredIds.every(id => selectedIds.includes(id))
+    if (isAllSelected) {
+      setSelectedIds(prev => prev.filter(id => !filteredIds.includes(id)))
+    } else {
+      setSelectedIds(prev => Array.from(new Set([...prev, ...filteredIds])))
+    }
+  }
+
+  const handleClearSelection = () => {
+    setSelectedIds([])
+  }
+
+  const handleAskBulkDelete = () => {
+    if (selectedIds.length > 0) {
+      setBulkConfirmOpen(true)
+    }
+  }
+
+  const handleConfirmBulkDelete = async () => {
+    if (selectedIds.length === 0) return
+    const res = await removeChallengesBulk(selectedIds)
+    if (res.successful.length > 0) {
+      setSelectedIds(prev => prev.filter(id => !res.successful.includes(id)))
     }
   }
 
@@ -184,6 +224,11 @@ export default function AdminChallengesPage() {
             isRefreshing={isRefreshing}
             isGlobalAdmin={isGlobalAdmin}
             scheduledJobsMap={scheduledJobsMap}
+            selectedIds={selectedIds}
+            onToggleSelect={handleToggleSelect}
+            onToggleSelectAll={handleToggleSelectAll}
+            onClearSelection={handleClearSelection}
+            onBulkDelete={handleAskBulkDelete}
             onFiltersChange={setFilters}
             onEventChange={setEventId}
             onAdd={handleOpenAdd}
@@ -227,6 +272,17 @@ export default function AdminChallengesPage() {
         verificationText={pendingDelete?.title}
         confirmLabel="Delete"
         onConfirm={handleConfirmDelete}
+      />
+      <ConfirmDialog
+        open={bulkConfirmOpen}
+        onOpenChange={setBulkConfirmOpen}
+        title="Delete Selected Challenges"
+        variant="destructive"
+        description={`Are you sure you want to delete ${selectedIds.length} challenge(s)? This action cannot be undone and will permanently remove all associated submissions, hints, and data.`}
+        verificationText={selectedIds.length > 1 ? "delete" : undefined}
+        verificationPlaceholder="Type 'delete' to confirm"
+        confirmLabel={`Delete ${selectedIds.length} Challenges`}
+        onConfirm={handleConfirmBulkDelete}
       />
       <FlagPreviewDialog
         open={flagPreviewOpen}

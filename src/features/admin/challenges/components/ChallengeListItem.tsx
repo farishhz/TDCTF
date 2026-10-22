@@ -24,6 +24,8 @@ import { useCategories } from "@/shared/contexts/CategoriesContext";
 interface ChallengeListItemProps {
   challenge: Challenge;
   scheduledAt?: string;
+  isSelected?: boolean;
+  onToggleSelect?: (id: string) => void;
   onEdit: (challenge: Challenge) => void;
   onDelete: (id: string) => void;
   onViewFlag: (id: string) => void;
@@ -36,6 +38,8 @@ interface ChallengeListItemProps {
 const ChallengeListItem: React.FC<ChallengeListItemProps> = ({
   challenge,
   scheduledAt,
+  isSelected = false,
+  onToggleSelect,
   onEdit,
   onDelete,
   onViewFlag,
@@ -62,12 +66,51 @@ const ChallengeListItem: React.FC<ChallengeListItemProps> = ({
   const catColor = dbCat ? `text-${dbCat.color}-500` : "";
 
   return (
-    <div className="w-full px-5 py-3">
+    <div
+      className={`w-full px-5 py-3 transition-colors ${
+        isSelected
+          ? "bg-blue-50/40 dark:bg-blue-950/20"
+          : "hover:bg-gray-50/50 dark:hover:bg-gray-900/10"
+      }`}
+    >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0 order-2 sm:order-1 flex-1">
+          {onToggleSelect && (
+            <label className="relative flex h-4 w-4 shrink-0 items-center justify-center cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={isSelected}
+                onChange={() => onToggleSelect(challenge.id)}
+                className="peer sr-only"
+                aria-label={`Select ${challenge.title}`}
+              />
+              <span
+                className={`flex h-4 w-4 items-center justify-center rounded border transition-all duration-150 ${
+                  isSelected
+                    ? "border-blue-600 bg-blue-600 dark:border-blue-500 dark:bg-blue-500"
+                    : "border-gray-300 dark:border-gray-600 bg-white dark:bg-[#151b2a] hover:border-gray-400 dark:hover:border-gray-500"
+                }`}
+              >
+                <svg
+                  className={`h-2.5 w-2.5 text-white transition-transform duration-150 ${
+                    isSelected ? "scale-100" : "scale-0"
+                  }`}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+            </label>
+          )}
+
           <DifficultyBadge difficulty={challenge.difficulty} width={92} />
 
-          <div className="min-w-0 pl-3 flex-1">
+          <div className="min-w-0 pl-1 flex-1">
             <div className="font-medium truncate text-gray-900 dark:text-white">
               {challenge.title}
             </div>
