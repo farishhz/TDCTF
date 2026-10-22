@@ -15,7 +15,10 @@ export function subscribeToScoreboardUpdates(onSignal: () => void): () => void {
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'solves' },
-      () => {
+      (payload: any) => {
+        if (payload?.new && Boolean(payload.new.is_practice)) {
+          return
+        }
         onSignal()
       }
     )

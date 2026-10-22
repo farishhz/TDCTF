@@ -1225,6 +1225,12 @@ export function subscribeToSolves(onSolve: (payload: { username: string, challen
         let solve = payload.new;
         console.log('[subscribeToSolves] Payload.new:', solve)
 
+        // 1. If solve is a practice solve, DO NOT broadcast any notification!
+        if (Boolean(solve.is_practice)) {
+          console.log('[subscribeToSolves] Ignoring practice solve from notification broadcast:', solve.challenge_id);
+          return;
+        }
+
         // Ignore historical solves (e.g. restored solves when challenge is activated)
         if (solve.created_at) {
           const ageInMs = Date.now() - new Date(solve.created_at).getTime();
@@ -1237,15 +1243,17 @@ export function subscribeToSolves(onSolve: (payload: { username: string, challen
         // Fallback: fetch latest solve if missing user_id or challenge_id
         if (!solve.user_id || !solve.challenge_id) {
           console.warn('[subscribeToSolves] Missing user_id or challenge_id:', solve)
-          const { data: latestSolve, error: latestError } = await supabase
+          const { data: latestSolve, error: latestError } = await (supabase as any)
             .from('solves')
-            .select('id, user_id, challenge_id, created_at')
+            .select('id, user_id, challenge_id, is_practice, created_at')
             .order('created_at', { ascending: false })
             .limit(1)
             .maybeSingle();
           if (latestError || !latestSolve || !latestSolve.user_id || !latestSolve.challenge_id) {
             console.warn('[subscribeToSolves] Still cannot get user_id or challenge_id from latest solve:', latestError, latestSolve)
-            onSolve({ username: 'Unknown', challenge: 'Unknown', isFirstBlood: false, picture: null, points: 0, teamName: null });
+            return;
+          }
+          if (Boolean(latestSolve.is_practice)) {
             return;
           }
           solve = latestSolve;
@@ -1260,13 +1268,34 @@ export function subscribeToSolves(onSolve: (payload: { username: string, challen
           }
         }
 
-        // Check if this solve is the first solve (First Blood) for this challenge
+        // 2. Double-check if the challenge belongs to an ended competition event -> suppress notification completely
+        try {
+          const { data: chRow } = await supabase
+            .from('challenges')
+            .select('event_id, events(event_mode, end_time)')
+            .eq('id', solve.challenge_id)
+            .maybeSingle();
+
+          if (chRow?.events) {
+            const ev = chRow.events as any;
+            const isCompetition = !ev.event_mode || ev.event_mode === 'competition';
+            if (isCompetition && ev.end_time && new Date() > new Date(ev.end_time)) {
+              console.log('[subscribeToSolves] Competition event has ended. Suppressing solve & first blood notification.');
+              return;
+            }
+          }
+        } catch (checkErr) {
+          console.warn('[subscribeToSolves] Error checking challenge event end_time:', checkErr);
+        }
+
+        // Check if this solve is the first solve (First Blood) for this challenge (only official live solves count)
         let isFirstBlood = false;
         try {
-          const { data: firstSolve } = await supabase
+          const { data: firstSolve } = await (supabase as any)
             .from('solves')
             .select('id')
             .eq('challenge_id', solve.challenge_id)
+            .eq('is_practice', false)
             .order('created_at', { ascending: true })
             .limit(1)
             .maybeSingle();

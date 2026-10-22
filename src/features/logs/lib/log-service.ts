@@ -53,7 +53,9 @@ export async function getRecentSolves(
 export function subscribeToLogSignals(onSignal: () => void) {
   const solvesChannel = supabase
     .channel('logs-signal-solves')
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'solves' }, () => {
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'solves' }, (payload) => {
+      const row: any = payload.new || {}
+      if (row.is_practice) return
       onSignal()
     })
     .subscribe()

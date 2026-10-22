@@ -149,7 +149,8 @@ export function useChallengeFlagSubmission({
       if (feedbackTimeoutsRef.current[challengeId]) {
         clearTimeout(feedbackTimeoutsRef.current[challengeId])
       }
-      setFlagFeedback((prev) => ({ ...prev, [challengeId]: { success: false, message: 'Failed to submit flag' } }))
+      const errorMsg = (error as any)?.message || (typeof error === 'string' ? error : 'Failed to submit flag')
+      setFlagFeedback((prev) => ({ ...prev, [challengeId]: { success: false, message: errorMsg } }))
       feedbackTimeoutsRef.current[challengeId] = setTimeout(() => {
         setFlagFeedback((prev) => ({ ...prev, [challengeId]: null }))
       }, 5000)
