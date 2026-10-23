@@ -3,6 +3,7 @@ import { Label, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectV
 import { CheckCircle2, Wrench } from 'lucide-react'
 import { ChallengeFormData, Event } from '../../types'
 import { useCategories } from '@/shared/contexts/CategoriesContext'
+import { DEFAULT_CATEGORY_NAMES, DEFAULT_SUBCATEGORY_NAMES } from '@/shared/constants/categories'
 import APP from '@/config'
 import { useSystemSettings } from '@/shared/contexts/SystemSettingsContext'
 import { cn } from '@/shared/lib/utils'
@@ -33,7 +34,7 @@ export const BasicDetailsSection: React.FC<BasicDetailsSectionProps> = ({
   isEdit = false
 }) => {
   const { settings } = useSystemSettings()
-  const { subCategories: globalSubCategories } = useCategories()
+  const { categories: contextCategories, subCategories: globalSubCategories } = useCategories()
 
   const [mainCat, subCat] = React.useMemo(() => {
     const category = formData.category || ''
@@ -42,9 +43,22 @@ export const BasicDetailsSection: React.FC<BasicDetailsSectionProps> = ({
     return [category.slice(0, idx), category.slice(idx + 1)]
   }, [formData.category])
 
+  const effectiveCategories = React.useMemo(() => {
+    const fromProps = (categories || []).filter(Boolean)
+    const fromContext = (contextCategories || []).map(c => c.name).filter(Boolean)
+    const baseList = fromProps.length > 0 ? fromProps : (fromContext.length > 0 ? fromContext : DEFAULT_CATEGORY_NAMES)
+    const set = new Set(baseList)
+    if (mainCat) set.add(mainCat)
+    return Array.from(set)
+  }, [categories, contextCategories, mainCat])
+
   const combinedSubCategories = React.useMemo(() => {
-    return globalSubCategories.map(s => s.name)
-  }, [globalSubCategories])
+    const fromContext = globalSubCategories.map(s => s.name).filter(Boolean)
+    const base = fromContext.length > 0 ? fromContext : DEFAULT_SUBCATEGORY_NAMES
+    const set = new Set(base)
+    if (subCat && subCat !== 'none') set.add(subCat)
+    return Array.from(set)
+  }, [globalSubCategories, subCat])
 
   const handleMainCatChange = (newMain: string) => {
     if (newMain === '__none__') return
@@ -122,7 +136,7 @@ export const BasicDetailsSection: React.FC<BasicDetailsSectionProps> = ({
           </SelectTrigger>
           <SelectContent className={ADMIN_SELECT_CONTENT_CLASS}>
             <SelectItem value="__none__" disabled className="text-gray-400 dark:text-gray-500">Select parent category...</SelectItem>
-            {categories.map(cat => (
+            {effectiveCategories.map(cat => (
               <SelectItem key={cat} value={cat}>{cat}</SelectItem>
             ))}
           </SelectContent>

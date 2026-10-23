@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Activity, AlertTriangle, Server } from 'lucide-react'
 import APP from '@/config'
 import { useCategories } from '@/shared/contexts/CategoriesContext'
+import { DEFAULT_CATEGORY_NAMES } from '@/shared/constants/categories'
 import Loader from '@/shared/components/Loader'
 import ConfirmDialog from '@/shared/components/ConfirmDialog'
 import { AdminContentLoading, AdminPageShell, AdminPageSurface, AdminStickyToolbar, AdminTabs, useTabState } from '@/features/admin/ui'
@@ -263,7 +264,7 @@ export default function AdminServicesPage() {
         open={openForm}
         onOpenChange={setOpenForm}
         challengeForm={challengeForm}
-        categories={dbCategories.map(c => c.name)}
+        categories={dbCategories.length > 0 ? dbCategories.map(c => c.name) : DEFAULT_CATEGORY_NAMES}
         events={events}
         hideMainEventOption={!isGlobalAdmin}
         onSubmitSuccess={() => { void refresh() }}

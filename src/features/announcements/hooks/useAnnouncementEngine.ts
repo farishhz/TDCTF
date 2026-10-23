@@ -151,15 +151,20 @@ export function useAnnouncementEngine() {
     }
   }, [loadAnnouncements, pathname, user?.id, authLoading])
 
-  // Realtime updates
+  const loadAnnouncementsRef = useRef(loadAnnouncements)
+  useEffect(() => {
+    loadAnnouncementsRef.current = loadAnnouncements
+  }, [loadAnnouncements])
+
+  // Realtime updates (stable listener across component lifecycle)
   useEffect(() => {
     const unsubscribe = subscribeToRealtimeAnnouncements(() => {
-      void loadAnnouncements()
+      void loadAnnouncementsRef.current?.()
     })
     return () => {
       unsubscribe()
     }
-  }, [loadAnnouncements])
+  }, [])
 
   // Handlers
   const handleMarkAsRead = useCallback(

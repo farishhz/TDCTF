@@ -6,6 +6,7 @@ import toast from 'react-hot-toast'
 
 import { useAuth } from '@/shared/contexts/AuthContext'
 import { useCategories } from '@/shared/contexts/CategoriesContext'
+import { DEFAULT_CATEGORY_NAMES } from '@/shared/constants/categories'
 import APP from '@/config'
 import ConfirmDialog from '@/shared/components/ConfirmDialog'
 
@@ -200,6 +201,13 @@ export default function AdminChallengesPage() {
     })
   }, [challenges, adminScope, isGlobalAdmin, eventId, filters, dbCategories])
 
+  const availableCategories = useMemo(() => {
+    const fromDb = dbCategories.map(c => c.name).filter(Boolean)
+    const fromChalls = Array.from(new Set(challenges.map(c => (c.category || '').split('/')[0]))).filter(Boolean)
+    const combined = Array.from(new Set([...fromDb, ...fromChalls]))
+    return combined.length > 0 ? combined : DEFAULT_CATEGORY_NAMES
+  }, [dbCategories, challenges])
+
   if (authLoading || (dataLoading && !adminScope)) return <AdminContentLoading variant="challenges" />
   if (!user) return null
 
@@ -248,7 +256,7 @@ export default function AdminChallengesPage() {
         open={openForm}
         onOpenChange={setOpenForm}
         challengeForm={challengeForm}
-        categories={dbCategories.map(c => c.name)}
+        categories={availableCategories}
         events={events}
         hideMainEventOption={!isGlobalAdmin}
         onSubmitSuccess={() => { initAdminData(true) }}
@@ -258,7 +266,7 @@ export default function AdminChallengesPage() {
         open={openBulkImport}
         onOpenChange={setOpenBulkImport}
         events={events}
-        categories={dbCategories.map(c => c.name)}
+        categories={availableCategories}
         currentEventId={eventId}
         onSuccess={() => { initAdminData(true) }}
       />
