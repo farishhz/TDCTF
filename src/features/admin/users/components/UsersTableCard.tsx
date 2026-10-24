@@ -235,23 +235,20 @@ export default function UsersTableCard({
   const displayUsers = useMemo(() => {
     if (statusFilter !== 'online') return users
     return users.filter((listedUser) => {
-      const isOnlineViaPresence = isUserOnline(listedUser.id) || isUserOnline(listedUser.username)
-      const presence = getUserPresence(listedUser.id) || getUserPresence(listedUser.username)
-      const lastActiveIso = listedUser.updated_at || listedUser.created_at
-      const isRecentlyActiveDb = Boolean(
-        !presence &&
-        lastActiveIso &&
-        (Date.now() - new Date(lastActiveIso).getTime()) < 3 * 60 * 1000
-      )
-      return isOnlineViaPresence || isRecentlyActiveDb
+      return isUserOnline(listedUser.id) || isUserOnline(listedUser.username)
     })
-  }, [users, statusFilter, isUserOnline, getUserPresence])
+  }, [users, statusFilter, isUserOnline])
 
   const effectiveTotalCount = statusFilter === 'online' ? displayUsers.length : totalCount
   const pageCount = Math.max(1, Math.ceil(effectiveTotalCount / pageSize))
   const safePage = Math.min(page, pageCount)
   const firstResult = effectiveTotalCount === 0 ? 0 : (safePage - 1) * pageSize + 1
   const lastResult = Math.min(safePage * pageSize, effectiveTotalCount)
+
+  const paginatedUsers = useMemo(() => {
+    if (statusFilter !== 'online') return displayUsers
+    return displayUsers.slice((safePage - 1) * pageSize, safePage * pageSize)
+  }, [displayUsers, statusFilter, safePage, pageSize])
 
   const handleCopyUserId = async (id: string) => {
     if (!navigator.clipboard) return
@@ -286,7 +283,7 @@ export default function UsersTableCard({
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {displayUsers.map((listedUser) => {
+                  {paginatedUsers.map((listedUser) => {
                     const profileHref = listedUser.username
                       ? `/user/${encodeURIComponent(listedUser.username)}`
                       : null
@@ -300,19 +297,9 @@ export default function UsersTableCard({
                           {(() => {
                             const isCurrentlyBanned = listedUser.banned_until && new Date(listedUser.banned_until) > new Date()
                             
-                            // Check presence state via ID or Username
-                            const isOnlineViaPresence = isUserOnline(listedUser.id) || isUserOnline(listedUser.username)
+                            // Check presence state in real time via ID or Username
+                            const isOnline = isUserOnline(listedUser.id) || isUserOnline(listedUser.username)
                             const presence = getUserPresence(listedUser.id) || getUserPresence(listedUser.username)
-
-                            // DB recent activity fallback checks updated_at or created_at (within 3 minutes) if presence isn't explicit
-                            const lastActiveIso = listedUser.updated_at || listedUser.created_at
-                            const isRecentlyActiveDb = Boolean(
-                              !presence &&
-                              lastActiveIso &&
-                              (Date.now() - new Date(lastActiveIso).getTime()) < 3 * 60 * 1000
-                            )
-
-                            const isOnline = isOnlineViaPresence || isRecentlyActiveDb
                             const rawActivity = presence?.currentActivity
                             const activityText = (rawActivity && rawActivity !== 'Offline')
                               ? rawActivity
@@ -541,7 +528,7 @@ export default function UsersTableCard({
 
             <div className="mx-6 my-4 flex flex-col gap-3 border-t border-gray-200/80 pt-4 text-sm text-muted-foreground dark:border-gray-800/80 sm:flex-row sm:items-center sm:justify-between">
               <span>
-                Showing {firstResult}-{lastResult} of {totalCount}
+                Showing {firstResult}-{lastResult} of {effectiveTotalCount}
               </span>
 
               <div className="flex items-center gap-2">

@@ -13,6 +13,7 @@ import {
   AdminFilterToolbar,
   useTabState,
 } from '../../ui'
+import { usePresence } from '@/shared/contexts'
 import { useAdminUsersData } from '../hooks/useAdminUsersData'
 import UserRolesTab from './UserRolesTab'
 import UsersTableCard from './UsersTableCard'
@@ -31,6 +32,7 @@ export default function AdminUsersPage() {
   const [activeTab, setActiveTab] = useTabState<AdminUsersTab>('tab', 'users')
   const [importOpen, setImportOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
+  const { onlineCount } = usePresence()
   const adminUsersData = useAdminUsersData()
   const { user, authLoading, accessReady, isAllowed, isLoading } = adminUsersData
   const hasActiveUserFilters =
@@ -92,7 +94,7 @@ export default function AdminUsersPage() {
                     className="w-full sm:w-[140px]"
                     options={[
                       { value: 'all', label: 'All status' },
-                      { value: 'online', label: '🟢 Online' },
+                      { value: 'online', label: onlineCount > 0 ? `🟢 Online (${onlineCount})` : '🟢 Online' },
                       { value: 'active', label: 'Active' },
                       { value: 'banned', label: 'Suspended' },
                     ]}

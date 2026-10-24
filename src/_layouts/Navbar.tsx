@@ -450,18 +450,19 @@ export default function Navbar() {
 
             {/* RIGHT: Live radar, Notifications, Logs, DevConfig, Profile */}
             <div className={`flex items-center ${isCapsuled ? 'space-x-2.5' : 'space-x-3.5'}`}>
-              {/* Live Status Counter (Subtle & clean) */}
+              {/* Live Status Counter (Admin only, subtle & clean) */}
               {authReady && user && adminStatus && (
-                <div 
-                  className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0a160d] border border-emerald-500/30 text-emerald-300 text-[11px] font-cinzel select-none cursor-default shadow-sm"
-                  title={`${onlineCount} user(s) online`}
+                <Link
+                  href="/admin/users"
+                  className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0a160d] border border-emerald-500/30 text-emerald-300 hover:border-emerald-500/60 hover:text-emerald-200 transition-colors text-[11px] font-cinzel select-none cursor-pointer shadow-sm"
+                  title={`${onlineCount} user(s) online (Click to view in Admin)`}
                 >
                   <span className="relative flex h-1.5 w-1.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
                   </span>
                   <span>{onlineCount} Live</span>
-                </div>
+                </Link>
               )}
 
               {/* Notifications */}
@@ -599,21 +600,37 @@ export default function Navbar() {
           <div className="px-5 pt-4 pb-6 space-y-2.5 animate-fade-in font-cinzel">
             {/* Profile Pill in Mobile */}
             {authReady && user && (
-              <Link
-                href="/profile"
-                className="flex items-center space-x-3 px-3.5 py-2.5 rounded-xl border border-[#d8a856]/30 bg-[#120a04] mb-3"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <ImageWithFallback src={avatarSrc} alt={user.username} size={36} className="rounded-full border border-[#d8a856]/60 shadow-[0_0_8px_rgba(216,168,86,0.25)]" />
-                <div className="flex flex-col">
-                  <span className="text-xs font-cinzel font-bold text-[#ffd282] truncate max-w-[150px]">
-                    {user.username}
-                  </span>
-                  <span className="text-[8px] font-cinzel tracking-widest text-[#d8a856] uppercase">
-                    ONLINE OPERATOR
-                  </span>
-                </div>
-              </Link>
+              <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#d8a856]/30 bg-[#120a04] mb-3">
+                <Link
+                  href="/profile"
+                  className="flex items-center space-x-3 min-w-0 flex-1"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <ImageWithFallback src={avatarSrc} alt={user.username} size={36} className="rounded-full border border-[#d8a856]/60 shadow-[0_0_8px_rgba(216,168,86,0.25)]" />
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-xs font-cinzel font-bold text-[#ffd282] truncate max-w-[150px]">
+                      {user.username}
+                    </span>
+                    <span className="text-[8px] font-cinzel tracking-widest text-[#d8a856] uppercase">
+                      ONLINE OPERATOR
+                    </span>
+                  </div>
+                </Link>
+                {adminStatus && (
+                  <Link
+                    href="/admin/users"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0a160d] border border-emerald-500/30 text-emerald-300 text-[10px] font-cinzel select-none shrink-0"
+                    title={`${onlineCount} user(s) online`}
+                  >
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                    </span>
+                    <span>{onlineCount} Live</span>
+                  </Link>
+                )}
+              </div>
             )}
 
             {/* Mobile Home link */}

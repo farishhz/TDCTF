@@ -67,14 +67,16 @@ export function useAdminUsersData() {
 
     const fetchData = async () => {
       setIsDataLoading(true)
-      const offset = (page - 1) * pageSize
-      const dbStatusParam = statusFilter === 'online' ? 'all' : statusFilter
+      const isOnlineFilter = statusFilter === 'online'
+      const offset = isOnlineFilter ? 0 : (page - 1) * pageSize
+      const limit = isOnlineFilter ? 1000 : pageSize
+      const dbStatusParam = isOnlineFilter ? 'all' : statusFilter
       const result = await getAdminUsers({
         search: searchQuery,
         role: roleFilter,
         sortBy: sortMode,
-        limit: pageSize,
-        offset: offset,
+        limit,
+        offset,
         status: dbStatusParam,
       })
 

@@ -112,21 +112,11 @@ export function PresenceProvider({ children }: { children: React.ReactNode }) {
       })
       .on('presence', { event: 'leave' }, ({ key }) => {
         console.log('[Presence] Leave event:', key)
-        // Delay offline marking 3.5s — if a join arrives within that window, user stays Online
         const targetKey = String(key).toLowerCase()
         if (leaveTimersRef.current[targetKey]) {
           clearTimeout(leaveTimersRef.current[targetKey])
-        }
-        leaveTimersRef.current[targetKey] = setTimeout(() => {
           delete leaveTimersRef.current[targetKey]
-          setOnlineUsers(prev => {
-            const next = { ...prev }
-            const existing = next[targetKey] || []
-            const hasActive = existing.some(p => p.currentActivity !== 'Offline')
-            if (!hasActive) delete next[targetKey]
-            return next
-          })
-        }, 3500)
+        }
         syncPresence()
       })
       .subscribe(async (status) => {
