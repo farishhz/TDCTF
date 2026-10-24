@@ -2,6 +2,7 @@
 
 import type { useChallengesPageData } from '../../hooks/useChallengesPageData'
 import ChallengeDetailDialog from '../ChallengeDetailDialog'
+import HintDialog from '../HintDialog'
 import JoinEventDialog from '../JoinEventDialog'
 
 type ChallengesPageData = ReturnType<typeof useChallengesPageData>
@@ -99,6 +100,13 @@ export default function ChallengeDialogs({ data }: ChallengeDialogsProps) {
           if (!data.selectedChallenge) return
           return data.resetSubChallengeAnswers(data.selectedChallenge.id)
         }}
+      />
+
+      <HintDialog
+        challenge={data.showHintModal.challenge}
+        hintIdx={data.showHintModal.hintIdx}
+        open={!!data.showHintModal.challenge}
+        onClose={() => data.setShowHintModal({ challenge: null })}
       />
     </>
   )

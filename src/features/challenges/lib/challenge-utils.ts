@@ -76,9 +76,20 @@ export function normalizeChallengeHints(raw: unknown): string[] {
     hints = raw.filter((hint): hint is string => typeof hint === 'string')
   } else if (typeof raw === 'string') {
     try {
-      const parsed = JSON.parse(raw)
-      if (Array.isArray(parsed)) hints = parsed.filter((hint): hint is string => typeof hint === 'string')
-      else if (typeof parsed === 'string') hints = [parsed]
+      let parsed = JSON.parse(raw)
+      if (typeof parsed === 'string') {
+        try {
+          const second = JSON.parse(parsed)
+          if (Array.isArray(second)) parsed = second
+        } catch {
+          // keep as string
+        }
+      }
+      if (Array.isArray(parsed)) {
+        hints = parsed.filter((hint): hint is string => typeof hint === 'string')
+      } else if (typeof parsed === 'string') {
+        hints = [parsed]
+      }
     } catch {
       if (raw.trim() !== '') hints = [raw]
     }
@@ -86,7 +97,7 @@ export function normalizeChallengeHints(raw: unknown): string[] {
     hints = [String(raw)]
   }
 
-  return hints
+  return hints.map((h) => h.trim()).filter((h) => h.length > 0)
 }
 
 export function getDifficultyOrder(difficultyStyles?: Record<string, unknown>): string[] {

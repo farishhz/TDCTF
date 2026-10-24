@@ -10,7 +10,6 @@ import { MarkdownRenderer } from '@/shared/markdown/MarkdownRenderer'
 import { DIALOG_CONTENT_CLASS_2XL } from '@/shared/styles'
 import type { Attachment, ChallengeWithSolve, User } from '@/shared/types'
 import ChallengeServicesPanel from './ChallengeServicesPanel'
-import HintDialog from './HintDialog'
 import SolversList from './SolversList'
 import ChallengeAttachments from './challenge-detail/ChallengeAttachments'
 import ChallengeDialogTabs from './challenge-detail/ChallengeDialogTabs'
@@ -676,12 +675,6 @@ ${links || '- (No links)'}
           />
         )}
       </DialogContent>
-      <HintDialog
-        challenge={showHintModal.challenge}
-        hintIdx={showHintModal.hintIdx}
-        open={!!showHintModal.challenge}
-        onClose={() => setShowHintModal({ challenge: null })}
-      />
     </Dialog>
   )
 }

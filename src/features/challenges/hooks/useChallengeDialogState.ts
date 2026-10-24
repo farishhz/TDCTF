@@ -103,21 +103,26 @@ export function useChallengeDialogState({
         : {
           ...challenge,
           description: challenge.description || 'Loading...',
-          hint: Array.isArray((challenge as any).hint) ? (challenge as any).hint : [],
+          hint: normalizeChallengeHints((challenge as any).hint),
           attachments: Array.isArray((challenge as any).attachments) ? (challenge as any).attachments : [],
         } as any
     )
 
     const freshDetail = await getChallengeDetail(challenge.id)
     if (!freshDetail) return
-    challengeDetailCache.set(challenge.id, freshDetail)
+    const normalizedFresh = {
+      ...freshDetail,
+      hint: normalizeChallengeHints((freshDetail as any).hint),
+    }
+    challengeDetailCache.set(challenge.id, normalizedFresh as any)
     setSelectedChallenge((prev) => {
       if (!prev || prev.id !== challenge.id) return prev
-      return { ...prev, ...freshDetail, hint: normalizeChallengeHints((freshDetail as any).hint) } as any
+      return { ...prev, ...normalizedFresh } as any
     })
   }, [challengeDetailCache, placeholders, refreshSubChallenges])
 
   const closeChallenge = useCallback(() => {
+    setShowHintModal({ challenge: null })
     persistSelectedChallenge(null)
     setSelectedChallenge(null)
     // Restore scroll position after Radix releases its body scroll lock.
