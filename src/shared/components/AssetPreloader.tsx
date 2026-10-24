@@ -3,14 +3,9 @@
 import { useEffect } from 'react'
 
 const CRITICAL_ASSETS = [
-  // Solve & Event Notification Frames
+  // Solve Notification Frames
   '/assets/notifikasi/notifsolvenormal.webp',
   '/assets/notifikasi/notiffirstblood.png',
-  '/assets/notifikasi/hint.webp',
-  '/assets/notifikasi/info.webp',
-  '/assets/notifikasi/info_challenges.webp',
-  '/assets/notifikasi/info_platform.webp',
-  '/assets/notifikasi/warning.webp',
   // Emblems & Watermarks
   '/assets/wheel-emblem-Ck8lZNVB.webp',
   // Dialog & Modal Characters

@@ -131,14 +131,9 @@ export default async function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
-        {/* Preload critical notification & solve frames so they display with zero render latency */}
+        {/* Preload critical solve frames so they display with zero render latency */}
         <link rel="preload" as="image" href="/assets/notifikasi/notifsolvenormal.webp" type="image/webp" />
         <link rel="preload" as="image" href="/assets/notifikasi/notiffirstblood.png" type="image/png" />
-        <link rel="preload" as="image" href="/assets/notifikasi/hint.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/assets/notifikasi/info.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/assets/notifikasi/info_challenges.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/assets/notifikasi/info_platform.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/assets/notifikasi/warning.webp" type="image/webp" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
