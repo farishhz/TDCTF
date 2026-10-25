@@ -1,0 +1,175 @@
+'use client'
+
+import React, { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { motion, AnimatePresence } from 'framer-motion'
+import { X, Lock, Flag, Clock } from 'lucide-react'
+import type { Event } from '@/shared/types'
+import { cn } from '@/shared/lib/utils'
+
+export interface CompetitionEndModalProps {
+  event: Event | null
+  isOpen: boolean
+  onClose: () => void
+  autoCloseDuration?: number // default: 8000ms
+}
+
+export default function CompetitionEndModal({
+  event,
+  isOpen,
+  onClose,
+  autoCloseDuration = 8000,
+}: CompetitionEndModalProps) {
+  const [mounted, setMounted] = React.useState(false)
+  const soundPlayedRef = useRef(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // Play audio when modal opens
+  useEffect(() => {
+    if (isOpen && !soundPlayedRef.current) {
+      soundPlayedRef.current = true
+      try {
+        const audio = new Audio('/sounds/notif.mp3')
+        audio.volume = 0.7
+        audio.play().catch(() => {
+          // Ignore autoplay restriction errors safely
+        })
+      } catch {
+        // Safe fallback
+      }
+    }
+
+    if (!isOpen) {
+      soundPlayedRef.current = false
+    }
+  }, [isOpen])
+
+  // Auto-dismiss timer
+  useEffect(() => {
+    if (!isOpen) return
+
+    const timer = setTimeout(() => {
+      onClose()
+    }, autoCloseDuration)
+
+    return () => clearTimeout(timer)
+  }, [isOpen, onClose, autoCloseDuration])
+
+  // ESC key handler
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
+
+  if (!mounted || !event) return null
+
+  return createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 overflow-hidden select-none">
+          {/* Subtle dark backdrop with lightweight blur */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+          />
+
+          {/* Modal Container with GPU-accelerated spring transform */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.88, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 14 }}
+            transition={{ type: 'spring', duration: 0.4, bounce: 0.08 }}
+            style={{ willChange: 'transform, opacity' }}
+            className="relative z-10 w-[94vw] max-w-[620px] aspect-[2032/774] filter drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+          >
+            {/* Ornate fantasy challenge frame background */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/notifikasi/info_challenges.webp"
+              alt="Competition Ended Frame"
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
+            />
+
+            {/* Ambient cyan-emerald aura glow behind the slab */}
+            <div className="absolute inset-[15%] rounded-full bg-cyan-500/15 blur-2xl pointer-events-none z-0" />
+
+            {/* Inner Content positioned precisely inside the dark stone slab */}
+            <div className="relative z-10 w-full h-full flex flex-col justify-between pl-[17%] pr-[16%] pt-[3.5%] pb-[3.5%]">
+              {/* Top Row: Lock Status Badge & Close Button */}
+              <div className="flex items-center justify-between min-w-0">
+                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-gradient-to-r from-cyan-950/90 to-blue-950/90 border border-cyan-400/40 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.3)]">
+                  <Lock size={10} className="text-cyan-300 animate-pulse shrink-0" />
+                  <span className="font-mono text-[8px] sm:text-[9.5px] font-black uppercase tracking-widest leading-none">
+                    SCOREBOARD FROZEN
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="rounded-full p-1 text-gray-400 transition-all hover:bg-white/10 hover:text-white active:scale-95"
+                  aria-label="Tutup notifikasi"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+
+              {/* Center Content: Title, Event Name, and Freeze Description */}
+              <div className="flex flex-col justify-center min-w-0 -mt-0.5 sm:-mt-1">
+                <div className="flex items-center gap-1.5 leading-none">
+                  <h2 className="truncate text-[13px] sm:text-[16px] md:text-[18px] font-black tracking-wide uppercase text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+                    KOMPETISI TELAH SELESAI
+                  </h2>
+                  <span className="shrink-0 bg-gradient-to-r from-cyan-500 to-blue-600 border border-cyan-300/40 text-white font-black px-1.5 py-0.5 rounded text-[7px] sm:text-[8px] tracking-wider font-mono shadow-[0_0_8px_rgba(6,182,212,0.6)]">
+                    ENDED
+                  </span>
+                </div>
+
+                <div className="truncate text-[10px] sm:text-[12px] font-extrabold text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] mt-0.5 leading-tight">
+                  {event.name}
+                </div>
+
+                <p className="text-[9px] sm:text-[10.5px] text-cyan-100/90 leading-tight sm:leading-snug line-clamp-2 max-w-[98%] mt-1">
+                  Batas waktu resmi telah berakhir. Peringkat scoreboard telah dikunci permanen, dan pengiriman flag selanjutnya beralih ke Mode Latihan.
+                </p>
+              </div>
+
+              {/* Bottom Row: Subtle Emerald/Cyan Animated Progress Bar */}
+              <div className="w-full flex flex-col gap-0.5">
+                <div className="flex items-center justify-between text-[7.5px] sm:text-[8.5px] text-cyan-300/70 font-mono leading-none px-0.5">
+                  <span className="flex items-center gap-1">
+                    <Clock size={8} className="text-cyan-400" />
+                    <span>Otomatis menutup</span>
+                  </span>
+                  <span>Skor Terkunci</span>
+                </div>
+                <div className="w-full h-[2px] bg-cyan-950/80 rounded-full overflow-hidden pointer-events-none">
+                  <div className="h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 animate-toast-progress-8s shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>,
+    document.body
+  )
+}

@@ -11,6 +11,7 @@ import ScrollToggle from '@/_layouts/components/ScrollToggle'
 import AppUpdateNotifier from '@/shared/components/AppUpdateNotifier'
 import AssetPreloader from '@/shared/components/AssetPreloader'
 import { AnnouncementEngineHost } from '@/features/announcements'
+import CompetitionEndNotifier from '@/features/events/components/CompetitionEndNotifier'
 import { ArenaTransitionProvider } from '@/shared/components/ArenaTransition'
 import { AuthProvider } from '@/shared/contexts/AuthContext'
 import { ThemeProvider } from '@/shared/contexts/ThemeContext'
@@ -134,6 +135,7 @@ export default async function RootLayout({
         {/* Preload critical solve frames so they display with zero render latency */}
         <link rel="preload" as="image" href="/assets/notifikasi/notifsolvenormal.webp" type="image/webp" />
         <link rel="preload" as="image" href="/assets/notifikasi/notiffirstblood.png" type="image/png" />
+        <link rel="preload" as="image" href="/assets/notifikasi/info_challenges.webp" type="image/webp" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -193,6 +195,7 @@ export default async function RootLayout({
                         <AssetPreloader />
                         <AppUpdateNotifier />
                         <AnnouncementEngineHost />
+                        <CompetitionEndNotifier />
                       </ArenaTransitionProvider>
                     </CategoriesProvider>
                   </PresenceProvider>

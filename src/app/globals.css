@@ -578,6 +578,10 @@ textarea::-webkit-resizer {
   }
 }
 
+.animate-toast-progress-8s {
+  animation: toast-progress 8s linear forwards;
+}
+
 .animate-toast-progress-12s {
   animation: toast-progress 12s linear forwards;
 }

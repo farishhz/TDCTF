@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Coins, Droplet, Trophy, Rocket, Lock } from 'lucide-react'
 import Loader from '@/shared/components/Loader'
@@ -61,6 +61,18 @@ export default function ScoreboardPage() {
     }))
   ], [activeTags])
 
+  const [dynamicallyFrozenEventId, setDynamicallyFrozenEventId] = useState<string | null>(null)
+
+  useEffect(() => {
+    const handleEventFrozen = (e: any) => {
+      if (e.detail?.eventId) {
+        setDynamicallyFrozenEventId(String(e.detail.eventId))
+      }
+    }
+    window.addEventListener('tdctf:event-frozen', handleEventFrozen)
+    return () => window.removeEventListener('tdctf:event-frozen', handleEventFrozen)
+  }, [])
+
   if (authLoading) return <Loader fullscreen />
   if (!user) return null
 
@@ -71,8 +83,9 @@ export default function ScoreboardPage() {
   const isEventFrozen = Boolean(
     selectedScoreboardEvent &&
     selectedScoreboardEvent.event_mode !== 'practice' &&
-    selectedScoreboardEvent.end_time &&
-    new Date(selectedScoreboardEvent.end_time).getTime() <= Date.now()
+    ((selectedScoreboardEvent.end_time &&
+      new Date(selectedScoreboardEvent.end_time).getTime() <= Date.now()) ||
+      dynamicallyFrozenEventId === String(selectedScoreboardEvent.id))
   )
   const chartStartDate = selectedScoreboardEvent?.start_time
   const exportEventLabel = selectedEvent === 'all'

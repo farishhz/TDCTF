@@ -6,6 +6,7 @@ const CRITICAL_ASSETS = [
   // Solve Notification Frames
   '/assets/notifikasi/notifsolvenormal.webp',
   '/assets/notifikasi/notiffirstblood.png',
+  '/assets/notifikasi/info_challenges.webp',
   // Emblems & Watermarks
   '/assets/wheel-emblem-Ck8lZNVB.webp',
   // Dialog & Modal Characters
@@ -14,10 +15,10 @@ const CRITICAL_ASSETS = [
   '/assets/dialogchar/ravana_boss.webp',
 ]
 
-
 const CRITICAL_SOUNDS = [
   '/sounds/notif_solves.mp3',
   '/sounds/first-blood.mp3',
+  '/sounds/notif.mp3',
 ]
 
 export default function AssetPreloader() {
