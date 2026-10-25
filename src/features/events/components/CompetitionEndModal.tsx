@@ -111,11 +111,20 @@ export default function CompetitionEndModal({
             <div className="absolute inset-[20%] rounded-full bg-cyan-500/15 blur-2xl pointer-events-none z-0" />
 
             {/* Inner Content positioned STRICTLY inside the dark stone slab:
-                Left/Right: 21% (safely away from side horns)
-                Top: 36.5% (safely below top gold crest)
-                Bottom: 36.5% (safely above bottom gold border)
+                top: 39% (below top gold rail y=295)
+                bottom: 34% (above bottom gold rail y=515)
+                left: 17% (inside left gold wing x=330)
+                right: 17% (inside right gold wing x=1710)
             */}
-            <div className="absolute inset-0 z-10 flex flex-col justify-between pl-[21%] pr-[21%] pt-[36.5%] pb-[36.5%] overflow-hidden">
+            <div
+              className="absolute z-10 flex flex-col justify-between select-none px-3 sm:px-5 py-1 sm:py-2 overflow-hidden"
+              style={{
+                top: '39%',
+                bottom: '34%',
+                left: '17%',
+                right: '17%',
+              }}
+            >
               {/* Top Row: Lock Status Badge & Close Button */}
               <div className="flex items-center justify-between min-w-0 leading-none">
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -136,35 +145,35 @@ export default function CompetitionEndModal({
                   className="shrink-0 rounded-full p-1 text-gray-300 hover:text-white hover:bg-white/15 bg-black/40 border border-white/10 transition-all active:scale-95 shadow-md"
                   aria-label="Tutup notifikasi"
                 >
-                  <X size={14} className="sm:w-4 sm:h-4" />
+                  <X size={13} className="sm:w-3.5 sm:h-3.5" />
                 </button>
               </div>
 
               {/* Center Content: Title, Event Name, and Freeze Description */}
-              <div className="flex flex-col justify-center min-w-0 -my-0.5">
-                <h2 className="truncate text-[13px] sm:text-[17px] md:text-[20px] font-black tracking-wide uppercase text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] leading-tight">
+              <div className="flex flex-col justify-center min-w-0 my-auto">
+                <h2 className="truncate text-[13px] sm:text-[16px] md:text-[18px] font-black tracking-wide uppercase text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] leading-tight">
                   KOMPETISI TELAH SELESAI
                 </h2>
 
-                <div className="truncate text-[10.5px] sm:text-[13px] md:text-[14px] font-extrabold text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] mt-0.5 leading-tight">
+                <div className="truncate text-[10px] sm:text-[12px] md:text-[13px] font-extrabold text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] mt-0.5 leading-tight">
                   {event.name}
                 </div>
 
-                <p className="text-[8.5px] sm:text-[11px] md:text-[12px] text-cyan-100/90 leading-tight line-clamp-2 max-w-[98%] mt-0.5">
+                <p className="text-[8px] sm:text-[10px] md:text-[11px] text-cyan-100/90 leading-tight line-clamp-2 max-w-[98%] mt-0.5">
                   Batas waktu resmi telah berakhir. Peringkat scoreboard telah dikunci permanen, dan pengiriman flag beralih ke Mode Latihan.
                 </p>
               </div>
 
               {/* Bottom Row: Progress Bar strictly inside the dark stone slab */}
               <div className="w-full flex flex-col gap-0.5 sm:gap-1">
-                <div className="flex items-center justify-between text-[7px] sm:text-[8.5px] md:text-[9.5px] text-cyan-300/80 font-mono leading-none px-0.5">
+                <div className="flex items-center justify-between text-[7px] sm:text-[8px] md:text-[9px] text-cyan-300/80 font-mono leading-none px-0.5">
                   <span className="flex items-center gap-1">
-                    <Clock size={9} className="text-cyan-400 sm:w-2.5 sm:h-2.5" />
+                    <Clock size={8} className="text-cyan-400 sm:w-2.5 sm:h-2.5" />
                     <span>Otomatis menutup</span>
                   </span>
                   <span className="font-semibold text-cyan-300">Skor Terkunci</span>
                 </div>
-                <div className="w-full h-[2px] sm:h-[2.5px] bg-cyan-950/90 rounded-full overflow-hidden pointer-events-none border border-cyan-500/20">
+                <div className="w-full h-[2px] bg-cyan-950/90 rounded-full overflow-hidden pointer-events-none border border-cyan-500/20">
                   <div className="h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 animate-toast-progress-8s shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
                 </div>
               </div>
