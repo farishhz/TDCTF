@@ -61,6 +61,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const { data } = supabase.auth.onAuthStateChange((event) => {
         if (event === 'SIGNED_OUT') {
           setUser(null)
+          if (typeof window !== 'undefined') {
+            try {
+              sessionStorage.removeItem('admin_scope')
+            } catch {}
+          }
         }
       })
       subscription = data.subscription

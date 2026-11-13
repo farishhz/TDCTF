@@ -108,6 +108,33 @@ function createFallbackUser(authUser: any): User {
 }
 
 /**
+ * Ensure `is_admin` is populated on a user profile row.
+ * `get_user_profile` RPC does not return `is_admin`, so we resolve it via
+ * `is_admin()` RPC (with direct `users` table fallback) without altering DB signatures.
+ */
+async function resolveIsAdminFlag(userData: Record<string, any>, userId: string): Promise<Record<string, any>> {
+  if (typeof userData.is_admin === 'boolean') {
+    return userData
+  }
+
+  const { data: rpcAdmin, error: rpcAdminError } = await retryOperation<boolean>(() =>
+    supabase.rpc('is_admin')
+  )
+  if (!rpcAdminError && typeof rpcAdmin === 'boolean') {
+    return { ...userData, is_admin: rpcAdmin }
+  }
+
+  const { data: tableAdmin } = await retryOperation<any>(() =>
+    supabase.from('users').select('is_admin').eq('id', userId).maybeSingle()
+  )
+  if (tableAdmin && typeof tableAdmin.is_admin === 'boolean') {
+    return { ...userData, is_admin: tableAdmin.is_admin }
+  }
+
+  return userData
+}
+
+/**
  * Resiliently fetch or auto-provision user profile.
  * Employs multi-tier queries (RPC + Table fallback) and handles schema cache reload gracefully.
  */
@@ -135,7 +162,8 @@ async function fetchOrEnsureUserProfile(authUser: any): Promise<User> {
 
   // If user profile already exists, merge with auth picture and return
   if (userData) {
-    return mergeProfilePicture(userData as any, authUser, userData)
+    const enrichedUser = await resolveIsAdminFlag(userData, authUser.id)
+    return mergeProfilePicture(enrichedUser as any, authUser, enrichedUser)
   }
 
   // If user profile truly doesn't exist (new OAuth or missing profile row), provision profile
@@ -163,7 +191,8 @@ async function fetchOrEnsureUserProfile(authUser: any): Promise<User> {
         supabase.rpc('get_user_profile', { p_id: authUser.id })
       )
       if (Array.isArray(checkData) && checkData.length > 0) {
-        return mergeProfilePicture(checkData[0] as any, authUser, checkData[0])
+        const enrichedUser = await resolveIsAdminFlag(checkData[0], authUser.id)
+        return mergeProfilePicture(enrichedUser as any, authUser, enrichedUser)
       }
 
       // Username collided with an existing user, retry with unique suffix
@@ -194,7 +223,8 @@ async function fetchOrEnsureUserProfile(authUser: any): Promise<User> {
     supabase.rpc('get_user_profile', { p_id: authUser.id })
   )
   if (Array.isArray(postCreateRpc) && postCreateRpc.length > 0) {
-    return mergeProfilePicture(postCreateRpc[0] as any, authUser, postCreateRpc[0])
+    const enrichedUser = await resolveIsAdminFlag(postCreateRpc[0], authUser.id)
+    return mergeProfilePicture(enrichedUser as any, authUser, enrichedUser)
   }
 
   const { data: postCreateTable } = await retryOperation<any>(() =>
@@ -412,6 +442,11 @@ export const AuthService = {
    * Sign out user
    */
   async signOut(): Promise<void> {
+    if (typeof window !== 'undefined') {
+      try {
+        sessionStorage.removeItem('admin_scope')
+      } catch {}
+    }
     await supabase.auth.signOut({ scope: 'local' })
   },
 

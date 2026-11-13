@@ -62,6 +62,16 @@ export async function getUserDetail(userId: string, eventId?: string | null, eve
       console.error('Error fetching user detail:', error || data?.message)
       return null
     }
+    let isAdminFlag = typeof data.user?.is_admin === 'boolean' ? data.user.is_admin : undefined
+    if (isAdminFlag === undefined) {
+      const { data: userRow } = await supabase
+        .from('users')
+        .select('is_admin')
+        .eq('id', userId)
+        .maybeSingle()
+      isAdminFlag = Boolean((userRow as any)?.is_admin)
+    }
+
     return {
       id: data.user.id,
       username: data.user.username,
@@ -87,7 +97,7 @@ export async function getUserDetail(userId: string, eventId?: string | null, eve
         incorrect_submissions: data.flag_stats?.incorrect_submissions ?? 0,
       },
       tags: data.user.tags ?? [],
-      is_admin: Boolean(data.user?.is_admin),
+      is_admin: Boolean(isAdminFlag),
     }
   } catch (error) {
     console.error('Error fetching user detail:', error)
