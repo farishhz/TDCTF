@@ -68,8 +68,8 @@ const COMPARISON_SEVERITY: Record<AdminServiceComparisonStatus, number> = {
   valid: 0,
 }
 
-export function buildTDCTLStatusHeaders(rows: AdminServiceRow[]): Record<string, string> {
-  return buildTDCTLServiceStatusHeaders(rows.map((row) => row.service))
+export function buildTDCTLStatusHeaders(rows: AdminServiceRow[], accessToken?: string | null): Record<string, string> {
+  return buildTDCTLServiceStatusHeaders(rows.map((row) => row.service), accessToken)
 }
 
 export function buildTDCTLStatusUrl(rows: AdminServiceRow[]) {

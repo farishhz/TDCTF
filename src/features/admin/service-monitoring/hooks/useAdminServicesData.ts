@@ -121,7 +121,7 @@ export function useAdminServicesData() {
 
       if (!Array.isArray(data) && rows.length > 0) {
         const res = await fetch(buildTDCTLStatusUrl(rows), {
-          headers: buildTDCTLStatusHeaders(rows),
+          headers: buildTDCTLStatusHeaders(rows, accessToken),
         })
         data = await res.json()
         if (statusRunRef.current !== runId) return

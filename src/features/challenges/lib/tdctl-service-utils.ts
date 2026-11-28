@@ -45,19 +45,28 @@ export function buildTDCTLHeaders(serviceKey?: string, json = false, accessToken
   return headers
 }
 
-export function buildTDCTLServiceHeaders(service: Pick<TDCTLServiceEntry, 'key'>, json = false) {
-  return buildTDCTLHeaders(service.key, json)
+export function buildTDCTLServiceHeaders(
+  service: Pick<TDCTLServiceEntry, 'key'>,
+  json = false,
+  accessToken?: string | null
+) {
+  return buildTDCTLHeaders(service.key, json, accessToken)
 }
 
-export function buildTDCTLStatusHeaders(services: NamedService[]): Record<string, string> {
+export function buildTDCTLStatusHeaders(
+  services: NamedService[],
+  accessToken?: string | null
+): Record<string, string> {
+  const headers: Record<string, string> = {}
   const keys = Array.from(new Set(
     services
       .map((service) => service.key?.trim())
       .filter((key): key is string => Boolean(key))
   ))
 
-  if (keys.length === 0) return {}
-  return { [CHALLENGE_KEY_HEADER]: keys.join(',') }
+  if (keys.length > 0) headers[CHALLENGE_KEY_HEADER] = keys.join(',')
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`
+  return headers
 }
 
 export function buildTDCTLStatusUrl(services: NamedService[]) {

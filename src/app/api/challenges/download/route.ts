@@ -1,6 +1,8 @@
+import path from 'node:path'
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/_vars/const'
+import { safeFetchWithRedirects, SsrfValidationError } from '@/lib/url-security'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,7 +18,7 @@ export async function GET(request: Request) {
     }
 
     const index = parseInt(indexStr, 10)
-    if (isNaN(index)) {
+    if (isNaN(index) || index < 0) {
       return NextResponse.json({ error: 'Invalid index parameter' }, { status: 400 })
     }
 
@@ -25,7 +27,6 @@ export async function GET(request: Request) {
     const [scheme, token] = authorization.split(' ')
     const bearerToken = scheme?.toLowerCase() === 'bearer' ? token?.trim() : ''
 
-    // Create Supabase client with the user's access token if available
     const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: { autoRefreshToken: false, persistSession: false },
       global: {
@@ -33,7 +34,6 @@ export async function GET(request: Request) {
       },
     })
 
-    // Fetch challenge details
     const { data: challenge, error } = await client
       .from('challenges')
       .select('id, attachments, is_active')
@@ -51,19 +51,23 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Attachment not found' }, { status: 404 })
     }
 
-    // Fetch the raw file from source (GitHub raw, etc.) server-side
-    // Use AbortController to prevent indefinite hangs on slow/unresponsive sources
     const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 30_000) // 30-second timeout
+    const timeoutId = setTimeout(() => controller.abort(), 30_000)
 
     let fileResponse: Response
     try {
-      fileResponse = await fetch(attachment.url, {
+      fileResponse = await safeFetchWithRedirects(String(attachment.url), {
         headers: { 'User-Agent': 'TDCTF-Downloader/1.0' },
         signal: controller.signal,
       })
     } catch (fetchErr: any) {
       clearTimeout(timeoutId)
+      if (fetchErr instanceof SsrfValidationError) {
+        return NextResponse.json(
+          { error: `Blocked attachment URL: ${fetchErr.message}` },
+          { status: 400 }
+        )
+      }
       if (fetchErr?.name === 'AbortError') {
         return NextResponse.json({ error: 'Upstream file fetch timed out' }, { status: 504 })
       }
@@ -83,26 +87,20 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'No response body from source' }, { status: 502 })
     }
 
-    // Build response headers
     const headers = new Headers()
-
-    // Always force octet-stream so the browser triggers a file download instead of
-    // trying to render the content inline (this fixes .txt files getting "stuck").
     headers.set('Content-Type', 'application/octet-stream')
+    headers.set('X-Content-Type-Options', 'nosniff')
 
-    const finalFilename = attachment.name || filename || 'download'
-    const safeFilename = encodeURIComponent(finalFilename).replace(/['()]/g, escape)
+    const rawFilename = String(attachment.name || filename || 'download')
+    const baseFilename = path.basename(rawFilename).replace(/[\r\n]/g, '') || 'download'
+    const safeFilename = encodeURIComponent(baseFilename).replace(/['()]/g, escape)
     headers.set('Content-Disposition', `attachment; filename*=UTF-8''${safeFilename}`)
 
-    // Forward Content-Length when available so the browser can show a progress bar.
     const contentLength = fileResponse.headers.get('content-length')
     if (contentLength) {
       headers.set('Content-Length', contentLength)
     }
 
-    // Stream directly from the upstream source to the client — no full-file buffering.
-    // This means the first bytes arrive at the client as soon as GitHub starts sending
-    // them, instead of waiting for the entire file to be buffered on the server first.
     return new Response(fileResponse.body, {
       status: 200,
       headers,

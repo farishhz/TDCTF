@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, Clock, Loader2, Play, Power, PowerOff, RefreshCcw, Server } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '@/shared/contexts/AuthContext'
+import { supabase } from '@/lib/supabase/client'
 import { parseTDCTLService, type TDCTLServiceEntry } from '../lib/tdctl-services'
 import {
   formatExtendWaitDuration,
@@ -228,8 +229,10 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
       })
 
       try {
+        const { data: sessionData } = await supabase.auth.getSession()
+        const accessToken = sessionData.session?.access_token
         const res = await fetch(buildTDCTLStatusUrl(parsedServices), {
-          headers: buildTDCTLStatusHeaders(parsedServices),
+          headers: buildTDCTLStatusHeaders(parsedServices, accessToken),
         })
         const data = await res.json()
         if (!isCurrentRun()) return
@@ -388,8 +391,10 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
     setServiceDetailsLoading((prev) => ({ ...prev, [service.name]: true }))
     setServiceDetailsError((prev) => ({ ...prev, [service.name]: null }))
     try {
+      const { data: sessionData } = await supabase.auth.getSession()
+      const accessToken = sessionData.session?.access_token
       const resInspect = await fetch(`/api/tdctl?action=inspect&name=${encodeURIComponent(service.name)}`, {
-        headers: buildTDCTLServiceHeaders(service),
+        headers: buildTDCTLServiceHeaders(service, false, accessToken),
       })
       const dataInspect = await resInspect.json()
       if (resInspect.ok) {
@@ -453,9 +458,11 @@ const ChallengeServicesPanel: React.FC<ChallengeServicesPanelProps> = ({
     const toastId = toast.loading(`${action}ing ${serviceDisplayName}...`)
 
     try {
+      const { data: sessionData } = await supabase.auth.getSession()
+      const accessToken = sessionData.session?.access_token
       const res = await fetch('/api/tdctl', {
         method: 'POST',
-        headers: buildTDCTLServiceHeaders(service, true),
+        headers: buildTDCTLServiceHeaders(service, true, accessToken),
         body: JSON.stringify({ action, name: service.name }),
       })
 

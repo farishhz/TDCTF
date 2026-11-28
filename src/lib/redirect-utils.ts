@@ -1,26 +1,39 @@
 /**
  * Safe redirect utility — mencegah open redirect ke domain eksternal.
- * Hanya izinkan path relatif yang dimulai dengan "/" (bukan "//").
+ * Hanya izinkan path relatif yang dimulai dengan "/" (bukan "//" atau "\").
  */
 export function getSafeRedirectPath(
   redirectTo: string | null | undefined,
   fallback = '/challenges'
 ): string {
-  if (!redirectTo) return fallback
+  if (!redirectTo || typeof redirectTo !== 'string') return fallback
+
+  const trimmed = redirectTo.trim()
+  if (!trimmed || trimmed.startsWith('//') || trimmed.includes('\\')) {
+    return fallback
+  }
+
+  // Tolak karakter kontrol / newline
+  if (/[\u0000-\u001F\u007F]/.test(trimmed)) {
+    return fallback
+  }
+
+  const baseOrigin =
+    typeof window !== 'undefined' ? window.location.origin : 'http://localhost'
 
   try {
-    // Jika nilai bisa diparse sebagai URL absolut, cek apakah origin-nya sama
-    const parsed = new URL(redirectTo, typeof window !== 'undefined' ? window.location.origin : 'http://localhost')
-    if (typeof window !== 'undefined' && parsed.origin !== window.location.origin) {
+    const parsed = new URL(trimmed, baseOrigin)
+    if (parsed.origin !== baseOrigin) {
       return fallback
     }
-    // Kembalikan hanya path + search, bukan full URL
-    return parsed.pathname + parsed.search
-  } catch {
-    // URL.parse gagal — bisa jadi path relatif yang valid
-    if (redirectTo.startsWith('/') && !redirectTo.startsWith('//')) {
-      return redirectTo
+
+    const safePath = parsed.pathname + parsed.search + parsed.hash
+    if (!safePath.startsWith('/') || safePath.startsWith('//')) {
+      return fallback
     }
+
+    return safePath
+  } catch {
     return fallback
   }
 }
