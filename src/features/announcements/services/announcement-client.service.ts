@@ -3,40 +3,40 @@ import type { ClientAnnouncement } from '../types'
 
 const client = supabase as any
 
+let activeAnnouncementsPromise: Promise<ClientAnnouncement[]> | null = null
+
 export async function fetchActiveAnnouncements(): Promise<ClientAnnouncement[]> {
-  try {
-    const { data, error } = await client.rpc('get_active_announcements')
-
-    if (!error && data && Array.isArray(data)) {
-      return data as unknown as ClientAnnouncement[]
-    }
-  } catch {
-    // Fallback to table query if RPC is not present
+  if (activeAnnouncementsPromise) {
+    return activeAnnouncementsPromise
   }
 
-  try {
-    // Correct column is 'status' = 'published' (table schema does not have boolean 'is_published')
-    const { data, error } = await client
-      .from('announcements')
-      .select('*')
-      .eq('status', 'published')
-      .order('created_at', { ascending: false })
+  activeAnnouncementsPromise = (async () => {
+    try {
+      // Query published announcements directly (get_active_announcements RPC is not in schema)
+      const { data, error } = await client
+        .from('announcements')
+        .select('*')
+        .eq('status', 'published')
+        .order('created_at', { ascending: false })
 
-    if (error) {
+      if (error) {
+        return []
+      }
+
+      const now = Date.now()
+      return ((data || []) as ClientAnnouncement[]).filter((item) => {
+        if (item.starts_at && new Date(item.starts_at).getTime() > now) return false
+        if (item.ends_at && new Date(item.ends_at).getTime() < now) return false
+        return true
+      })
+    } catch {
       return []
+    } finally {
+      activeAnnouncementsPromise = null
     }
+  })()
 
-    const now = Date.now()
-    const active = ((data || []) as ClientAnnouncement[]).filter((item) => {
-      if (item.starts_at && new Date(item.starts_at).getTime() > now) return false
-      if (item.ends_at && new Date(item.ends_at).getTime() < now) return false
-      return true
-    })
-
-    return active
-  } catch {
-    return []
-  }
+  return activeAnnouncementsPromise
 }
 
 export async function recordInteraction(
