@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase/client'
 import { useAuth } from '@/shared/contexts/AuthContext'
 import { AuthService } from '@/features/auth/services/auth.service'
 import Loader from '@/shared/components/Loader'
+import { getSafeRedirectPath } from '@/lib/redirect-utils'
 
 /**
  * OAuth Callback Handler
@@ -24,6 +25,7 @@ export default function AuthCallbackPage() {
     let unsubscribe: (() => void) | null = null
 
     const succeed = async (redirectTo = '/challenges') => {
+      const safeRedirectTo = getSafeRedirectPath(redirectTo, '/challenges')
       if (done.current) return
       done.current = true
       unsubscribe?.()
@@ -40,7 +42,7 @@ export default function AuthCallbackPage() {
 
         if (currentUser) {
           setUser(currentUser)
-          router.replace(redirectTo)
+          router.replace(safeRedirectTo)
         } else {
           // If AuthService returned null but Supabase Auth has a session,
           // create a minimal session user so the user can enter
@@ -59,7 +61,7 @@ export default function AuthCallbackPage() {
             } as any
 
             setUser(fallbackUser)
-            router.replace(redirectTo)
+            router.replace(safeRedirectTo)
           } else {
             console.error('[auth/callback] No active user/session found')
             router.replace('/login?error=oauth_failed')
@@ -70,7 +72,7 @@ export default function AuthCallbackPage() {
         try {
           const { data: { session } } = await supabase.auth.getSession()
           if (session?.user) {
-            router.replace(redirectTo)
+            router.replace(safeRedirectTo)
             return
           }
         } catch {}
@@ -95,7 +97,7 @@ export default function AuthCallbackPage() {
       if (code) {
         const { data, error } = await supabase.auth.exchangeCodeForSession(code)
         if (!error && data?.session) {
-          await succeed(searchParams.get('next') || '/challenges')
+          await succeed(getSafeRedirectPath(searchParams.get('next'), '/challenges'))
           return
         }
       }
@@ -103,7 +105,7 @@ export default function AuthCallbackPage() {
       // ── Implicit Flow: listen to auth state changes ─────────────────
       const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
         if (session && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
-          await succeed(searchParams.get('next') || '/challenges')
+          await succeed(getSafeRedirectPath(searchParams.get('next'), '/challenges'))
         } else if (event === 'INITIAL_SESSION' && !session) {
           fail()
         }
@@ -114,7 +116,7 @@ export default function AuthCallbackPage() {
       // Fallback: check existing session
       const { data: { session } } = await supabase.auth.getSession()
       if (session) {
-        await succeed(searchParams.get('next') || '/challenges')
+        await succeed(getSafeRedirectPath(searchParams.get('next'), '/challenges'))
       }
     }
 

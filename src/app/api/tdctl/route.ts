@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
 import { TDCTL_API_ADMIN_SECRET, TDCTL_API_TOKEN, TDCTL_API_URL } from '@/_vars/secret'
-import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/_vars/const'
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit'
+import { getAdminScopeForClient, requireAuthenticatedUser } from '@/lib/tdctl-auth'
 
 const apiUrl = TDCTL_API_URL.replace(/\/$/, '')
 const CHALLENGE_KEY_HEADER = 'X-TDCTL-Challenge-Key'
@@ -18,8 +17,14 @@ async function safeFetch(url: string, options?: RequestInit) {
     }
   }
 
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), 15_000)
+
   try {
-    const res = await fetch(url, options)
+    const res = await fetch(url, {
+      ...options,
+      signal: options?.signal ?? controller.signal,
+    })
     const text = await res.text()
 
     let data
@@ -35,6 +40,15 @@ async function safeFetch(url: string, options?: RequestInit) {
       data,
     }
   } catch (err: any) {
+    if (err?.name === 'AbortError') {
+      return {
+        ok: false,
+        status: 504,
+        data: {
+          error: 'TDCTL upstream request timed out',
+        },
+      }
+    }
     return {
       ok: false,
       status: 500,
@@ -42,6 +56,8 @@ async function safeFetch(url: string, options?: RequestInit) {
         error: err.message || 'Unknown fetch error',
       },
     }
+  } finally {
+    clearTimeout(timeoutId)
   }
 }
 
@@ -62,72 +78,6 @@ function buildTDCTLHeaders(challengeKey?: string | null, includeAdminSecret = fa
   }
 
   return headers
-}
-
-function getBearerToken(request: Request) {
-  const authorization = request.headers.get('authorization') || ''
-  const [scheme, token] = authorization.split(' ')
-  if (scheme?.toLowerCase() !== 'bearer' || !token) return ''
-  return token.trim()
-}
-
-async function isGlobalAdminRequest(request: Request) {
-  const scope = await getAdminScopeForRequest(request)
-  return scope.is_global_admin
-}
-
-async function getAdminScopeForRequest(request: Request) {
-  const token = getBearerToken(request)
-  if (!token || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
-    return { is_global_admin: false, event_ids: [] as string[] }
-  }
-
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-    },
-    global: {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
-  })
-
-  const { data, error } = await supabase.rpc('get_admin_scope')
-  if (error || !data) return { is_global_admin: false, event_ids: [] as string[] }
-
-  const rawEventIds = (data as any).event_ids
-  return {
-    is_global_admin: !!(data as any).is_global_admin,
-    event_ids: Array.isArray(rawEventIds) ? rawEventIds.map((id) => String(id)) : [],
-  }
-}
-
-async function isUserBanned(request: Request) {
-  const token = getBearerToken(request)
-  if (!token || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
-    return false
-  }
-
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-    },
-    global: {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
-  })
-
-  try {
-    const { data } = await supabase.rpc('is_current_user_banned')
-    return !!data
-  } catch {
-    return false
-  }
 }
 
 function servicePath(name: string) {
@@ -226,12 +176,17 @@ function jsonError(message: string, status = 400) {
 
 export async function GET(request: Request) {
   const ip = getClientIp(request)
-  if (!checkRateLimit(`tdctl:${ip}`, 60, 60_000)) {
+  if (!checkRateLimit(`tdctl:ip:${ip}`, 300, 60_000)) {
     return jsonError('Too many requests. Please try again later.', 429)
   }
 
-  if (await isUserBanned(request)) {
-    return jsonError('Your account is temporarily banned', 403)
+  const auth = await requireAuthenticatedUser(request)
+  if (!auth.ok) {
+    return jsonError(auth.error, auth.status)
+  }
+
+  if (!checkRateLimit(`tdctl:user:${auth.userId}:get`, 60, 60_000)) {
+    return jsonError('Too many requests. Please try again later.', 429)
   }
 
   const { searchParams } = new URL(request.url)
@@ -239,8 +194,8 @@ export async function GET(request: Request) {
   const challengeKey = challengeKeyFromRequest(request, searchParams.get('key'))
 
   if (action === 'admin-challenges') {
-    const isAdmin = await isGlobalAdminRequest(request)
-    if (!isAdmin) return jsonError('Global admin access required', 403)
+    const scope = await getAdminScopeForClient(auth.client)
+    if (!scope.is_global_admin) return jsonError('Global admin access required', 403)
 
     const result = await safeFetch(`${apiUrl}/admin/challenges`, {
       headers: buildTDCTLHeaders(null, true),
@@ -250,8 +205,8 @@ export async function GET(request: Request) {
   }
 
   if (action === 'live-services') {
-    const isAdmin = await isGlobalAdminRequest(request)
-    if (!isAdmin) return jsonError('Global admin access required', 403)
+    const scope = await getAdminScopeForClient(auth.client)
+    if (!scope.is_global_admin) return jsonError('Global admin access required', 403)
 
     const result = await fetchStatus(
       parseStatusFilter(searchParams),
@@ -289,12 +244,17 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   const ip = getClientIp(request)
-  if (!checkRateLimit(`tdctl:${ip}`, 60, 60_000)) {
+  if (!checkRateLimit(`tdctl:ip:${ip}`, 300, 60_000)) {
     return jsonError('Too many requests. Please try again later.', 429)
   }
 
-  if (await isUserBanned(request)) {
-    return jsonError('Your account is temporarily banned', 403)
+  const auth = await requireAuthenticatedUser(request)
+  if (!auth.ok) {
+    return jsonError(auth.error, auth.status)
+  }
+
+  if (!checkRateLimit(`tdctl:user:${auth.userId}:post`, 30, 60_000)) {
+    return jsonError('Too many requests. Please try again later.', 429)
   }
 
   try {
@@ -314,8 +274,8 @@ export async function POST(request: Request) {
         return jsonError('Only up/down support all=true')
       }
 
-      const isAdmin = await isGlobalAdminRequest(request)
-      if (!isAdmin) {
+      const scope = await getAdminScopeForClient(auth.client)
+      if (!scope.is_global_admin) {
         return jsonError('Global admin access required', 403)
       }
 
@@ -334,8 +294,8 @@ export async function POST(request: Request) {
 
     const isAdminAction = action === 'down' || (action === 'restart' && force)
     if (isAdminAction) {
-      const isAdmin = await isGlobalAdminRequest(request)
-      if (!isAdmin) {
+      const scope = await getAdminScopeForClient(auth.client)
+      if (!scope.is_global_admin) {
         return jsonError('Global admin access required', 403)
       }
     }

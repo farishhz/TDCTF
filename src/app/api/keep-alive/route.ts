@@ -3,9 +3,9 @@ import { SupabaseClient } from '@supabase/supabase-js'
 
 import { keepAliveConfig as config } from './keep-alive-config'
 import { QueryResponse, determineAction, generateRandomString } from './helper'
+import { verifyCronAuthorization } from '@/lib/cron-auth'
 
-export const dynamic = 'force-dynamic' // defaults to auto
-
+export const dynamic = 'force-dynamic'
 
 const querySupabase = async (supabase: SupabaseClient, randomStringLength: number = 12): Promise<QueryResponse> => {
   const currentRandomString = generateRandomString(randomStringLength)
@@ -34,7 +34,6 @@ const querySupabase = async (supabase: SupabaseClient, randomStringLength: numbe
 
 const fetchOtherEndpoints = async (): Promise<string[]> => {
   if (config?.otherEndpoints != null && config?.otherEndpoints.length > 0) {
-
     const fetchPromises = config.otherEndpoints.map(async (endpoint) => {
       const endpointResults = await fetch(endpoint, { cache: 'no-store' })
       const passOrFail = (endpointResults?.status == 200) ? 'Passed' : 'Failed'
@@ -49,16 +48,11 @@ const fetchOtherEndpoints = async (): Promise<string[]> => {
 }
 
 export async function GET(request: Request) {
-  // Lindungi endpoint dari akses publik jika CRON_SECRET dikonfigurasi.
-  // Set CRON_SECRET di Vercel Dashboard → Settings → Environment Variables,
-  // dan tambahkan di vercel.json: "crons": [{ "path": "/api/keep-alive?secret=...", ... }]
-  // atau gunakan Authorization header: Bearer <CRON_SECRET>
-  const cronSecret = process.env.CRON_SECRET
-  if (cronSecret) {
-    const authHeader = request.headers.get('authorization')
-    if (authHeader !== `Bearer ${cronSecret}`) {
-      return new Response('Unauthorized', { status: 401 })
-    }
+  // Wajibkan CRON_SECRET untuk mencegah akses publik ke endpoint write/delete keep-alive.
+  // Konfigurasi CRON_SECRET di environment variables (Vercel Dashboard / .env.local).
+  const auth = verifyCronAuthorization(request)
+  if (!auth.ok) {
+    return new Response(auth.error, { status: auth.status })
   }
 
   let responseMessage: string = ''
