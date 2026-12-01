@@ -88,6 +88,10 @@ export default function ChallengeDialogs({ data }: ChallengeDialogsProps) {
         handleGeoGuessChange={data.handleGeoGuessChange}
         services={data.selectedChallenge?.services || []}
         scrollPositionRef={data.scrollPositionRef}
+        workingTeam={data.workingTeam}
+        workingMembers={data.selectedChallenge ? (data.workingByChallenge[data.selectedChallenge.id] || []) : []}
+        isWorkingOn={data.selectedChallenge ? data.isWorkingOn(data.selectedChallenge.id) : false}
+        onToggleWorkingOn={data.selectedChallenge ? () => data.toggleWorkingOn(data.selectedChallenge!.id) : undefined}
         onSubChallengeAnswerChange={(orderNumber, value) => {
           if (!data.selectedChallenge) return
           data.handleSubChallengeAnswerChange(data.selectedChallenge.id, orderNumber, value)

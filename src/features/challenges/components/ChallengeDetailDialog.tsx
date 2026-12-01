@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Flag, Check, CheckCircle2, ListChecks, Server, Key, MapPin, ClipboardCopy, MessageSquareText } from 'lucide-react'
+import { Flag, Check, CheckCircle2, ListChecks, Server, Key, MapPin, ClipboardCopy, MessageSquareText, Users } from 'lucide-react'
 import toast from 'react-hot-toast'
 import APP from '@/config'
 import { useSystemSettings } from '@/shared/contexts/SystemSettingsContext'
@@ -39,6 +39,7 @@ import type {
   SubChallengeQuestion,
 } from '../types'
 import { getCategoryDetails, getDifficultyStyle, getChallengeFeatureType } from '../lib'
+import type { TeamWorkingMember } from '../lib/team-working-presence'
 import type { MutableRefObject } from 'react'
 
 const ChallengeDescription = React.memo(function ChallengeDescription({ description }: { description: string }) {
@@ -102,6 +103,10 @@ interface ChallengeDetailDialogProps {
   handleGeoSubmit?: (challengeId: string, coords: GeoCoordinates, prefix: string) => Promise<boolean>
   handleGeoGuessChange?: (challengeId: string, coords: GeoCoordinates | null) => void
   eventEnded?: boolean
+  workingTeam?: { id: string; name: string } | null
+  workingMembers?: TeamWorkingMember[]
+  isWorkingOn?: boolean
+  onToggleWorkingOn?: () => void
 }
 
 const ChallengeDetailDialog: React.FC<ChallengeDetailDialogProps> = ({
@@ -147,6 +152,10 @@ const ChallengeDetailDialog: React.FC<ChallengeDetailDialogProps> = ({
   geoSubmitting = {},
   geoSubmissionsRemaining = 10,
   geoCooldownSeconds = 0,
+  workingTeam = null,
+  workingMembers = [],
+  isWorkingOn = false,
+  onToggleWorkingOn,
   handleGeoSubmit = async () => false,
   handleGeoGuessChange = () => { },
   eventEnded = false,
@@ -387,8 +396,41 @@ ${links || '- (No links)'}
                     <ClipboardCopy size={14} className="shrink-0" />
                   )}
                 </button>
+                {workingTeam && !isSolved && !isTeamSolved && onToggleWorkingOn && (
+                  <button
+                    type="button"
+                    title={isWorkingOn ? 'Tandai selesai mengerjakan' : 'Tandai sedang mengerjakan bersama tim'}
+                    onClick={onToggleWorkingOn}
+                    className={`flex items-center gap-1.5 h-7 px-2.5 rounded-lg border text-[11px] font-bold transition-all duration-200 shrink-0 ${
+                      isWorkingOn
+                        ? 'bg-sky-500/20 border-sky-400/50 text-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.2)]'
+                        : 'bg-neutral-900/60 hover:bg-neutral-800 border-white/10 text-neutral-400 hover:text-sky-200'
+                    }`}
+                  >
+                    <span className={`w-1.5 h-1.5 rounded-full ${isWorkingOn ? 'bg-sky-400 animate-pulse' : 'bg-neutral-500'}`} />
+                    <Users size={12} className="shrink-0" />
+                    <span className="hidden sm:inline">{isWorkingOn ? 'Working On' : 'Kerjakan'}</span>
+                  </button>
+                )}
               </div>
             </div>
+
+            {workingTeam && !isSolved && !isTeamSolved && workingMembers.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/10 border border-sky-400/25 text-[11px] text-sky-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shrink-0" />
+                <span className="font-semibold text-sky-300">Sedang dikerjakan:</span>
+                <div className="flex flex-wrap items-center gap-1">
+                  {workingMembers.map((member) => (
+                    <span
+                      key={member.user_id}
+                      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-950/70 border border-sky-400/30 text-[10px] font-semibold text-sky-100"
+                    >
+                      {member.username}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* ROW 2: Metadata & Points */}
             <div className={`flex flex-wrap items-center justify-between gap-y-2 border-b pb-4 ${categoryBorderColor}`}>

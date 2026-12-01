@@ -14,6 +14,7 @@ import { useChallengeFlagSubmission } from './useChallengeFlagSubmission'
 import { useChallengeList } from './useChallengeList'
 import { useFilteredChallenges } from './useFilteredChallenges'
 import { useGeoSubmission } from './useGeoSubmission'
+import { useTeamWorkingPresence } from './useTeamWorkingPresence'
 
 export function useChallengesPageData() {
   const router = useRouter()
@@ -42,6 +43,7 @@ export function useChallengesPageData() {
 
   const eventId: EventSelectorValue = selectedEvent === 'main' ? null : selectedEvent
   const { challenges, isChallengesLoading, initialLoading, loadChallenges, updateChallengeSolvesCount } = useChallengeList(user?.id, eventId)
+  const { team: workingTeam, workingByChallenge, isWorkingOn, toggleWorkingOn } = useTeamWorkingPresence(user, eventId)
   const { filterSettings, setFilterSettings } = useChallengeFilterSettings()
   const {
     challengeTab,
@@ -237,6 +239,10 @@ export function useChallengesPageData() {
     grouped,
     orderedKeys,
     downloadFile,
+    workingTeam,
+    workingByChallenge,
+    isWorkingOn,
+    toggleWorkingOn,
     enrichedEvents,
     selectedSubChallengeState,
     selectedSubChallengeAnswers,

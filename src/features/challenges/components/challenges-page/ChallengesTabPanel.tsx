@@ -92,6 +92,7 @@ function ChallengesTabPanelComponent({
             selectedEventEnded={data.selectedEventEnded}
             nowDate={data.nowDate}
             formatRemaining={data.formatRemaining}
+            workingByChallenge={data.workingByChallenge}
             onOpenChallenge={data.openChallenge}
           />
         </div>
@@ -117,6 +118,7 @@ const ChallengesTabPanel = memo(ChallengesTabPanelComponent, (prevProps, nextPro
     p.filters === n.filters &&
     p.filterSettings === n.filterSettings &&
     p.user === n.user &&
+    p.workingByChallenge === n.workingByChallenge &&
     p.openChallenge === n.openChallenge
   )
 })
