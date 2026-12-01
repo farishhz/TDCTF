@@ -5,6 +5,7 @@ import APP from '@/config'
 import { useSystemSettings } from '@/shared/contexts/SystemSettingsContext'
 import { EmptyState, PageLoader } from '@/shared/components'
 import type { ChallengeWithSolve } from '@/shared/types'
+import type { TeamWorkingMember } from '../../lib/team-working-presence'
 import type { ChallengeFilterSettings, EventSelectorValue } from '../../types'
 import { CHALLENGE_LAYOUT_MODES, type ChallengeLayoutMode } from '../../lib'
 import ChallengeCard from '../ChallengeCard'
@@ -29,6 +30,7 @@ type ChallengeListContentProps = {
   selectedEventEnded: boolean
   nowDate: Date
   formatRemaining: (ms: number) => string
+  workingByChallenge?: Record<string, TeamWorkingMember[]>
   onOpenChallenge: (challenge: ChallengeWithSolve) => void
 }
 
@@ -51,6 +53,7 @@ export default function ChallengeListContent({
   selectedEventEnded,
   nowDate,
   formatRemaining,
+  workingByChallenge = {},
   onOpenChallenge,
 }: ChallengeListContentProps) {
   const { settings } = useSystemSettings()
@@ -119,6 +122,7 @@ export default function ChallengeListContent({
             <ChallengeCard
               challenge={challenge}
               highlightTeamSolves={filterSettings.highlightTeamSolves}
+              workingMembers={workingByChallenge[challenge.id]}
               onOpenChallenge={onOpenChallenge}
             />
           </div>
@@ -140,6 +144,7 @@ export default function ChallengeListContent({
             <ChallengeCard
               challenge={challenge}
               highlightTeamSolves={filterSettings.highlightTeamSolves}
+              workingMembers={workingByChallenge[challenge.id]}
               onOpenChallenge={onOpenChallenge}
             />
           </div>
@@ -182,6 +187,7 @@ export default function ChallengeListContent({
                   <ChallengeCard
                     challenge={challenge}
                     highlightTeamSolves={filterSettings.highlightTeamSolves}
+                    workingMembers={workingByChallenge[challenge.id]}
                     onOpenChallenge={onOpenChallenge}
                   />
                 </div>

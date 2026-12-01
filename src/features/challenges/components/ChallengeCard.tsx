@@ -7,6 +7,7 @@ import * as LucideIcons from 'lucide-react';
 import APP from '@/config';
 import { useCategories } from '@/shared/contexts/CategoriesContext';
 import { ChallengeWithSolve } from '@/shared/types'
+import type { TeamWorkingMember } from '../lib/team-working-presence'
 import { getCategoryDetails, getCategoryIcon, getDifficultyStyle, getChallengeFeatureType, getCategoryCardHoverStyles } from '../lib'
 
 interface ChallengeCardProps {
@@ -18,10 +19,11 @@ interface ChallengeCardProps {
     is_maintenance?: boolean;
   };
   highlightTeamSolves?: boolean;
+  workingMembers?: TeamWorkingMember[];
   onOpenChallenge: (challenge: ChallengeWithSolve) => void;
 }
 
-const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamSolves = true, onOpenChallenge }) => {
+const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamSolves = true, workingMembers = [], onOpenChallenge }) => {
   const isRecentlyCreated = challenge.is_new;
   const noFirstBlood = !challenge.has_first_blood;
   const isMaintenance = !!challenge.is_maintenance;
@@ -224,6 +226,33 @@ const ChallengeCard: React.FC<ChallengeCardProps> = ({ challenge, highlightTeamS
             </h3>
           </div>
         </div>
+
+        {/* Team Working On Presence Indicator */}
+        {!isAnySolved && !isMaintenance && workingMembers.length > 0 && (
+          <div
+            title={`Sedang dikerjakan: ${workingMembers.map((m) => m.username).join(', ')}`}
+            className="relative z-10 mb-2.5 flex items-center gap-1.5"
+          >
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-[10px] font-semibold max-w-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shrink-0" />
+              <div className="flex -space-x-1 shrink-0">
+                {workingMembers.slice(0, 3).map((member) => (
+                  <span
+                    key={member.user_id}
+                    className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-900/90 border border-sky-400/50 text-[8px] font-black uppercase text-sky-200"
+                  >
+                    {member.username.slice(0, 2)}
+                  </span>
+                ))}
+              </div>
+              <span className="truncate">
+                {workingMembers.length === 1
+                  ? `${workingMembers[0].username} working`
+                  : `${workingMembers.length} working`}
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* Footer Area */}
         <div className={`flex items-center justify-between pt-3 border-t z-10 relative transition-colors duration-400 ${categoryBorderColor}`}>
